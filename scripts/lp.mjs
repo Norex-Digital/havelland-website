@@ -21,6 +21,7 @@
 import fs from 'fs';
 import { baSlider, gstripFrom, timelineFrom } from './components.mjs';
 import { topbar, trustZeile, preisBlock, zitat, aktionKarte, punkte, bewertungen, BLOECKE_CSS, ICON_ARROW, leistungsKacheln, fristKarte, FOTO_BADGE, HECKE_CSS, HECKE_JS, zusagenBand } from './lp-bloecke.mjs';
+import { aktionAktiv, aktionVon } from './aktion.mjs'; // Advents-Rabatt: Build-Zeit-Prüfung (SIM_NOW) + Root/LP-Merge
 import { VARIANTE, VARIANT_CSS } from './lp-varianten.mjs'; // LP_VARIANTE=a|b: ruhigere Varianten des ersten Bildschirms (ohne Variable: Ist-Stand)
 
 const PHONE_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`;
@@ -303,11 +304,10 @@ export function buildLp(d) {
   const resetJS = CONSENT_RESET_JS || '';
   // v5 (02.10.): Aktion aus lp.json (Root „aktion“ {label,text,bis}) — Pflicht-Gegenstück zum Angebots-Asset der Kampagne (Google prüft das Angebot
   // auf der Final-URL). Nach „bis“ rendert der Generator nichts mehr; für bereits ausgelieferte Seiten blendet AKTION_JS sie clientseitig aus.
-  const akt = cp.aktion && cp.aktion.bis && Date.now() <= new Date(cp.aktion.bis + 'T23:59:59+01:00').getTime() ? cp.aktion : null;
-  // v7: eine Aktionskarte für Hero und #preise (badge, karte_titel, karte_bedingung), Bedingung ausgeschrieben, kein Sternchen (Spec 09 §5).
-  const aktKarte = aktionKarte(akt, { esc, escA });
+  const akt = aktionAktiv(cp.aktion) ? cp.aktion : null;
+  // v7: eine Aktionskarte für Hero und #preise (badge, karte_titel, karte_bedingung), Bedingung ausgeschrieben, kein Sternchen (Spec 09 §5); gebaut weiter unten je LP (aktLp).
   // Hecke (Owner 30.11.2026): eigene Aktion je LP (lp.aktion als Objekt wie Root „aktion“). Karte nur in #preise, im Hero bleibt die Frist-Karte.
-  const aktAktivOf = a => (a && a.bis && Date.now() <= new Date(a.bis + 'T23:59:59+01:00').getTime()) ? a : null;
+  const aktAktivOf = a => aktionAktiv(a) ? a : null;
   const AKTION_SCRIPT = `<script>(function(){var n=Date.now();Array.prototype.forEach.call(document.querySelectorAll('.lp-aktion[data-bis]'),function(el){if(n>new Date(el.getAttribute('data-bis')+'T23:59:59+01:00').getTime())el.remove()})})();</script>`;
   const AKTION_JS = akt ? AKTION_SCRIPT : '';
 
@@ -438,8 +438,8 @@ ${alt}
     const quick = (lp.objekte || []).length ? `<div class="lp-quick"><p class="lp-quick-l" id="q-${escA(lp.slug)}">${esc(txt(lp, 'quick_label', 'Was soll geräumt werden?'))}</p><div class="lp-quick-c" role="group" aria-labelledby="q-${escA(lp.slug)}">${lp.objekte.map(o => `<a href="#anfrage" data-obj="${escA(o)}">${objLabel(o, lp)}</a>`).join('')}</div></div>` : '';
     const pos = lp.form_pos === 'nach-preis' ? 'nach-preis' : 'hero';
     const heroForm = pos === 'hero' ? `<div class="lp-hero-form">${form(lp, 'hero', wa)}</div>` : '';
-    const lpAkt = lp.aktion && typeof lp.aktion === 'object' ? aktAktivOf(lp.aktion) : null;
-    const aktLp = lp.aktion === false ? '' : (lp.aktion && typeof lp.aktion === 'object' ? aktionKarte(lpAkt, { esc, escA }) : aktKarte);
+    const lpAkt = aktAktivOf(aktionVon(cp.aktion, lp.aktion)); // Root-Aktion, je LP per lps[].aktion überschreibbar (Objekt) oder abschaltbar (false)
+    const aktLp = aktionKarte(lpAkt, { esc, escA });
     const aktHero = lp.raeumung === false ? fristKarte(lp.frist, { esc }) : aktLp; // Hecke: Frist-Karte statt Aktion (nur im Hero)
     const heroCta = pos === 'nach-preis' ? `<div class="cta-row lp-cta"><a class="btn btn-acc" href="#anfrage">${esc(lp.cta)}</a><a class="btn btn-line" href="tel:${tel}">${PHONE_SVG} Anrufen: ${telDisp}</a><a class="btn btn-line" href="${wa}">WhatsApp mit Foto</a></div>` : '';
     const person = lp.kontaktperson && lp.kontaktperson.zeigen && lp.kontaktperson.slug && pic(lp.kontaktperson.slug)

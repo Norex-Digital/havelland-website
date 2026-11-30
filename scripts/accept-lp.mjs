@@ -2,6 +2,7 @@
 // Run: node scripts/accept-lp.mjs   (setzt voraus: FULL=1 node scripts/generate.mjs lief)
 // Exit 0 = ACCEPT-LP GRÜN, 1 = ROT.
 import fs from 'fs';
+import { aktionAktiv, aktionVon } from './aktion.mjs';
 
 const read = rel => { try { return fs.readFileSync(`website/${rel}`, 'utf8'); } catch { return null; } };
 const has = (html, s) => !!html && html.indexOf(s) > -1;
@@ -55,7 +56,7 @@ const lpJson = JSON.parse(fs.readFileSync('data/copy/lp.json', 'utf8'));
 const entryOf = rel => (lpJson.lps || []).find(x => x.slug === rel.split('/')[1]) || {};
 const posOf = rel => entryOf(rel).form_pos || 'hero';
 
-// Optionen: reviews/ba wie bisher · mitAktion = Ziel-URL des Angebots-Assets (bis 30.11.) · ohneAktion = Nachlass (A7) und Haus (Todesfall-Bewertung im Bewertungsblock, Launch-Gate S6 29.10.)
+// Optionen: reviews/ba wie bisher · mitAktion = Ziel-URL des Angebots-Assets (bis 30.11.) · ohneAktion = frei (Nachlass und Haus tragen seit Owner 30.11.2026 den Advents-Rabatt)
 // · keinAbPreis = [S2] JE_LP: Nachlass ohne „ab …€“ im Hero (Bereich bis Ende der lp-hero-Section) und ohne Preis-Anker (data-via="preis");
 //   der Abschnitt #preise darf die sachliche Preis-Orientierung tragen (Owner Maurice 20.10.). Haus/Keller/Wohnung/Entrümpelung zeigen ihren Ab-Preis selbst
 // · ortSwap = ort_swap Pflicht (data-ort im Hero)
@@ -65,9 +66,9 @@ const LPS = [
   ['lp/haushaltsaufloesung-havelland/index.html', 'LP haushaltsaufloesung', { reviews: true, ba: 2, mitAktion: true, einstieg: true }],
   ['lp/messie-wohnung-raeumung/index.html', 'LP messie', { reviews: true, ortSwap: true }],
   ['lp/gewerbe-entruempelung/index.html', 'LP gewerbe', { reviews: true, gewerbe: true }],
-  ['lp/nachlass-aufloesung/index.html', 'LP nachlass', { reviews: true, ohneAktion: true, keinAbPreis: true, ortSwap: true, nachlassFaq: true }],
+  ['lp/nachlass-aufloesung/index.html', 'LP nachlass', { reviews: true, mitAktion: true, keinAbPreis: true, ortSwap: true, nachlassFaq: true }],
   ['lp/wohnungsaufloesung/index.html', 'LP wohnung', { reviews: true }],
-  ['lp/haus-entruempeln/index.html', 'LP haus', { reviews: true, ortSwap: true, ohneAktion: true }],
+  ['lp/haus-entruempeln/index.html', 'LP haus', { reviews: true, ortSwap: true, mitAktion: true }],
   ['lp/keller-dachboden-garage/index.html', 'LP keller', { reviews: true }],
   ['lp/entruempelung-havelland/index.html', 'LP entruempelung', { reviews: true, ortSwap: true }],
   ['lp/entruempelung-kosten-havelland/index.html', 'LP entruempelung-kosten', { reviews: true, ortSwap: true, kosten: true }],
@@ -89,7 +90,7 @@ P('Slug-Menge lp.json == Prüfliste LPS  [data/copy/lp.json]');
 check('lp.json', `Slug-Menge gleich (lp.json: ${lpSlugs.join(', ')})`, JSON.stringify(lpSlugs) === JSON.stringify(pageSlugs));
 check('lp.json', 'keine doppelten Slugs in lp.json', new Set(lpSlugs).size === lpSlugs.length);
 // Aktion nur bis aktion.bis (Generator rendert danach nichts mehr): nach Ablauf erwartet die Abnahme KEINE Karte (keine Zeitbombe am 01.12.)
-const aktAktiv = !!(lpJson.aktion && lpJson.aktion.bis) && Date.now() <= new Date(lpJson.aktion.bis + 'T23:59:59+01:00').getTime();
+const aktAktiv = aktionAktiv(lpJson.aktion);   // SIM_NOW simuliert das Datum (Ablauf-Test)
 const PFLICHT_HIDDEN = ['quelle', 'lp', 'tel', 'email', 'kontaktweg', 'gclid', 'wbraid', 'gbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'landing_url', 'ads_consent', 'access_key', 'subject', 'from_name', 'redirect', 'botcheck'];
 const EREIGNISSE = ['form_start', 'form_step', 'form_error', 'form_quickstart', 'generate_lead', 'start_via'];
 
@@ -182,8 +183,8 @@ for (const [rel, label, o] of LPS) page(rel, label, h => {
     // --- Aktionskarte (v7): gleiche Karte im Hero (nach dem Formular) und in #preise, Texte aus lp.json, Bedingung ausgeschrieben, kein Sternchen
     // Hecke: ohne eigene Aktion keine Karte. Mit eigener, laufender Aktion (lp.json lps[].aktion als Objekt, Owner 30.11.2026) genau eine Karte in #preise, keine im Hero.
     if (o.hecke) {
-      const eAkt = ((lpJson.lps || []).find(x => x.slug === rel.split('/')[1]) || {}).aktion;
-      const eAktAktiv = !!(eAkt && typeof eAkt === 'object' && eAkt.bis) && Date.now() <= new Date(eAkt.bis + 'T23:59:59+01:00').getTime();
+      const eAkt = aktionVon(lpJson.aktion, ((lpJson.lps || []).find(x => x.slug === rel.split('/')[1]) || {}).aktion);
+      const eAktAktiv = aktionAktiv(eAkt);
       if (!eAktAktiv) check(id, 'keine Aktionskarte (Hecke: aktion false oder abgelaufen)', !has(h, 'class="lp-aktion"'));
       else {
         const pS2 = h.indexOf('id="preise"'), preiseH2 = pS2 > -1 ? h.slice(pS2, h.indexOf('</section>', pS2)) : '';
@@ -284,7 +285,7 @@ for (const [rel, label, o] of LPS) page(rel, label, h => {
     // --- Aktion (A7) und Ansprechpartner (B5, Standard aus)
     check(id, 'kein Ansprechpartner-Block (B5, Standard aus)', !has(h, 'class="lp-person"'));
     if (o.ohneAktion) check(id, 'keine Aktion (A7)', !has(h, 'class="lp-aktion"'));
-    if (o.mitAktion) check(id, aktAktiv ? 'Aktion vorhanden (Ziel-URL des Angebots-Assets, bis 30.11.)' : 'Aktion abgelaufen: keine Aktionskarte mehr', aktAktiv ? has(h, 'class="lp-aktion"') : !has(h, 'class="lp-aktion"'));
+    if (o.mitAktion) check(id, aktAktiv ? 'Aktion vorhanden (Advents-Rabatt, bis 24.12.)' : 'Aktion abgelaufen: keine Aktionskarte mehr', aktAktiv ? has(h, 'class="lp-aktion"') : !has(h, 'class="lp-aktion"'));
     // --- Preise [S2]
     if (o.keinAbPreis) {
       const hero = heroStart > -1 && heroEnd > heroStart ? h.slice(heroStart, heroEnd) : '';

@@ -15,6 +15,7 @@ import {
   zielgruppenKarten, gwListe, zusagenBand4, zweiWege, anlaesseBlock, fuerWen, ablaufSektion   // Paket 3 (Gewerbe)
 } from './components.mjs';
 import { buildLp, lpAttribJS, ATTR_KEYS } from './lp.mjs';
+import { adventBand, adventLeiste } from './aktion.mjs';   // Advents-Rabatt (Owner 30.11.2026): Startseite + Leistungs-Hubs, Quelle data/copy/lp.json (aktion)
 
 const J = f => JSON.parse(fs.readFileSync(`data/${f}`, 'utf8'));
 const CP = f => { try { return JSON.parse(fs.readFileSync(`data/copy/${f}`, 'utf8')); } catch { return null; } };
@@ -514,7 +515,7 @@ function home() {
     { href: '/fuer-hausverwaltungen/', kick: 'Hausverwaltungen & Objekte', h3: 'Ein Vertrag, ein Ansprechpartner', p: 'Grünpflege, Winterdienst, Treppenhaus und Kleinreparaturen für Ihre Objekte — Foto-Reporting nach jedem Einsatz.',
       subs: [{ href: '/objektbetreuung/', label: 'Objektbetreuung' }, { href: '/unterhaltsreinigung/', label: 'Unterhaltsreinigung' }, { href: '/gebaeudereinigung/', label: 'Gebäudereinigung' }, { href: '/winterdienst/', label: 'Winterdienst' }] }
   ];
-  const main = `
+  const main = `${adventLeiste({ esc, variante: '', streifen: true })}
 <section class="hero">${leaf('hleaf')}<div class="wrap grid">
 <div><span class="kick rv in"><span class="dot"></span> ${esc(nap.city)} · Havelland</span>
 <h1 class="rv in d1">Haus und Garten — <em>aus einer Hand</em> gepflegt.</h1>
@@ -523,7 +524,7 @@ function home() {
 <div class="trust-row rv in d4"><div class="t"><b>Ein</b><span>fester Ansprechpartner</span></div><div class="t"><b>Festpreis</b><span>nach Besichtigung</span></div><div class="t"><b>Foto-Nachweis</b><span>nach jedem Auftrag</span></div></div></div>
 <div class="shot rv in d2">${baSlider({ slug: '06-02-thuja-grenze', alt: 'Thuja-Hecke an der Grundstücksgrenze', cap: 'Thuja', sub: 'an der Grundstücksgrenze', hint: true, lcp: true })}</div>
 <div class="hero-strip rv in d3" role="group" aria-label="Drei Bereiche"><a href="/entruempelung/">${pic('svc-entruempelung-hero', { alt: 'Kartons werden aus dem vollen Keller getragen — Entrümpelung im Havelland', sizes: '(max-width:760px) 30vw, 200px' })}<span>Entrümpelung</span></a><a href="/zaunbau/">${pic('svc-zaunbau-hero', { alt: 'Zaunpfosten wird mit der Wasserwaage ausgerichtet', sizes: '(max-width:760px) 30vw, 200px' })}<span>Zaunbau</span></a><a href="/fuer-hausverwaltungen/">${pic('svc-objektbetreuung-hero', { alt: 'Kontrollgang an einer Wohnanlage — Objektpflege für Hausverwaltungen im Havelland', sizes: '(max-width:760px) 30vw, 200px' })}<span>Objektpflege</span></a></div>
-</div></section>
+</div></section>${adventBand({ esc, tel, telDisp: nap.phone_display })}
 ${gstripHome}
 ${saisonTeaser(saisonMonat)}
 <section class="sec" id="kernleistungen"><div class="wrap"><div class="head"><h2 class="serif rv">Unsere Kernleistungen</h2><a class="rv" href="/leistungen/">Alle Leistungen →</a></div><p class="intro rv">Fünf Bereiche, ein Ansprechpartner — vom neuen Pflaster über den gepflegten Garten und die leere Garage bis zum betreuten Mehrfamilienhaus.</p>${clusterKacheln(CLUSTER)}</div></section>
@@ -548,6 +549,8 @@ ${endBand}`;
 function hub(s) {
   const url = `/${s.slug}/`;
   const c = hubCopy[s.slug];
+  // Advents-Rabatt (Owner 30.11.2026): Leiste unter dem Hub-Hero. Nicht bei Partner-Leistungen (Winterdienst, Dach: Ausführung und Preis beim Fachbetrieb), B2B-/Gewerbe-Hubs (Verbraucher-Aktion, dort netto) und Gartenpflege (Abo/Dauerleistung, Owner 30.11.: Aktion gilt nur für Einzelaufträge).
+  const adventHub = (s.partner_modell || s.b2b_only || GW_HUBS.includes(s.slug) || isB2Bonly(s.segment) || s.slug === 'gartenpflege') ? '' : adventLeiste({ esc, variante: ['heckenschnitt', 'hecke-zurueckschneiden', 'heckenentfernung'].includes(s.slug) ? 'hecke' : ['entruempelung', 'haushaltsaufloesung'].includes(s.slug) ? 'entruempelung' : '' });
   const orteList = orteForService(s);
   const cardOrte = seitenOrte(s).filter(o => hasOrt(s.slug, o.slug)).slice(0, FULL ? 999 : 12);
   // Ortskarten-Text (17.09.): bespoke Ein-Satz-Ortsfakt aus ortsseiten.json (services.<slug>.orte.<ort>.fakt) hat Vorrang vor dem generischen Satz.
@@ -757,7 +760,7 @@ function hub(s) {
     const mainGG = `<div class="wrap breadcrumb"><a href="/">Start</a><span class="sep">›</span>${esc(s.name)}</div>
 <section class="phero">${leaf('hleaf')}<div class="wrap grid"><div><span class="kick rv in" style="color:var(--green)">Leistung</span><h1 class="rv in d1">${h1}</h1><p class="lead rv in d2">${lead}</p><div class="cta-row rv in d3">${ctaPrim((isB2Bonly(s.segment) || s.b2b_only) ? CTA_ANGEBOT : primLabel(s))}<a class="btn btn-line" href="${waHref(`Hallo, ich interessiere mich für ${s.name}.`)}">WhatsApp</a><a class="btn btn-line" href="tel:${tel}">☎ ${esc(nap.phone_display)}</a></div>${trustLine}</div>
 <div class="shot rv in d2">${heroShot}</div></div></section>
-${gstripFor(s)}
+${adventHub}${gstripFor(s)}
 ${leist}
 ${zaunarten}
 ${beweis}
@@ -776,7 +779,7 @@ ${partner ? endBandPartner(s) : endBandHub(s)}`;
   const main = `<div class="wrap breadcrumb"><a href="/">Start</a><span class="sep">›</span>${esc(s.name)}</div>
 <section class="phero">${leaf('hleaf')}<div class="wrap grid"><div><span class="kick rv in" style="color:var(--green)">Leistung</span><h1 class="rv in d1">${h1}</h1><p class="lead rv in d2">${lead}</p><div class="cta-row rv in d3">${ctaPrim((isB2Bonly(s.segment) || s.b2b_only) ? CTA_ANGEBOT : primLabel(s))}<a class="btn btn-line" href="${waHref(`Hallo, ich interessiere mich für ${s.name}.`)}">WhatsApp</a><a class="btn btn-line" href="tel:${tel}">☎ ${esc(nap.phone_display)}</a></div>${trustLine}</div>
 <div class="shot rv in d2">${heroShot}</div></div></section>
-${gstripFor(s)}
+${adventHub}${gstripFor(s)}
 ${leistungsSection}
 ${zaunarten}
 ${zwischen}
@@ -1487,7 +1490,7 @@ function sitemaps() {
     const head = pick(/<title>[\s\S]*?<\/title>/) + pick(/<meta name="description"[^>]*>/) + pick(/<meta name="robots"[^>]*>/) + pick(/<link rel="canonical"[^>]*>/);
     const a = h.indexOf('</header>'), b = h.lastIndexOf('<footer');
     let body = (a > -1 && b > a) ? h.slice(a + 9, b) : (h.includes('<body') ? h.slice(h.indexOf('<body')) : h);
-    body = body.replace(/<script[\s\S]*?<\/script>/g, '');
+    body = body.replace(/<section class="advent [\s\S]*?<\/section>/g, '').replace(/<script[\s\S]*?<\/script>/g, '');   // Advents-Aktion ist befristet, kein lastmod-Anlass
     return (head + body).replace(/\?v=[a-f0-9]+/g, '').replace(/\r\n/g, '\n');
   };
   const hashOf = u => { const p = `website${u}index.html`; if (!fs.existsSync(p)) return null; return crypto.createHash('sha1').update(contentOf(fs.readFileSync(p, 'utf8'))).digest('hex'); };
