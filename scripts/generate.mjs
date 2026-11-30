@@ -15,7 +15,7 @@ import {
   zielgruppenKarten, gwListe, zusagenBand4, zweiWege, anlaesseBlock, fuerWen, ablaufSektion   // Paket 3 (Gewerbe)
 } from './components.mjs';
 import { buildLp, lpAttribJS, ATTR_KEYS } from './lp.mjs';
-import { adventBand, adventLeiste } from './aktion.mjs';   // Advents-Rabatt (Owner 30.11.2026): Startseite + Leistungs-Hubs, Quelle data/copy/lp.json (aktion)
+import { adventStreifen, adventKasten, adventLeiste, jetzt, SELBST_ENTFERNEN } from './aktion.mjs';   // Advents-Rabatt (Owner 30.11.2026): Startseite + Leistungs-Hubs, Quelle data/copy/lp.json (aktion)
 
 const J = f => JSON.parse(fs.readFileSync(`data/${f}`, 'utf8'));
 const CP = f => { try { return JSON.parse(fs.readFileSync(`data/copy/${f}`, 'utf8')); } catch { return null; } };
@@ -498,8 +498,15 @@ function write(url, html) {
 
 // ---------- HOME ----------
 function home() {
-  // Saison-Hero-Steuerung ueber config.saison_monat (Override zum Testen), sonst der Build-Monat — wird von saisonTeaser gebraucht.
-  const saisonMonat = config.saison_monat || (new Date()).getMonth() + 1;
+  // Saison-Steuerung ueber config.saison_monat (Override zum Testen), sonst der Build-Monat — wird von saisonTeaser gebraucht. Uhr = jetzt() aus aktion.mjs (SIM_NOW simuliert das Datum).
+  const heute = new Date(jetzt());
+  const saisonMonat = config.saison_monat || heute.getMonth() + 1;
+  // Advents-Rabatt (Owner 30.11.2026, Variante A): Kasten sitzt im Winter-Block. Solange die Aktion laeuft, gilt deshalb die Winter-Fassung (auch am 30.11.).
+  const adventHtml = adventKasten({ esc, tel, telDisp: nap.phone_display });
+  const saisonZeigt = adventHtml ? 12 : saisonMonat;
+  // Laufzeit-Abbau des Saison-Blocks (website/ ist fertig gebaut eingecheckt): Herbst endet am 30.11., Winter am letzten Februartag. Mit Override kein Abbau.
+  const saisonBis = config.saison_monat ? '' : (saisonZeigt >= 9 && saisonZeigt <= 11) ? `${heute.getFullYear()}-11-30`
+    : (() => { const j = heute.getFullYear() + (heute.getMonth() + 1 >= 9 ? 1 : 0); return `${j}-02-${new Date(j, 2, 0).getDate()}`; })();
   // Hero-Lead (17.09.): drei Cluster in einem Satz, Partner-Framing Winterdienst bleibt. Saisonales lebt im saisonTeaser.
   const homeLead = 'Garten, GaLaBau, Entrümpelung, Objektbetreuung — ein fester Ansprechpartner im Havelland. Heckenschnitt und Gartenpflege, Pflaster, Terrasse und Zaun, Keller und Schuppen ausräumen, Grünpflege für Ihr Objekt: Festpreis nach kostenloser Besichtigung, Foto-Nachweis nach jedem Auftrag.';
   // Kernleistungen = 4 Cluster (17.09., Plan organisch-entruempelung §2). Reihenfolge saisonneutral; Saisonales im saisonTeaser.
@@ -515,7 +522,7 @@ function home() {
     { href: '/fuer-hausverwaltungen/', kick: 'Hausverwaltungen & Objekte', h3: 'Ein Vertrag, ein Ansprechpartner', p: 'Grünpflege, Winterdienst, Treppenhaus und Kleinreparaturen für Ihre Objekte — Foto-Reporting nach jedem Einsatz.',
       subs: [{ href: '/objektbetreuung/', label: 'Objektbetreuung' }, { href: '/unterhaltsreinigung/', label: 'Unterhaltsreinigung' }, { href: '/gebaeudereinigung/', label: 'Gebäudereinigung' }, { href: '/winterdienst/', label: 'Winterdienst' }] }
   ];
-  const main = `${adventLeiste({ esc, variante: '', streifen: true })}
+  const main = `${adventStreifen({ esc })}
 <section class="hero">${leaf('hleaf')}<div class="wrap grid">
 <div><span class="kick rv in"><span class="dot"></span> ${esc(nap.city)} · Havelland</span>
 <h1 class="rv in d1">Haus und Garten — <em>aus einer Hand</em> gepflegt.</h1>
@@ -524,9 +531,9 @@ function home() {
 <div class="trust-row rv in d4"><div class="t"><b>Ein</b><span>fester Ansprechpartner</span></div><div class="t"><b>Festpreis</b><span>nach Besichtigung</span></div><div class="t"><b>Foto-Nachweis</b><span>nach jedem Auftrag</span></div></div></div>
 <div class="shot rv in d2">${baSlider({ slug: '06-02-thuja-grenze', alt: 'Thuja-Hecke an der Grundstücksgrenze', cap: 'Thuja', sub: 'an der Grundstücksgrenze', hint: true, lcp: true })}</div>
 <div class="hero-strip rv in d3" role="group" aria-label="Drei Bereiche"><a href="/entruempelung/">${pic('svc-entruempelung-hero', { alt: 'Kartons werden aus dem vollen Keller getragen — Entrümpelung im Havelland', sizes: '(max-width:760px) 30vw, 200px' })}<span>Entrümpelung</span></a><a href="/zaunbau/">${pic('svc-zaunbau-hero', { alt: 'Zaunpfosten wird mit der Wasserwaage ausgerichtet', sizes: '(max-width:760px) 30vw, 200px' })}<span>Zaunbau</span></a><a href="/fuer-hausverwaltungen/">${pic('svc-objektbetreuung-hero', { alt: 'Kontrollgang an einer Wohnanlage — Objektpflege für Hausverwaltungen im Havelland', sizes: '(max-width:760px) 30vw, 200px' })}<span>Objektpflege</span></a></div>
-</div></section>${adventBand({ esc, tel, telDisp: nap.phone_display })}
+</div></section>
 ${gstripHome}
-${saisonTeaser(saisonMonat)}
+${saisonTeaser(saisonZeigt, { kasten: adventHtml, bis: saisonBis, weg: SELBST_ENTFERNEN })}
 <section class="sec" id="kernleistungen"><div class="wrap"><div class="head"><h2 class="serif rv">Unsere Kernleistungen</h2><a class="rv" href="/leistungen/">Alle Leistungen →</a></div><p class="intro rv">Fünf Bereiche, ein Ansprechpartner — vom neuen Pflaster über den gepflegten Garten und die leere Garage bis zum betreuten Mehrfamilienhaus.</p>${clusterKacheln(CLUSTER)}</div></section>
 ${gwHomeBand()}
 <section class="sec section-alt"><div class="wrap">${jahreszeiten()}</div></section>
@@ -1490,7 +1497,7 @@ function sitemaps() {
     const head = pick(/<title>[\s\S]*?<\/title>/) + pick(/<meta name="description"[^>]*>/) + pick(/<meta name="robots"[^>]*>/) + pick(/<link rel="canonical"[^>]*>/);
     const a = h.indexOf('</header>'), b = h.lastIndexOf('<footer');
     let body = (a > -1 && b > a) ? h.slice(a + 9, b) : (h.includes('<body') ? h.slice(h.indexOf('<body')) : h);
-    body = body.replace(/<section class="advent [\s\S]*?<\/section>/g, '').replace(/<script[\s\S]*?<\/script>/g, '');   // Advents-Aktion ist befristet, kein lastmod-Anlass
+    body = body.replace(/<(section|aside) class="advent [\s\S]*?<\/\1>/g, '').replace(/<script[\s\S]*?<\/script>/g, '');   // Advents-Aktion ist befristet, kein lastmod-Anlass (Streifen = section, Kasten im Winter-Block = aside)
     return (head + body).replace(/\?v=[a-f0-9]+/g, '').replace(/\r\n/g, '\n');
   };
   const hashOf = u => { const p = `website${u}index.html`; if (!fs.existsSync(p)) return null; return crypto.createHash('sha1').update(contentOf(fs.readFileSync(p, 'utf8'))).digest('hex'); };

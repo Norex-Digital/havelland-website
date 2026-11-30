@@ -667,9 +667,31 @@ export default {
   trustBadges, fristband, aeoKapsel, beweisMechanik
 };
 
-// Saison-Teaser Startseite (Umbau 03./04.09.): Herbst (9–11) drei Punkte vor dem Winter, Winter (12–2) drei Winterpunkte, sonst leer.
+// Saison-Teaser Startseite (Umbau 03./04.09., Winter-Fassung neu 30.11.2026): Herbst (9–11) drei Punkte vor dem Winter, Winter (12–2) drei Winterarbeiten, sonst leer.
 // Nummernliste wie die Kernleistungen (.list > a.it), kein zweiter Primär-CTA (Hero-CTA bleibt der eine btn-acc). Partner-Framing: Dachrinne/Winterdienst = Partner-Fachbetrieb.
-export function saisonTeaser(monat) {
+// Winter: nur Einzelaufträge, die im Dezember bis Februar stimmen (Hecke § 39 BNatSchG, Obstbaum-Winterschnitt, Entrümpelung). Der Winterdienst ist ein Vertrag über den
+// Partner-Fachbetrieb und steht deshalb in der Fußzeile, nicht in der Liste. Jede Aussage steht auch auf der verlinkten Leistungsseite (data/copy/hubs.json).
+// opts.kasten: fertiges HTML des Aktions-Kastens (aktion.mjs adventKasten), sitzt ab 900 px links neben der Liste; ohne Kasten läuft die Liste dreispaltig.
+// opts.bis + opts.weg: Laufzeit-Abbau des ganzen Blocks (JJJJ-MM-TT + Skript aus aktion.mjs). website/ ist fertig gebaut eingecheckt; ohne Abbau stünde die Frist
+// „bis Ende Februar“ am 1. März falsch auf der Seite, bis jemand neu baut.
+// Das CSS steckt im Block selbst (site.css bleibt unverändert, damit sich der Cache-Hash der übrigen Seiten nicht ändert).
+const SAISON_CSS = `<style>
+.wx{display:grid;gap:26px}
+.wx .it h3{line-height:1.25;margin-bottom:6px;text-wrap:balance}
+.wx-foot{display:grid;gap:14px;margin-top:22px}
+.wx-foot p{margin:0}
+.wx-foot a{white-space:nowrap}
+@media(max-width:899px){.wx .it{grid-template-columns:auto 1fr}.wx .it .arr{display:none}}
+@media(min-width:900px){
+.wx-foot{gap:4px}
+.wx:not(:has(.advent-kasten)) .list{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 44px}
+.wx:not(:has(.advent-kasten)) .it{grid-template-columns:auto 1fr}
+.wx:not(:has(.advent-kasten)) .it .arr{display:none}
+.wx:has(.advent-kasten){grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.wx:has(.advent-kasten) .list{grid-template-columns:1fr}
+}
+</style>`;
+export function saisonTeaser(monat, { kasten = '', bis = '', weg = '' } = {}) {
   const m = Number(monat) || 0;
   const herbst = m >= 9 && m <= 11, winter = m === 12 || (m >= 1 && m <= 2);
   if (!herbst && !winter) return '';
@@ -677,13 +699,16 @@ export function saisonTeaser(monat) {
     ? [['Laub und letzter Schnitt', 'Herbst-Paket: Laub räumen, Rasen, Hecke — ein Termin, Festpreis nach Besichtigung.', '/gartenpflege/#herbst-paket'],
        ['Dachrinne frei', 'Reinigung durch den Partner-Fachbetrieb, bevor das Laub die Rinne verstopft.', '/dachrinnenreinigung/'],
        ['Winterdienst-Saisonvertrag', 'Räumen und Streuen durch den Partner-Fachbetrieb — Vertrag vor dem ersten Schnee.', '/winterdienst/']]
-    : [['Winterdienst', 'Saisonvertrag mit Einsatznachweis — Räumen und Streuen durch den Partner-Fachbetrieb.', '/winterdienst/'],
-       ['Heckenentfernung bis 28. Februar', 'Radikaler Rückschnitt und Rodung nur bis Ende Februar erlaubt (§ 39 BNatSchG).', '/heckenentfernung/'],
-       ['Entrümpelung', 'Keller, Dachboden, Garage — Festpreis nach Besichtigung, Foto-Nachweis danach.', '/entruempelung/']];
-  const h2 = herbst ? 'Herbst im Havelland: <em>drei Dinge</em> vor dem Winter.' : 'Winter im Havelland: <em>drei Dinge</em>, die jetzt anstehen.';
-  const intro = herbst ? 'Bevor der erste Frost kommt: Laub weg, Rinne frei, Winterdienst geregelt — wir organisieren alles über einen Ansprechpartner.' : 'Schnee, Glätte und die letzte Schnittfrist: Was jetzt zählt, in drei Punkten.';
+    : [['Hecke zurückschneiden oder entfernen', 'Starker Rückschnitt, Auf-den-Stock-Setzen und Rodung sind nur vom 1. Oktober bis Ende Februar erlaubt (§ 39 BNatSchG). Die Abfuhr steckt im Festpreis.', '/hecke-zurueckschneiden/'],
+       ['Obstbäume im Winter schneiden', 'Apfel und Birne schneidet man in der Saftruhe, von November bis März. Wir übernehmen, was vom Boden oder von der Leiter erreichbar ist, und fahren das Schnittgut ab.', '/baumschnitt/'],
+       ['Keller, Dachboden und Garage entrümpeln', 'Drinnen spielt das Wetter keine Rolle. Festpreis für Räumung und Abtransport, Entsorgungsgebühren nach Beleg.', '/entruempelung/']];
+  const h2 = herbst ? 'Herbst im Havelland: <em>drei Dinge</em> vor dem Winter.' : 'Winter im Havelland: <em>drei Arbeiten</em> für die kalten Monate.';
+  const intro = herbst ? 'Bevor der erste Frost kommt: Laub weg, Rinne frei, Winterdienst geregelt — wir organisieren alles über einen Ansprechpartner.' : 'Für Hecke und Obstbaum ist jetzt Schnittzeit, und drinnen stört kein Wetter. Alle drei Arbeiten sind Einzelaufträge zum Festpreis nach kostenloser Besichtigung.';
   const list = items.map((it, i) => `<a class="it rv d${i + 1}" href="${it[2]}"><span class="no">0${i + 1}</span><div><h3>${esc(it[0])}</h3><p>${esc(it[1])}</p></div><span class="arr">→</span></a>`).join('');
-  return `<section class="sec section-alt" id="saison"><div class="wrap"><div class="head"><h2 class="serif rv">${h2}</h2></div><p class="intro rv">${esc(intro)}</p><div class="list">${list}</div><p class="rv" style="margin-top:18px">Hausverwaltung oder Gewerbe? <a href="/fuer-hausverwaltungen/">Objektbetreuung mit Winterdienst und Laub →</a></p></div></section>`;
+  const fuss = (winter ? '<p>Winterdienst läuft als Saisonvertrag über den Partner-Fachbetrieb: <a href="/winterdienst/">Zum Winterdienst →</a></p>' : '') +
+    '<p>Hausverwaltung oder Gewerbe? <a href="/fuer-hausverwaltungen/">Objektbetreuung mit Winterdienst und Laub →</a></p>';
+  const abbau = bis && weg ? [` data-bis="${esc(bis)}"`, weg] : ['', ''];
+  return `<section class="sec section-alt" id="saison"${abbau[0]}>${SAISON_CSS}<div class="wrap"><div class="head"><h2 class="serif rv">${h2}</h2></div><p class="intro rv">${esc(intro)}</p><div class="wx">${kasten}<div class="list">${list}</div></div><div class="wx-foot rv">${fuss}</div></div>${abbau[1]}</section>`;
 }
 
 

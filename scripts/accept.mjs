@@ -433,7 +433,7 @@ page('kontakt/index.html', 'KONTAKT', h => {
   const ZGS = { hausverwaltungen: '/fuer-hausverwaltungen/', firmen: '/fuer-firmen/', pflegeeinrichtungen: '/fuer-pflegeeinrichtungen/', bestatter: '/fuer-bestatter/' };
   const eh = t => String(t).replace(/&/g, '&amp;');
   const main = h => h.slice(h.indexOf('</header>'), h.indexOf('<footer'));
-  const text = h => main(h).replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ');
+  const text = h => main(h).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ');
   const wortzahl = h => (text(h).match(/[A-Za-zÄÖÜäöüß0-9€][\wÄÖÜäöüß€.,–-]*/g) || []).length;
   const VERBOTEN = [[/zzgl\.? ?MwSt|zuzüglich (Mehrwertsteuer|MwSt)/i, 'zzgl. MwSt.'], [/ohne Subunternehmer/i, 'ohne Subunternehmer'], [/alles aus einer Hand/i, 'alles aus einer Hand'], [/Kleinunternehmer/i, 'Kleinunternehmer'], [/\bversichert\b/i, 'versichert'], [/Visitenkarten/i, 'Visitenkarten']];
   const verboten = h => VERBOTEN.filter(([re]) => re.test(text(h))).map(([, n]) => n);
@@ -459,7 +459,8 @@ page('kontakt/index.html', 'KONTAKT', h => {
     // Startseiten-Text ±5 % (Ausnahme: das neue Band) gegen den Stand im HEAD des Worktrees
     let basis = null; try { basis = execFileSync('git', ['show', 'HEAD:website/index.html'], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 }); } catch { /* ohne Git: Check entfällt */ }
     if (basis) {
-      const jetzt = wortzahl(h.replace(band, '').replace(/<section class="advent [\s\S]*?<\/section>/g, '')), vorher = wortzahl(basis.replace(/<section class="advent [\s\S]*?<\/section>/g, ''));   // befristeter Advents-Rabatt (scripts/aktion.mjs) zählt nicht zum Dauertext, auf beiden Seiten des Vergleichs (HEAD kann ihn schon enthalten)
+      const ADVENT_RE = /<(section|aside) class="advent [\s\S]*?<\/\1>/g;   // Streifen (section) und Kasten im Winter-Block (aside), Umbau 30.11.2026
+      const jetzt = wortzahl(h.replace(band, '').replace(ADVENT_RE, '')), vorher = wortzahl(basis.replace(ADVENT_RE, ''));   // befristeter Advents-Rabatt (scripts/aktion.mjs) zählt nicht zum Dauertext, auf beiden Seiten des Vergleichs (HEAD kann ihn schon enthalten)
       check(T, `Startseiten-Text ±5 % ohne Band (HEAD ${vorher} → jetzt ${jetzt})`, Math.abs(jetzt - vorher) / vorher <= 0.05);
       const kern = ['Haus und Garten', 'Unsere Kernleistungen', 'Echte Ergebnisse zum Durchziehen'];
       check(T, 'Startseiten-Kerntexte unverändert (H1, Kernleistungen, Galerie)', kern.every(s => has(basis, s) === has(h, s)));
