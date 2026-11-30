@@ -62,6 +62,7 @@ page('heckenschnitt/index.html', 'HUB heckenschnitt', h => {
   check('heckenschnitt', 'gstrip', classCount(h, 'gstrip') >= 1);
   check('heckenschnitt', 'galerie', has(h, 'id="galerie"'));
   check('heckenschnitt', 'kein Kalender/Kompass/Projekt', classCount(h, 'cal') === 0 && classCount(h, 'cal-months') === 0 && !has(h, 'id="kalender"') && !has(h, 'id="ktab-') && !has(h, 'id="kp-') && classCount(h, 'pills') === 0 && classCount(h, 'echt-card') === 0 && (!has(h, 'id="heckenarten"') || classCount(h, 'bl') >= 1));
+  check('heckenschnitt', 'Einsätze 11/2026 (Owner 30.11.2026): Abschnitt #einsaetze mit zwei echten Paar-Bildern, eigener Baustein ohne echt-card', has(h, 'id="einsaetze"') && has(h, 'echt-hecke-kirschlorbeer-paar-2026-11') && has(h, 'echt-hecke-thuja-paar-2026-11'));
   check('heckenschnitt', 'kein Stubben-Querverweis', !has(h, 'Stubben und Wurzeln noch im Boden?'));
   check('heckenschnitt', 'tl', classCount(h, 'tl') >= 1);
   check('heckenschnitt', 'faq', classCount(h, 'faq') >= 1);

@@ -180,7 +180,18 @@ for (const [rel, label, o] of LPS) page(rel, label, h => {
     // --- „Betrieb aus Falkensee“ (Wortlaut der B-Anzeigen) sichtbar im Trust-Block (nicht Gewerbe)
     if (!o.gewerbe) check(id, 'Trust-Block nennt wörtlich „Betrieb aus Falkensee“', /<div class="trust-row lp-checks">[\s\S]*?<b>Betrieb aus Falkensee<\/b>/.test(h) || has(t1Text, 'Betrieb aus Falkensee'));
     // --- Aktionskarte (v7): gleiche Karte im Hero (nach dem Formular) und in #preise, Texte aus lp.json, Bedingung ausgeschrieben, kein Sternchen
-    if (o.hecke) check(id, 'keine Aktionskarte (Hecke: aktion false, kein Aktions-Zwang)', !has(h, 'class="lp-aktion"'));
+    // Hecke: ohne eigene Aktion keine Karte. Mit eigener, laufender Aktion (lp.json lps[].aktion als Objekt, Owner 30.11.2026) genau eine Karte in #preise, keine im Hero.
+    if (o.hecke) {
+      const eAkt = ((lpJson.lps || []).find(x => x.slug === rel.split('/')[1]) || {}).aktion;
+      const eAktAktiv = !!(eAkt && typeof eAkt === 'object' && eAkt.bis) && Date.now() <= new Date(eAkt.bis + 'T23:59:59+01:00').getTime();
+      if (!eAktAktiv) check(id, 'keine Aktionskarte (Hecke: aktion false oder abgelaufen)', !has(h, 'class="lp-aktion"'));
+      else {
+        const pS2 = h.indexOf('id="preise"'), preiseH2 = pS2 > -1 ? h.slice(pS2, h.indexOf('</section>', pS2)) : '';
+        const k2 = (preiseH2.match(/<div class="lp-aktion" data-bis="[^"]+">[\s\S]*?<\/p><\/div>/) || [''])[0];
+        check(id, 'Hecke-Aktion: genau eine Karte, in #preise, Abzeichen, Titel und Bedingung aus lp.json, kein Sternchen', (h.match(/class="lp-aktion"/g) || []).length === 1 && !!k2 && has(k2, `>${escH(eAkt.badge)}<`) && has(k2, escH(eAkt.karte_titel)) && has(k2, escH(eAkt.karte_bedingung)) && !k2.includes('*'));
+        check(id, 'Hecke-Aktion: Enddatum der Karte = lp.json, Hero ohne Aktionskarte (Frist-Karte bleibt)', has(k2, `data-bis="${eAkt.bis}"`) && !has(heroH, 'class="lp-aktion"'));
+      }
+    }
     if (!o.ohneAktion && !o.hecke && aktAktiv) {
       const AK = lpJson.aktion || {};
       const karteRe = /<div class="lp-aktion" data-bis="[^"]+">[\s\S]*?<\/p><\/div>/;
@@ -320,17 +331,20 @@ for (const [rel, label, o] of LPS) page(rel, label, h => {
       const manifestIMG = JSON.parse(fs.readFileSync('assets/img/manifest.json', 'utf8'));
       const ECHT_PAAR = ['arbeit/gbp-hecke-05-vorher', 'arbeit/gbp-hecke-05-nachher'];
       const ECHT_EINZEL = ['arbeit/gbp-hecke-06-einfahrt', 'arbeit/gbp-hecke-10-leiter']; // 06.11. abends: 08 Kirschlorbeer raus (Owner), Leiter-Foto (Thuja-Rückschnitt 10/2026) rein
+      // Owner 30.11.2026: zwei echte Auftragspaare aus den Einsätzen 24./25.11.2026 als Paar-Bild (Vorher oben, Nachher unten in EINER Datei, Labels im Bild, verschiedene Standorte, deshalb kein Regler).
+      // Kirschlorbeer-Nachher = echtes Auftragsfoto, mit KI (Higgsfield) nachgeschärft und aufgehellt, Owner-Entscheid Maurice 30.11.2026 („nimm das bearbeitete Bild“); Umriss, Höhe und Lücken gegen das Original geprüft. Als Einzelkarte bzw. Hero foto erlaubt.
+      const ECHT_PAARBILD = ['arbeit/echt-hecke-kirschlorbeer-paar-2026-11', 'arbeit/echt-hecke-thuja-paar-2026-11'];
       const paarEcht = f => !f.vn && f.vorher === ECHT_PAAR[0] && f.nachher === ECHT_PAAR[1] && ECHT_PAAR.every(k => manifestIMG[k]);
-      const einzelEcht = f => !f.vn && !f.vorher && ECHT_EINZEL.includes(f.slug) && !!manifestIMG[f.slug];
+      const einzelEcht = f => !f.vn && !f.vorher && (ECHT_EINZEL.includes(f.slug) || ECHT_PAARBILD.includes(f.slug)) && !!manifestIMG[f.slug];
       if (hero.typ === 'ba') check(id, 'Hecke: Hero ba nur mit dem echten Paar arbeit/gbp-hecke-05-vorher/-nachher', paarEcht(hero));
-      if (hero.typ === 'foto') check(id, 'Hecke: Hero foto nur arbeit/gbp-hecke-06-einfahrt (echtes Foto, Mitarbeiter von hinten, kein KI-Bild)', hero.slug === 'arbeit/gbp-hecke-06-einfahrt' && !!manifestIMG[hero.slug]);
+      if (hero.typ === 'foto') check(id, 'Hecke: Hero foto nur arbeit/gbp-hecke-06-einfahrt oder echtes Paar-Bild 11/2026 (kein KI-Bild)', (hero.slug === 'arbeit/gbp-hecke-06-einfahrt' || ECHT_PAARBILD.includes(hero.slug)) && !!manifestIMG[hero.slug]);
       check(id, `Hecke: Hero im Output = lp.json (lp-hero-${hero.typ}), kein stiller Rückfall auf Text`, new RegExp(`<section class="phero lp-hero lp-hero-${hero.typ}[ "]`).test(h));
-      check(id, 'Hecke: Galerie-Einträge (fotos) nur echtes Paar 05 oder Einzelfotos 06/Leiter, kein vn/-Paar', (en.fotos || []).every(f => paarEcht(f) || einzelEcht(f)));
+      check(id, 'Hecke: Galerie-Einträge (fotos) nur echtes Paar 05, Einzelfotos 06/Leiter oder Paar-Bild 11/2026, kein vn/-Paar', (en.fotos || []).every(f => paarEcht(f) || einzelEcht(f)));
       check(id, 'Hecke: kein Bild aus vn/ und kein KI-Stimmungsbild (bg-hecke, svc-*-hero) im Output', !/\/assets\/img\/vn\//.test(h) && !/\/assets\/img\/(bg-hecke|svc-[a-z-]+-hero)-/.test(h));
       const baImgs = [...h.matchAll(/<div class="ba[ "][^>]*>\s*<img src="([^"]+)"[^>]*><img class="ba-top" src="([^"]+)"/g)].flatMap(m => [m[1], m[2]]);
       check(id, `Hecke: alle Slider-Bilder (${baImgs.length}) = echtes Paar arbeit/gbp-hecke-05-*`, baImgs.every(u => /\/assets\/img\/arbeit\/gbp-hecke-05-(vorher|nachher)-\d+\.webp$/.test(u)));
       const bilder = [...h.matchAll(/\/assets\/img\/([a-z0-9\/_-]+?)(?:-\d+)?\.(?:webp|avif|jpg|png)/g)].map(m => m[1]).filter(x => x.startsWith('arbeit/') || x.startsWith('vn/'));
-      check(id, 'Hecke: alle Arbeitsfotos im Output sind arbeit/gbp-hecke-*', bilder.every(x => /^arbeit\/gbp-hecke-(05|06|10)-/.test(x)));
+      check(id, 'Hecke: alle Arbeitsfotos im Output sind arbeit/gbp-hecke-* oder Paar-Bild 11/2026', bilder.every(x => /^arbeit\/gbp-hecke-(05|06|10)-/.test(x) || ECHT_PAARBILD.includes(x)));
       // Galerie (#fotos): Vorhandensein je Seite (Entfernung: keine Galerie), Überschrift „So sieht unsere Arbeit aus“, Hinweis „Fotos von unseren Einsätzen im Havelland“, keine Bild-Labels, keine Ortsnamen je Bild
       const fS = h.indexOf('id="fotos"'), fH = fS > -1 ? h.slice(fS, h.indexOf('</section>', fS)) : '';
       const nKarten = (fH.match(/<div class="ba"|<div class="lp-fotokarte"/g) || []).length;

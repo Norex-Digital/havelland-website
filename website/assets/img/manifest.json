@@ -1737,5 +1737,29 @@
 "avif": true,
 "fb_ext": "jpg",
 "fb_w": 720
+},
+"arbeit/echt-hecke-kirschlorbeer-paar-2026-11": {
+"w": 1080,
+"h": 1295,
+"widths": [
+480,
+768,
+1024
+],
+"avif": true,
+"fb_ext": "jpg",
+"fb_w": 1024
+},
+"arbeit/echt-hecke-thuja-paar-2026-11": {
+"w": 1080,
+"h": 1295,
+"widths": [
+480,
+768,
+1024
+],
+"avif": true,
+"fb_ext": "jpg",
+"fb_w": 1024
 }
 }

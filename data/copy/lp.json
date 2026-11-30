@@ -1596,6 +1596,12 @@
       "form_subject": "Neue Anfrage (Ads-LP Hecke heckenschnitt)",
       "fotos": [
         {
+          "slug": "arbeit/echt-hecke-thuja-paar-2026-11",
+          "cap": "Thuja-Hecke",
+          "sub": "Vorher und Nachher",
+          "alt": "Thuja-Hecke vor und nach dem Formschnitt, vorher mit Beulen und Lücken, nachher als gerade Wand"
+        },
+        {
           "slug": "arbeit/gbp-hecke-06-einfahrt",
           "cap": "Hohe Hecke",
           "sub": "an einer Einfahrt",
@@ -1806,6 +1812,12 @@
       "form_subject": "Neue Anfrage (Ads-LP Hecke hecke-zurueckschneiden)",
       "fotos": [
         {
+          "slug": "arbeit/gbp-hecke-06-einfahrt",
+          "cap": "Hohe Hecke",
+          "sub": "an einer Einfahrt",
+          "alt": "Mitarbeiter im Firmenshirt von hinten vor einer hohen, überwachsenen Hecke an einer Einfahrt"
+        },
+        {
           "slug": "arbeit/gbp-hecke-10-leiter",
           "cap": "Thuja-Hecke",
           "sub": "Rückschnitt von der Leiter",
@@ -1821,8 +1833,8 @@
       ],
       "hero": {
         "typ": "foto",
-        "slug": "arbeit/gbp-hecke-06-einfahrt",
-        "alt": "Mitarbeiter im Firmenshirt von hinten vor einer hohen, überwachsenen Hecke an einer Einfahrt"
+        "slug": "arbeit/echt-hecke-kirschlorbeer-paar-2026-11",
+        "alt": "Kirschlorbeer-Hecke vor und nach dem Rückschnitt, vorher über den Weg gewachsen, nachher in der Höhe gekürzt"
       },
       "testimonials_h2": "Was Kundinnen und Kunden schreiben",
       "testimonials_h2_em": "schreiben",

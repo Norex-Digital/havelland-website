@@ -306,7 +306,10 @@ export function buildLp(d) {
   const akt = cp.aktion && cp.aktion.bis && Date.now() <= new Date(cp.aktion.bis + 'T23:59:59+01:00').getTime() ? cp.aktion : null;
   // v7: eine Aktionskarte für Hero und #preise (badge, karte_titel, karte_bedingung), Bedingung ausgeschrieben, kein Sternchen (Spec 09 §5).
   const aktKarte = aktionKarte(akt, { esc, escA });
-  const AKTION_JS = akt ? `<script>(function(){var n=Date.now();Array.prototype.forEach.call(document.querySelectorAll('.lp-aktion[data-bis]'),function(el){if(n>new Date(el.getAttribute('data-bis')+'T23:59:59+01:00').getTime())el.remove()})})();</script>` : '';
+  // Hecke (Owner 30.11.2026): eigene Aktion je LP (lp.aktion als Objekt wie Root „aktion“). Karte nur in #preise, im Hero bleibt die Frist-Karte.
+  const aktAktivOf = a => (a && a.bis && Date.now() <= new Date(a.bis + 'T23:59:59+01:00').getTime()) ? a : null;
+  const AKTION_SCRIPT = `<script>(function(){var n=Date.now();Array.prototype.forEach.call(document.querySelectorAll('.lp-aktion[data-bis]'),function(el){if(n>new Date(el.getAttribute('data-bis')+'T23:59:59+01:00').getTime())el.remove()})})();</script>`;
+  const AKTION_JS = akt ? AKTION_SCRIPT : '';
 
   // Google-Kennzahl aus proof.google_reviews mit derselben Live-Schwelle wie trustLine in generate.mjs (Prinzip 6: keine hartcodierten Zahlen in lp.json).
   const gr = (proof && proof.google_reviews) || {};
@@ -435,7 +438,8 @@ ${alt}
     const quick = (lp.objekte || []).length ? `<div class="lp-quick"><p class="lp-quick-l" id="q-${escA(lp.slug)}">${esc(txt(lp, 'quick_label', 'Was soll geräumt werden?'))}</p><div class="lp-quick-c" role="group" aria-labelledby="q-${escA(lp.slug)}">${lp.objekte.map(o => `<a href="#anfrage" data-obj="${escA(o)}">${objLabel(o, lp)}</a>`).join('')}</div></div>` : '';
     const pos = lp.form_pos === 'nach-preis' ? 'nach-preis' : 'hero';
     const heroForm = pos === 'hero' ? `<div class="lp-hero-form">${form(lp, 'hero', wa)}</div>` : '';
-    const aktLp = lp.aktion === false ? '' : aktKarte;
+    const lpAkt = lp.aktion && typeof lp.aktion === 'object' ? aktAktivOf(lp.aktion) : null;
+    const aktLp = lp.aktion === false ? '' : (lp.aktion && typeof lp.aktion === 'object' ? aktionKarte(lpAkt, { esc, escA }) : aktKarte);
     const aktHero = lp.raeumung === false ? fristKarte(lp.frist, { esc }) : aktLp; // Hecke: Frist-Karte statt Aktion (nur im Hero)
     const heroCta = pos === 'nach-preis' ? `<div class="cta-row lp-cta"><a class="btn btn-acc" href="#anfrage">${esc(lp.cta)}</a><a class="btn btn-line" href="tel:${tel}">${PHONE_SVG} Anrufen: ${telDisp}</a><a class="btn btn-line" href="${wa}">WhatsApp mit Foto</a></div>` : '';
     const person = lp.kontaktperson && lp.kontaktperson.zeigen && lp.kontaktperson.slug && pic(lp.kontaktperson.slug)
@@ -471,7 +475,7 @@ ${kontaktSec}
     const baJs = /class="ba[ "]/.test(main) ? LP_BA_JS : '';
     const html = head(lp.title, lp.meta, url, orgSchema(), { noindex: true, extraHead: FONT_PRELOAD + LP_CSS + (lp.raeumung === false ? HECKE_CSS : '') + lpAttribJS(consentKey) })
       + lpHeader('/') + main + lpFooter + lpScta(lp.wa_text || 'Hallo, ich hätte gern eine kostenlose Besichtigung.') + SCTA_WAIT_JS
-      + CONSENT_BANNER + TRACK_EVENTS + lpFormJS(lp.slug, dankeOf(lp), consentKey, txt(lp, 'msg_objekt', 'Bitte wählen Sie aus, was geräumt werden soll.')) + resetJS + baJs + (lp.raeumung === false ? HECKE_JS : '') + AKTION_JS + '</body></html>';
+      + CONSENT_BANNER + TRACK_EVENTS + lpFormJS(lp.slug, dankeOf(lp), consentKey, txt(lp, 'msg_objekt', 'Bitte wählen Sie aus, was geräumt werden soll.')) + resetJS + baJs + (lp.raeumung === false ? HECKE_JS : '') + (AKTION_JS || (lpAkt ? AKTION_SCRIPT : '')) + '</body></html>';
     write(url, html);
     n++;
   }

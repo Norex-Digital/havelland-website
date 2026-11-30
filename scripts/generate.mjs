@@ -254,6 +254,14 @@ function rotate(arr, seed, n) { if (!arr || !arr.length) return []; const out = 
 // ---------- BILDER: Manifest + zentrale <picture>-Komponente (AVIF/WebP/Fallback, responsive) ----------
 const IMG = JSON.parse(fs.readFileSync('assets/img/manifest.json', 'utf8'));
 // pic(): <picture style="display:contents"> -> bestehende .main/.pic-CSS-Regeln greifen weiter aufs <img>. LCP-Bild: fetchpriority statt fehleranfälligem preload bei <picture>.
+// Owner 30.11.2026: zwei echte Auftragspaare (Einsätze 11/2026) auf dem Hecken-Hub, zusätzlich zu den Beispielpaaren. Paar-Bild = Vorher oben, Nachher unten in einer Datei.
+function letzteEinsaetze(altSec = false) {
+  const karte = (slug, h3, p, alt, d) => `<figure class="einsatz rv${d}" style="margin:0"><div style="border-radius:var(--r-image);overflow:hidden;box-shadow:var(--sh-photo);line-height:0">${pic(slug, { alt, sizes: '(max-width:899px) 92vw, 540px' })}</div><figcaption style="margin-top:20px"><h3 style="font-family:var(--font-display);font-size:clamp(22px,2.4vw,26px);font-weight:600;margin:0 0 8px">${esc(h3)}</h3><p style="color:var(--muted-d);margin:0">${esc(p)}</p></figcaption></figure>`;
+  return `<section class="sec${altSec ? ' section-alt' : ''}" id="einsaetze"><div class="wrap"><div class="head"><h2 class="serif rv">Aus unseren letzten Einsätzen</h2></div><div class="echt-grid">` +
+    karte('arbeit/echt-hecke-kirschlorbeer-paar-2026-11', 'Kirschlorbeer, in der Höhe gekürzt.', 'Einsatz im November 2026. Die Hecke war über den Weg gewachsen. Wir haben sie in der Höhe gekürzt und den Grünschnitt abgefahren.', 'Kirschlorbeer-Hecke vor und nach dem Rückschnitt, vorher über den Weg gewachsen, nachher in der Höhe gekürzt', '') +
+    karte('arbeit/echt-hecke-thuja-paar-2026-11', 'Thuja, wieder eine gerade Wand.', 'Einsatz im November 2026. Vorher Beulen und Lücken, nachher gerade Kanten. Wir haben den Grünschnitt abgefahren und die Fläche davor freigeblasen.', 'Thuja-Hecke vor und nach dem Formschnitt, vorher mit Beulen und Lücken, nachher als gerade Wand', ' d1') +
+    `</div></div></section>`;
+}
 function pic(slug, { cls = '', alt = '', sizes = '100vw', lcp = false, eager = false, decorative = false } = {}) {
   const m = IMG[slug];
   if (!m) return '';
@@ -687,6 +695,7 @@ function hub(s) {
     if (c && c.ergebnisse === 'karussell') beweis = `<section class="sec${alt() ? ' section-alt' : ''}" id="galerie"><div class="wrap"><div class="head"><h2 class="serif rv">Ergebnisse zum Durchziehen</h2></div>${karussell()}${archivGrid(undefined, { ctaHref: '/kontakt/#anfrage', compact: true })}</div></section>`;
     else if (c && c.ergebnisse && Array.isArray(c.ergebnisse.paare)) { alt(); beweis = ergebnisPaare({ paare: c.ergebnisse.paare }); }
     else if (c && Array.isArray(c.vorteile) && c.vorteile.length) beweis = vorteileBlock({ items: c.vorteile, frist: fristData, alt: alt() });
+    if (s.slug === 'heckenschnitt' || s.slug === 'hecke-zurueckschneiden') beweis += letzteEinsaetze(alt());   // Owner 30.11.2026: echte Einsätze 11/2026 zusätzlich zu den Beispielen
     // Zwischen-CTA (20.10., Spec §3.3 Pkt. 4, Copy H5/H16): entfällt, wenn der Beweis einen eigenen Button hat (Karussell-CTA-Kachel, Frist-Block).
     // Mit Preise-Block steht er HINTER dem Preise-Block (bei Referenzprojekt hinter dem späteren von beiden, Beweis vor CTA), mit Ein-Button-Text; ohne Preise-Block an der alten Stelle, Text weicht vom Abschluss-Band ab.
     const blocksArr = (c && Array.isArray(c.blocks)) ? c.blocks : [];
