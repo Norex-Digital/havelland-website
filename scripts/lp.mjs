@@ -196,6 +196,7 @@ body:has(.consent:not([hidden])) .lp-foot{padding-bottom:210px}
 .lp-alt a:active{scale:.96}
 @media(hover:hover){.lp-alt a:hover{background:var(--paper);text-decoration:none}}
 @media(max-width:599px){.lp-form{gap:8px}.lp-form legend{margin:0 2px 6px;font-size:13.5px}.lp-form .frow{gap:8px}.lp-form .fld input{min-height:50px;padding:22px 14px 6px}.lp-form .fld>span{top:8px}.lp-form .ffoot{gap:8px}.lp-form .more{margin:-4px 0 -2px}.lp-form{padding:10px 12px 12px}.lp-form .chk{min-height:40px;padding:0 2px;font-size:13px}.lp-form .more summary{min-height:44px}}
+@media(max-width:520px){.lp-form .seg4{grid-template-columns:repeat(2,minmax(0,1fr))}.lp-form .seg4 label+label::before{display:none}}
 @media(max-width:399px){.lp-form .seg label{font-size:14px;padding:0 2px}.lp-alt a{font-size:14px;padding:0 6px;gap:5px}.lp-alt a svg{width:15px;height:15px}}
 @media(min-width:760px){
 .lp-form{padding:14px;gap:12px}
@@ -393,7 +394,7 @@ export function buildLp(d) {
       ? `<p class="lp-alt"><a href="tel:${tel}">${PHONE_SVG} ${telDisp}</a><a href="${wa}">WhatsApp mit Foto</a></p>`
       : `<p class="kf-alt">Lieber direkt? <a href="tel:${tel}">Anrufen: ${telDisp}</a> · <a href="${wa}">WhatsApp schreiben</a></p>`;
     return `<form id="anfrage" class="kf lp-form" action="https://api.web3forms.com/submit" method="POST">${hidden}${attrib}
-<fieldset class="f-obj"><legend>${esc(txt(lp, 'form_legend', 'Was soll geräumt werden – und wo?'))}</legend><div class="seg${(lp.objekte || []).length === 3 ? ' seg3' : ''}${lp.raeumung === false ? ' seg-soft' : ''}">${chips}</div></fieldset>
+<fieldset class="f-obj"><legend>${esc(txt(lp, 'form_legend', 'Was soll geräumt werden – und wo?'))}</legend><div class="seg${(lp.objekte || []).length === 3 ? ' seg3' : ''}${(lp.objekte || []).length === 4 && lp.raeumung === false ? ' seg4' : ''}${lp.raeumung === false ? ' seg-soft' : ''}">${chips}</div></fieldset>
 <div class="frow"><label class="fld"><span>PLZ oder Ort</span><input name="ort" autocomplete="postal-code" enterkeyhint="next" placeholder="z. B. 14612 Falkensee" required></label>
 <label class="fld"><span>Name</span><input name="name" autocomplete="name" enterkeyhint="next" required></label>
 <label class="fld"><span>Telefon oder E-Mail</span><input name="kontakt" type="text" autocomplete="tel" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="für Rückruf oder Angebot" required></label></div>
@@ -461,7 +462,7 @@ ${alt}
     const galHtml = gallery(lp, H.key); // Hecke-Zonenfolge: Ablauf und Galerie wechseln hell/paper (Design-Review 06.11.)
     const main = `<main id="top">
 <section class="phero lp-hero ${H.cls}${lp.raeumung === false ? ' lp-hecke' : ''}"${lp.lead_mobil ? ' data-lead-mobil' : ''}${lp.h1.length > 80 ? ' data-h1-lang' : ''}${h1Tail ? ' data-h1-tail' : ''}>${leaf('hleaf')}<div class="wrap grid"><div><span class="kick"><span class="dot"></span> ${kicko}</span>${trustZeile(lp.trust_zeile, esc)}<h1>${h1o}</h1><p class="lp-ort${String(lp.lead || '').includes(lowerFirst(lp.ort_satz || ORT_SATZ)) ? ' lp-ort-dup' : ''}">${esc(lp.ort_satz || ORT_SATZ)}</p><p class="lead">${esc(lp.lead)}</p>
-${heroPreis}${heroForm || quick}${heroForm && revOn ? zitat(zitatOf(lp), esc) : ''}${aktHero}${heroCta}
+${heroPreis}${heroForm || quick}${heroForm && revOn ? zitat(zitatOf(lp), esc) : ''}${lp.raeumung === false ? aktLp : ''}${aktHero}${heroCta}
 ${punkte(lp.trust, esc)}${person}</div>${H.shot}</div></section>${ortJs}
 ${wwt}${pfk}
 ${lp.raeumung === false ? rvIn(zusagenBand(cp.zusagen_hecke, esc)) : rvIn(gstripFrom((lp.nutzen || []).map(x => ({ h: esc(x.h), p: esc(x.p) }))))}

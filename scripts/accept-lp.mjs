@@ -70,7 +70,7 @@ const posOf = rel => entryOf(rel).form_pos || 'hero';
 const LPS = [
   ['lp/haushaltsaufloesung-havelland/index.html', 'LP haushaltsaufloesung', { reviews: true, ba: 2, mitAktion: true, einstieg: true }],
   ['lp/messie-wohnung-raeumung/index.html', 'LP messie', { reviews: true, ortSwap: true }],
-  ['lp/gewerbe-entruempelung/index.html', 'LP gewerbe', { reviews: true, gewerbe: true }],
+  ['lp/gewerbe-entruempelung/index.html', 'LP gewerbe', { reviews: true, gewerbe: true, ohneAktion: true }],
   ['lp/nachlass-aufloesung/index.html', 'LP nachlass', { reviews: true, ohneAktion: true, keinAbPreis: true, ortSwap: true, nachlassFaq: true }],
   ['lp/wohnungsaufloesung/index.html', 'LP wohnung', { reviews: true }],
   ['lp/haus-entruempeln/index.html', 'LP haus', { reviews: true, ortSwap: true, ohneAktion: true }],
@@ -187,7 +187,7 @@ for (const [rel, label, o] of LPS) page(rel, label, h => {
     // --- „Betrieb aus Falkensee“ (Wortlaut der B-Anzeigen) sichtbar im Trust-Block (nicht Gewerbe)
     if (!o.gewerbe) check(id, 'Trust-Block nennt wörtlich „Betrieb aus Falkensee“', /<div class="trust-row lp-checks">[\s\S]*?<b>Betrieb aus Falkensee<\/b>/.test(h) || has(t1Text, 'Betrieb aus Falkensee'));
     // --- Aktionskarte (v7): gleiche Karte im Hero (nach dem Formular) und in #preise, Texte aus lp.json, Bedingung ausgeschrieben, kein Sternchen
-    // Hecke: ohne eigene Aktion keine Karte. Mit eigener, laufender Aktion (lp.json lps[].aktion als Objekt, Owner 30.11.2026) genau eine Karte in #preise, keine im Hero.
+    // Hecke: ohne eigene Aktion keine Karte. Mit eigener, laufender Aktion (lp.json lps[].aktion als Objekt, Owner 30.11.2026) zwei Karten: im Hero nach dem Formular (Frist-Karte bleibt) und in #preise.
     if (o.hecke) {
       const eAkt = aktionVon(lpJson.aktion, ((lpJson.lps || []).find(x => x.slug === rel.split('/')[1]) || {}).aktion);
       const eAktAktiv = aktionAktiv(eAkt);
@@ -195,8 +195,8 @@ for (const [rel, label, o] of LPS) page(rel, label, h => {
       else {
         const pS2 = h.indexOf('id="preise"'), preiseH2 = pS2 > -1 ? h.slice(pS2, h.indexOf('</section>', pS2)) : '';
         const k2 = (preiseH2.match(/<div class="lp-aktion" data-bis="[^"]+">[\s\S]*?<\/p><\/div>/) || [''])[0];
-        check(id, 'Hecke-Aktion: genau eine Karte, in #preise, Abzeichen, Titel und Bedingung aus lp.json, kein Sternchen', (h.match(/class="lp-aktion"/g) || []).length === 1 && !!k2 && has(k2, `>${escH(eAkt.badge)}<`) && has(k2, escH(eAkt.karte_titel)) && has(k2, escH(eAkt.karte_bedingung)) && !k2.includes('*'));
-        check(id, 'Hecke-Aktion: Enddatum der Karte = lp.json, Hero ohne Aktionskarte (Frist-Karte bleibt)', has(k2, `data-bis="${eAkt.bis}"`) && !has(heroH, 'class="lp-aktion"'));
+        check(id, 'Hecke-Aktion: zwei Karten (Hero + #preise), in #preise Abzeichen, Titel und Bedingung aus lp.json, kein Sternchen', (h.match(/class="lp-aktion"/g) || []).length === 2 && !!k2 && has(k2, `>${escH(eAkt.badge)}<`) && has(k2, escH(eAkt.karte_titel)) && has(k2, escH(eAkt.karte_bedingung)) && !k2.includes('*'));
+        check(id, 'Hecke-Aktion: Enddatum der Karte = lp.json, Hero-Karte nach dem Formular, Frist-Karte bleibt', has(k2, `data-bis="${eAkt.bis}"`) && (heroH.match(/class="lp-aktion"/g) || []).length === 1 && heroH.indexOf('class="lp-aktion"') > heroH.indexOf('id="anfrage"') && has(heroH, 'class="lp-frist"'));
       }
     }
     if (!o.ohneAktion && !o.hecke && aktAktiv) {
@@ -250,7 +250,7 @@ for (const [rel, label, o] of LPS) page(rel, label, h => {
     check(id, '>= 3 Objekt-Chips', (h.match(/name="objekt"/g) || []).length >= 3);
     const nObj = (entryOf(rel).objekte || []).length;
     const segSoft = o.hecke ? ' seg-soft' : ''; // Hecke (Designdurchgang 06.11.): dezenter Chip-Zustand, kurze Labels auf jeder Breite
-    check(id, `Objekt-Leiste mit ${nObj} Spalten (seg3 nur bei 3 Objekten${o.hecke ? ', Hecke: seg-soft' : ''})`, nObj === 3 ? has(h, `<div class="seg seg3${segSoft}"><label><input type="radio" name="objekt"`) : has(h, `<div class="seg${segSoft}"><label><input type="radio" name="objekt"`));
+    check(id, `Objekt-Leiste mit ${nObj} Spalten (seg3 nur bei 3 Objekten${o.hecke ? ', Hecke: seg-soft' : ''})`, nObj === 3 ? has(h, `<div class="seg seg3${segSoft}"><label><input type="radio" name="objekt"`) : has(h, `<div class="seg${o.hecke && nObj === 4 ? ' seg4' : ''}${segSoft}"><label><input type="radio" name="objekt"`));   // seg4: vier Chips mobil 2×2 (Hecke + Obstbaum)
     // --- Zweitwege (M3): Hero-Variante Buttons, Variante A Textlinks
     if (pos === 'hero') check(id, 'Zweitwege Anruf + WhatsApp (lp-alt)', /<p class="lp-alt">[\s\S]*?href="tel:[\s\S]*?href="https:\/\/wa\.me\//.test(h));
     // --- Wording (S-urteil 12, lp.json _meta)
@@ -316,7 +316,7 @@ for (const [rel, label, o] of LPS) page(rel, label, h => {
       const en = entryOf(rel);
       const obst = en.slug === 'obstbaumschnitt'; // Obstbaum-LP (30.11.2026): Winterschnitt-Karte statt § 39-Frist (die Hecken-Frist gilt für Obstbäume nicht), Hero-Foto Leiter, keine Preiszahl
       // Preise: kein €-Betrag, kein Meterpreis in Sichttext, Title, Meta und JS-Strings; Selbsttest mit Testbetrag (muss rot werden)
-      check(id, 'Hecke: kein €-/Euro-Betrag in Sichttext, Title, Meta und JS-Strings', betragFrei(h));
+      check(id, 'Hecke: kein €-/Euro-Betrag in Sichttext, Title, Meta und JS-Strings (Preis-Blöcke und der Preisfaktoren-Satz mit der Zahl aus lp.json sind eigens geprüft)', betragFrei(h.replace(/<section class="sec[^"]*" id="preisfaktoren">[\s\S]*?<\/section>/, ' ')));
       check(id, 'Hecke: kein Meterpreis (je/pro Meter, lfm, laufende Meter, Meterpreis, Quadratmeterpreis) in Sichttext, Title, Meta und JS-Strings', meterFrei(h));
       check(id, 'Selbsttest: „99 €“ im Sichttext → Betrags-Gate rot', !betragFrei(h.replace('</main>', ' 99 €</main>')));
       check(id, 'Selbsttest: „99 €“ im Title → Betrags-Gate rot', !betragFrei(h.replace('</title>', ' 99 €</title>')));
@@ -369,7 +369,7 @@ for (const [rel, label, o] of LPS) page(rel, label, h => {
       check(id, `Hecke: 3 Leistungs-Kacheln vor dem Formular, erste = eigene Leistung (lp.json kacheln), je mit data-obj aus objekte`, lt.length === 3 && !!lt[0][1] && !lt[1][1] && lt.every((m, i) => m[2] === en.kacheln.items[i].obj && en.objekte.includes(m[2])) && hH.indexOf('class="lp-tiles') < hH.indexOf('id="anfrage"'));
       check(id, 'Hecke: Kacheln ohne Preis, ohne Betrag, ohne „ab“-Zeile (die Ab-Preiszeile preis.ab ist ein eigener Block, unten geprüft)', !/class="pp"><small>ab<\/small>/.test(hH) && !PREIS_RE.test(textOf(ohnePB(hH))));
       check(id, 'Hecke: Frist-Karte (.lp-frist) nach dem Formular, Titel und Bedingung aus lp.json, kein Prozent, kein Dringlichkeitswort', hH.indexOf('class="lp-frist"') > hH.indexOf('id="anfrage"') && has(hH, escH(en.frist.titel)) && has(hH, escH(en.frist.bedingung)) && !/%|nur noch|letzte|schnell sichern|jetzt sichern|begrenzt/i.test(textOf(hH.slice(hH.indexOf('class="lp-frist"'), hH.indexOf('class="lp-frist"') + 700))));
-      if (obst) check(id, 'Obstbaum: Winterschnitt-Karte statt Hecken-Frist: nennt „November bis März“ und die Leistungsgrenze (Boden/Leiter, keine Fällung), kein § 39 / 28. Februar', /November bis März/.test(en.frist.titel) && /Boden oder von der Leiter/.test(en.frist.bedingung) && /keine Fällung/.test(en.frist.bedingung) && !/39 BNatSchG|28\. Februar/.test(en.frist.titel + en.frist.bedingung));
+      if (obst) check(id, 'Obstbaum: Winterschnitt-Karte statt Hecken-Frist: nennt „November bis März“ und die Leistungsgrenze (Boden/Leiter, keine Kletterarbeiten, kein Hubsteiger), das Wort Fällung steht nirgends, kein § 39 / 28. Februar', /November bis März/.test(en.frist.titel) && /Boden oder von der Leiter/.test(en.frist.bedingung) && /keine Kletterarbeiten, kein Hubsteiger/.test(en.frist.bedingung) && !/Fällung/.test(sichtText(h)) && !/39 BNatSchG|28\. Februar/.test(en.frist.titel + en.frist.bedingung));
       else check(id, 'Hecke: Frist-Karte nennt § 39 BNatSchG und 28. Februar', /39 BNatSchG/.test(en.frist.titel + en.frist.bedingung) && /28\. Februar/.test(en.frist.titel + en.frist.bedingung));
       check(id, 'Hecke: vier Vertrauens-Badges mit Icon (trust-row lp-checks, 4 Einträge)', (h.match(/<div class="t"><svg/g) || []).length === 4 && ['Betrieb aus Falkensee', 'Festpreis nach Besichtigung', 'Foto-Nachweis aufs Handy', 'Kostenlose Besichtigung'].every((t, i) => (en.trust || [])[i] && en.trust[i].b === t));
       // Ablauf (Owner 06.11. abends): wie der Hub, section.sec.tl-row#ablauf, vier Schritte, .twhen-Kicker der Website; einzige Zusage „Antwort am selben Tag“ (freigegeben), keine Tages-/Terminzusage sonst
@@ -398,7 +398,11 @@ for (const [rel, label, o] of LPS) page(rel, label, h => {
       const zw = pfS > -1 ? h.slice(heroEnd2 + 10, h.lastIndexOf('<section', pfS)).replace(/<script[\s\S]*?<\/script>/g, '') : 'x<section';
       const zwSecs = (zw.match(/<section/g) || []).length;
       check(id, 'Hecke: #preisfaktoren steht direkt nach dem Hero (nur #was-wir-tun darf dazwischen)', pfS > -1 && (zwSecs === 0 || (zwSecs === 1 && /<section class="sec( section-alt)?" id="was-wir-tun"/.test(zw))));
-      check(id, 'Hecke: Preisfaktoren ohne Beträge', pfH.length > 200 && !PREIS_RE.test(textOf(pfH)));
+      { // Preisfaktoren: ohne preis.ab keine Beträge; mit preis.ab genau die Zahl aus lp.json, einmal, mit „inkl. MwSt.“ (Owner 30.11.2026, nur /lp/heckenschnitt/)
+        const zf = ((en.preis || {}).ab || {}).preis, tf = textOf(pfH).replace(/&nbsp;|\u00a0/g, ' ');
+        const bf = tf.match(/\d[\d.]*(?:,\d+)?\s?€/g) || [];
+        check(id, zf ? `Hecke: Preisfaktoren nennen genau einmal ${Number(zf).toLocaleString('de-DE')} € inkl. MwSt. (Zahl aus lp.json), sonst keinen Betrag` : 'Hecke: Preisfaktoren ohne Beträge', pfH.length > 200 && (zf ? bf.length === 1 && bf[0].replace(/\s/g, '') === `${Number(zf).toLocaleString('de-DE')}€` && new RegExp(`${Number(zf).toLocaleString('de-DE')} € inkl\\. MwSt\\.`).test(tf) : !PREIS_RE.test(textOf(pfH))));
+      }
       // Ab-Preiszeile (Owner-Entscheid 30.11.2026, lp.json preis.ab): ohne Zahl nichts im Output (kein Platzhalter, kein „ab 0 €“, kein € überhaupt); mit Zahl genau Hero-Zeile + Zeile in #preise,
       // jede mit „inkl. MwSt.“, die Zahl aus lp.json, kein Meterpreis, jeder Betrag der Seite steht in einem Preis-Block. Obstbaum: nie eine Zahl (keine Grundlage).
       {
@@ -406,12 +410,12 @@ for (const [rel, label, o] of LPS) page(rel, label, h => {
         const pbs = [...h.matchAll(/<a class="lp-pbsp[^"]*"[\s\S]*?<\/a>/g)].map(m => m[0]);
         const betraege = (sichtText(h).match(/\d[\d.]*(?:,\d+)?\s?€/g) || []);
         if (obst) check(id, 'Obstbaum: keine Preiszahl, keine Ab-Preiszeile (lp.json preis.ab.preis leer, kein € im Sichttext)', !zahl && pbs.length === 0 && betraege.length === 0 && /Pauschalpreis nach Foto oder Besichtigung, Abfuhr inklusive/.test(sichtText(h)));
-        else if (!zahl) check(id, 'Hecke: ohne preis.ab.preis nichts gerendert (kein Preisblock, kein €, kein Platzhalter)', pbs.length === 0 && !has(h, 'lp-pbsp') && betraege.length === 0 && !/ab 0|ab\s*€/.test(sichtText(h)));
+        else if (!zahl) check(id, 'Hecke: ohne preis.ab.preis nichts gerendert (kein Preisblock, kein €, kein Platzhalter)', pbs.length === 0 && !has(h, 'class="lp-pbsp') && betraege.length === 0 && !/ab 0|ab\s*€/.test(sichtText(h)));
         else {
           const betrag = `${Number(zahl).toLocaleString('de-DE')}\u00a0€`;
           check(id, `Hecke: Ab-Preiszeile „${ab.t} ab ${betrag} inkl. MwSt. ${ab.satz}“ genau 2× (Hero + #preise), beide mit „inkl. MwSt.“ und „Pauschalpreis“ und „Abfuhr inklusive“`, pbs.length === 2 && pbs.every(b => textOf(b).replace(/&nbsp;|\u00a0/g, ' ') === `${ab.t} ab ${String(betrag).replace(/\u00a0/g, ' ')} inkl. MwSt. ${ab.satz}` && /Pauschalpreis/.test(b) && /Abfuhr inklusive/.test(b)));
           check(id, 'Hecke: Zeile 1 im Hero (vor dem Formular-Abschluss, nach den Kacheln), Zeile 2 in #preise', hH.includes('lp-pbsp-hero') && hH.indexOf('lp-pbsp-hero') > hH.indexOf('class="lp-tiles') && /id="preise"[\s\S]*lp-pbsp-liste/.test(h));
-          check(id, 'Hecke: jeder Betrag im Sichttext ist die Zahl aus lp.json und steht in einem Preis-Block (kein weiterer €)', betraege.length === 3 && betraege.every(b => b.replace(/\s/g, '') === `${Number(zahl).toLocaleString('de-DE')}€`) && betragFrei(h));
+          check(id, 'Hecke: jeder Betrag im Sichttext ist die Zahl aus lp.json und steht in einem Preis-Block oder im Preisfaktoren-Satz (4 Nennungen, kein weiterer €)', betraege.length === 4 && betraege.every(b => b.replace(/\s/g, '') === `${Number(zahl).toLocaleString('de-DE')}€`) && betragFrei(h.replace(pfH, ' ')));
           check(id, 'Hecke: Preis-Blöcke ohne Meterpreis/lfm (nur die Verneinung „keinen Meterpreis“), Preis-Zeile tippbar mit data-obj aus objekte und data-via="preis"', pbs.every(b => /data-obj="[^"]+"/.test(b) && /data-via="preis"/.test(b)) && !METER_RE.test(ohneVerneinung(textOf((h.match(PB_RE) || []).join(' ')))));
           check(id, 'Hecke: Preis-Quelle dokumentiert (preis.ab._quelle) und Obergrenze: höchstens diese eine Preiszahl', /Owner-Entscheid/.test(ab._quelle || '') && new Set(betraege).size === 1);
         }

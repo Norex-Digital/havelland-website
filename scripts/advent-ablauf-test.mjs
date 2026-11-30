@@ -44,8 +44,8 @@ for (const s of ['winterdienst', 'gartenpflege', 'objektbetreuung', 'unterhaltsr
 const lps = (lpJson.lps || []).filter(l => l.aktion !== false).map(l => l.slug);   // aktion:false = bewusst ohne Karte (Nachlass, Haus)
 const lpsOhne = (lpJson.lps || []).filter(l => l.aktion === false).map(l => l.slug);
 check(`${lpsOhne.length} Anzeigen-LPs mit aktion:false tragen keine Aktionskarte (${lpsOhne.join(', ')})`, lpsOhne.every(s => !/class="lp-aktion"/.test(lies(t1, `lp/${s}`))));
-let lpOk = 0; for (const s of lps) { const h = lies(t1, `lp/${s}`); if ((h.match(/class="lp-aktion"/g) || []).length === (/lp-hecke/.test(h) ? 1 : 2) && h.includes(A.karte_titel) && h.includes(`data-bis="${A.bis}"`)) lpOk++; }
-check(`${lps.length} Anzeigen-LPs: Aktionskarte mit Titel und data-bis (Entrümpelung Hero + #preise, Hecke nur #preise) (${lpOk})`, lpOk === lps.length);
+let lpOk = 0; for (const s of lps) { const h = lies(t1, `lp/${s}`); const n = (h.match(/class="lp-aktion"/g) || []).length; if (s === 'gewerbe-entruempelung' ? n === 0 : (n === 2 && h.includes(A.karte_titel) && h.includes(`data-bis="${A.bis}"`))) lpOk++; }
+check(`${lps.length} Anzeigen-LPs: je zwei Aktionskarten (Hero nach dem Formular + #preise) mit Titel und data-bis, B2B-LP gewerbe-entruempelung ohne (${lpOk})`, lpOk === lps.length);
 check('Hecke-LP nennt „Abfuhr inklusive“, Entrümpelungs-LP den Entsorgungs-Zusatz', lies(t1, 'lp/heckenschnitt').includes(A.bedingung_hecke) && lies(t1, 'lp/wohnungsaufloesung').includes(A.karte_bedingung));
 const skripte = [home, lies(t1, 'heckenschnitt'), lies(t1, 'lp/heckenschnitt')].every(h => h.includes("'T23:59:59+01:00'"));
 check('Laufzeit-Skript (Zeitgrenze 23:59:59+01:00) in Startseite, Hub und LP', skripte);

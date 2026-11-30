@@ -400,6 +400,7 @@
     },
     {
       "slug": "gewerbe-entruempelung",
+      "aktion": false,
       "ag": "pausiert (B2B / Gewerbe, keine aktive Gruppe)",
       "name": "Gewerbe-Entrümpelung",
       "title": "Entrümpelung für Hausverwaltungen & Gewerbe – Havelland",
@@ -1512,7 +1513,7 @@
       },
       "preis_faktoren": {
         "h": "Was den Festpreis bestimmt",
-        "p": "Eine Zahl ohne Blick auf Ihre Hecke wäre geraten. Vier Punkte entscheiden, danach steht Ihr Festpreis schriftlich fest, Schnittgut und Abfuhr inklusive.",
+        "p": "Kleine, gut zugängliche Hecken schneiden wir ab 149 € inkl. MwSt. Was Ihre Hecke kostet, entscheiden vier Punkte. Danach steht Ihr Festpreis schriftlich fest, Schnittgut und Abfuhr inklusive.",
         "items": [
           {
             "h": "Länge und Höhe der Hecke",
@@ -1689,7 +1690,7 @@
       "ag": "AG_Obstbaumschnitt",
       "name": "Obstbaum",
       "title": "Obstbaum schneiden lassen im Havelland: Festpreis",
-      "meta": "Obstbaumschnitt in Falkensee, Potsdam und Spandau: Wir schneiden Ihre Obstbäume vom Boden oder von der Leiter und fahren das Schnittgut ab. Festpreis nach kostenloser Besichtigung.",
+      "meta": "Obstbaumschnitt in Falkensee, Potsdam und Spandau: vom Boden oder von der Leiter, Schnittgut wird abgefahren. Festpreis nach kostenloser Besichtigung.",
       "kick": "Winterschnitt · Vom Boden oder von der Leiter · Abfuhr inklusive",
       "h1": "Obstbaum schneiden lassen im Havelland",
       "h1_em": "im Havelland",
@@ -1742,7 +1743,7 @@
           },
           {
             "h": "Wo wir aufhören",
-            "p": "Wir arbeiten vom Boden oder von der Leiter aus. Große Bäume, Fällungen, Kletterarbeiten und Hubsteiger gehören nicht zu unserem Angebot. Ob Ihr Baum passt, sagen wir nach einem Foto oder bei der Besichtigung offen."
+            "p": "Beim Obstbaumschnitt arbeiten wir vom Boden oder von der Leiter. Große Bäume, Kletterarbeiten und Hubsteiger gehören nicht zu diesem Angebot. Ob Ihr Baum passt, sagen wir nach einem Foto oder bei der Besichtigung offen."
           }
         ]
       },
@@ -1813,7 +1814,7 @@
         },
         {
           "q": "Welche Bäume schneiden Sie nicht?",
-          "a": "Wir arbeiten vom Boden oder von der Leiter aus. Große Bäume, Fällungen, Kletterarbeiten und Arbeiten mit dem Hubsteiger bieten wir nicht an. Ob Ihr Baum dazugehört, sagen wir nach einem Foto oder bei der kostenlosen Besichtigung."
+          "a": "Beim Obstbaumschnitt arbeiten wir vom Boden oder von der Leiter. Große Bäume, Kletterarbeiten und Hubsteiger gehören nicht zu diesem Angebot. Ob Ihr Baum dazugehört, sagen wir nach einem Foto oder bei der kostenlosen Besichtigung."
         },
         {
           "q": "Darf ich Obstbäume im Sommer schneiden?",
@@ -1876,14 +1877,14 @@
           {
             "obj": "Hecke + Obstbaum",
             "k": "Hecke + Obst",
-            "v": "eine Anfahrt"
+            "v": "ein Einsatz"
           }
         ],
         "note": "Winterschnitt für Apfel und Birne. Pauschalpreis nach Foto oder Besichtigung, Abfuhr inklusive."
       },
       "frist": {
         "titel": "Apfel und Birne: Winterschnitt von November bis März",
-        "bedingung": "Obstbäume vom Boden oder von der Leiter · keine Fällung, keine Kletterarbeiten"
+        "bedingung": "Obstbäume vom Boden oder von der Leiter · keine Kletterarbeiten, kein Hubsteiger"
       }
     },
     {
@@ -1994,17 +1995,7 @@
         "cta_hint": "Festpreis schriftlich nach der kostenlosen Besichtigung. Er steht vor dem Einsatz fest.",
         "p": [
           "Der Preis gilt pauschal für Ihre Hecke. Schnittgut und Abfuhr sind darin enthalten."
-        ],
-        "ab": {
-          "obj": "Hecke schneiden",
-          "t": "Heckenschnitt",
-          "preis": 149,
-          "satz": "Immer als Pauschalpreis, Abfuhr inklusive.",
-          "p": [
-            "Wir nennen Ihnen einen festen Preis für die ganze Hecke, keinen Meterpreis. 149 € gilt für kleine, gut zugängliche Hecken. Größere Hecken, starker Rückschnitt und Entfernung kalkulieren wir nach Foto oder Besichtigung, ebenfalls als Pauschalpreis mit Abfuhr."
-          ],
-          "_quelle": "Owner-Entscheid Maurice 30.11.2026 (Chat): Ab-Preis nach Wettbewerbsvergleich, immer Pauschalpreis; Festlegung 149 € brutto durch Claude, Grundlage ads/daten/2026-11-30-winter-wettbewerb/recherche.md und wissen/preise.md"
-        }
+        ]
       },
       "faqs": [
         {
@@ -2219,17 +2210,7 @@
         "cta_hint": "Den Festpreis nennen wir nach der kostenlosen Besichtigung, schriftlich.",
         "p": [
           "Schnittgut, Abfuhr und Entsorgung sind im Festpreis enthalten. Er gilt pauschal für Ihre Hecke und steht schriftlich vor dem Einsatz fest."
-        ],
-        "ab": {
-          "obj": "Hecke schneiden",
-          "t": "Heckenschnitt",
-          "preis": 149,
-          "satz": "Immer als Pauschalpreis, Abfuhr inklusive.",
-          "p": [
-            "Wir nennen Ihnen einen festen Preis für die ganze Hecke, keinen Meterpreis. 149 € gilt für kleine, gut zugängliche Hecken. Größere Hecken, starker Rückschnitt und Entfernung kalkulieren wir nach Foto oder Besichtigung, ebenfalls als Pauschalpreis mit Abfuhr."
-          ],
-          "_quelle": "Owner-Entscheid Maurice 30.11.2026 (Chat): Ab-Preis nach Wettbewerbsvergleich, immer Pauschalpreis; Festlegung 149 € brutto durch Claude, Grundlage ads/daten/2026-11-30-winter-wettbewerb/recherche.md und wissen/preise.md"
-        }
+        ]
       },
       "faqs": [
         {
@@ -2431,17 +2412,7 @@
         "cta_hint": "Den Festpreis nennen wir nach der kostenlosen Besichtigung, schriftlich. Die Besichtigung ist kostenlos.",
         "p": [
           "Der Festpreis gilt für Ihre Hecke als Ganzes. Schnittgut und Abfuhr sind darin enthalten."
-        ],
-        "ab": {
-          "obj": "Hecke schneiden",
-          "t": "Heckenschnitt",
-          "preis": 149,
-          "satz": "Immer als Pauschalpreis, Abfuhr inklusive.",
-          "p": [
-            "Wir nennen Ihnen einen festen Preis für die ganze Hecke, keinen Meterpreis. 149 € gilt für kleine, gut zugängliche Hecken. Größere Hecken, starker Rückschnitt und Entfernung kalkulieren wir nach Foto oder Besichtigung, ebenfalls als Pauschalpreis mit Abfuhr."
-          ],
-          "_quelle": "Owner-Entscheid Maurice 30.11.2026 (Chat): Ab-Preis nach Wettbewerbsvergleich, immer Pauschalpreis; Festlegung 149 € brutto durch Claude, Grundlage ads/daten/2026-11-30-winter-wettbewerb/recherche.md und wissen/preise.md"
-        }
+        ]
       },
       "faqs": [
         {
@@ -2643,17 +2614,7 @@
         "cta_hint": "Den Festpreis für Rodung, Wurzel und Abfuhr nennen wir nach der kostenlosen Besichtigung, schriftlich. Die Besichtigung verpflichtet Sie zu nichts.",
         "p": [
           "Rodung, Abfuhr und Entsorgung sind im Festpreis enthalten. Eine Zahl nennen wir erst, wenn wir Ihre Hecke gesehen haben, denn Länge, Höhe, Heckenart, Wurzel und Zugang unterscheiden sich von Garten zu Garten."
-        ],
-        "ab": {
-          "obj": "Hecke schneiden",
-          "t": "Heckenschnitt",
-          "preis": 149,
-          "satz": "Immer als Pauschalpreis, Abfuhr inklusive.",
-          "p": [
-            "Wir nennen Ihnen einen festen Preis für die ganze Hecke, keinen Meterpreis. 149 € gilt für kleine, gut zugängliche Hecken. Größere Hecken, starker Rückschnitt und Entfernung kalkulieren wir nach Foto oder Besichtigung, ebenfalls als Pauschalpreis mit Abfuhr."
-          ],
-          "_quelle": "Owner-Entscheid Maurice 30.11.2026 (Chat): Ab-Preis nach Wettbewerbsvergleich, immer Pauschalpreis; Festlegung 149 € brutto durch Claude, Grundlage ads/daten/2026-11-30-winter-wettbewerb/recherche.md und wissen/preise.md"
-        }
+        ]
       },
       "faqs": [
         {

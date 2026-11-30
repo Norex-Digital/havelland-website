@@ -53,9 +53,10 @@ const CSS = `<style>
 .advent-leiste p{margin:0;display:grid;gap:2px;flex:1 1 auto;min-width:0}
 .advent-leiste b{color:var(--dark-text1);font-size:16px;line-height:1.3;text-wrap:balance}
 .advent-leiste p span{font-size:14px;line-height:1.35}
+.advent-leiste .advent-kurz{display:none}
 .advent-leiste small{font-size:13px;line-height:1.35}
-.advent-leiste .advent-go{flex:0 0 auto;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-@media(max-width:600px){.advent-leiste.advent-streifen .advent-in{flex-wrap:nowrap;gap:12px}.advent-leiste.advent-streifen p{flex:1 1 auto}.advent-streifen p span{display:none}.advent-streifen .advent-badge{width:42px;height:42px;font-size:14px}.advent-streifen b{font-size:15px}.advent-leiste.advent-streifen .advent-go{margin-left:0;font-size:14px}.advent-leiste .advent-in{flex-wrap:wrap}.advent-leiste p{flex-basis:calc(100% - 62px)}.advent-leiste .advent-go{margin-left:60px}}
+.advent-leiste .advent-go{display:inline-flex;align-items:center;min-height:44px;flex:0 0 auto;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+@media(max-width:600px){.advent-leiste.advent-streifen .advent-in{flex-wrap:nowrap;gap:12px}.advent-leiste.advent-streifen p{flex:1 1 auto}.advent-streifen p span{display:none}.advent-leiste.advent-streifen p .advent-kurz{display:block;font-size:14px;white-space:nowrap}.advent-streifen .advent-badge{width:42px;height:42px;font-size:14px}.advent-streifen b{font-size:15px}.advent-leiste.advent-streifen .advent-go{margin-left:0;font-size:14px}.advent-leiste .advent-in{flex-wrap:wrap}.advent-leiste p{flex-basis:calc(100% - 62px)}.advent-leiste .advent-go{margin-left:60px}}
 </style>`;
 
 
@@ -73,5 +74,5 @@ export function adventLeiste({ esc, variante, streifen = false }) {
   const a = root();
   if (!aktionAktiv(a)) return '';
   const bed = variante === 'hecke' ? a.bedingung_hecke : variante === 'entruempelung' ? a.karte_bedingung : a.bedingung_allgemein;
-  return `<section class="advent advent-leiste${streifen ? ' advent-streifen' : ''} zone-dark" data-bis="${esc(a.bis)}" aria-label="${esc(a.name)}">${CSS}<div class="wrap"><div class="advent-in"><span class="advent-badge" aria-hidden="true">${esc(a.badge)}</span><p><b>${esc(a.karte_titel)}</b><span>${esc(bed)}</span>${streifen ? '' : `<small>${esc(a.ausnahme)}</small>`}</p><a class="advent-go" href="${streifen ? '#advent' : '/kontakt/#anfrage'}">${streifen ? 'Mehr dazu' : 'Festpreis anfragen'}</a></div></div>${SELBST_ENTFERNEN}</section>`;
+  return `<section class="advent advent-leiste${streifen ? ' advent-streifen' : ''} zone-dark" data-bis="${esc(a.bis)}" aria-label="${esc(a.name)}">${CSS}<div class="wrap"><div class="advent-in"><span class="advent-badge" aria-hidden="true">${esc(a.badge)}</span><p><b>${esc(a.karte_titel)}</b><span>${esc(bed)}</span>${streifen ? `<span class="advent-kurz">bis ${esc(a.bis.slice(8))}.${esc(a.bis.slice(5, 7))}.</span>` : `<small>${esc(a.ausnahme)}</small>`}</p><a class="advent-go" href="${streifen ? '#advent' : '/kontakt/#anfrage'}">${streifen ? 'Mehr dazu' : 'Festpreis anfragen'}</a></div></div>${SELBST_ENTFERNEN}</section>`;
 }
