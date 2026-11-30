@@ -459,7 +459,7 @@ page('kontakt/index.html', 'KONTAKT', h => {
     // Startseiten-Text ±5 % (Ausnahme: das neue Band) gegen den Stand im HEAD des Worktrees
     let basis = null; try { basis = execFileSync('git', ['show', 'HEAD:website/index.html'], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 }); } catch { /* ohne Git: Check entfällt */ }
     if (basis) {
-      const jetzt = wortzahl(h.replace(band, '').replace(/<section class="advent [\s\S]*?<\/section>/g, '')), vorher = wortzahl(basis);   // befristeter Advents-Rabatt (scripts/aktion.mjs) zählt nicht zum Dauertext
+      const jetzt = wortzahl(h.replace(band, '').replace(/<section class="advent [\s\S]*?<\/section>/g, '')), vorher = wortzahl(basis.replace(/<section class="advent [\s\S]*?<\/section>/g, ''));   // befristeter Advents-Rabatt (scripts/aktion.mjs) zählt nicht zum Dauertext, auf beiden Seiten des Vergleichs (HEAD kann ihn schon enthalten)
       check(T, `Startseiten-Text ±5 % ohne Band (HEAD ${vorher} → jetzt ${jetzt})`, Math.abs(jetzt - vorher) / vorher <= 0.05);
       const kern = ['Haus und Garten', 'Unsere Kernleistungen', 'Echte Ergebnisse zum Durchziehen'];
       check(T, 'Startseiten-Kerntexte unverändert (H1, Kernleistungen, Galerie)', kern.every(s => has(basis, s) === has(h, s)));
@@ -630,6 +630,7 @@ const LPS = [
   ['lp/danke/index.html', 'LP danke', { danke: true }],
   // Hecken-LPs (06.11.2026): Grundchecks; die Hecken-Gates stehen in accept-lp.mjs (Modus hecke)
   ['lp/heckenschnitt/index.html', 'LP heckenschnitt', { reviews: true }],
+  ['lp/obstbaumschnitt/index.html', 'LP obstbaumschnitt', { reviews: true }],
   ['lp/hecke-zurueckschneiden/index.html', 'LP hecke-zurueckschneiden', { reviews: true }],
   ['lp/hecke-radikalschnitt/index.html', 'LP hecke-radikalschnitt', { reviews: true }],
   ['lp/hecke-auf-den-stock-setzen/index.html', 'LP hecke-auf-den-stock-setzen', { reviews: true }],

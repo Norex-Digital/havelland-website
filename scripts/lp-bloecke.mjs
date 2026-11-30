@@ -179,6 +179,23 @@ export function leistungsKacheln(k, { esc, escA }) {
   return `<div class="lp-preise lp-leist">${k.label ? `<p class="lp-preise-l">${esc(k.label)}</p>` : ''}<div class="lp-tiles n${xs.length}">${xs.map(zelle).join('')}</div>${k.note ? `<p class="lp-preise-n">${esc(k.note)}</p>` : ''}</div>`;
 }
 
+// Ab-Preiszeile (Hecke, Owner-Entscheid 30.11.2026): datengetrieben aus lp.preis.ab {obj, t, preis, satz, p:[…], _quelle}. Erscheint NUR, wenn preis eine positive ganze Zahl ist
+// (null, leer oder fehlend = nichts, kein Platzhalter). 0, negative, gebrochene oder Text-Preise brechen den Build ab. Die Zeile trägt immer „inkl. MwSt.“ (PAngV § 3), t und satz dürfen
+// weder Meterpreis noch Betrag enthalten (nach außen nur Pauschalpreise, Owner 06.11.). Wortlaut: „<t> ab <preis> € inkl. MwSt. <satz>“. Tippen wählt das Objekt (obj) vor, wie die Kacheln.
+const METER_T = /\b(?:je|pro)\s+(?:laufende[nr]?\s+)?(?:Meter\b|m\b|lfm\b|qm\b|Quadratmeter\b)|\blfm\b|laufende[rn]?\s+Meter|Meterpreis|[€]\s?\/\s?(?:lfm|m|qm)\b|\d\s?(?:€|(?:Euro|EUR)\b)/i;
+export function preisZeile(ab, { esc, escA }, { objekte = [], slug = '' } = {}) {
+  if (!ab || ab.preis === null || ab.preis === undefined || ab.preis === '') return null;
+  if (!ab.t || !ab.satz || !Number.isInteger(ab.preis) || ab.preis <= 0) throw new Error(`lp ${slug}: preis.ab braucht t, satz und eine positive ganze Zahl preis (gefunden: ${JSON.stringify(ab.preis)})`);
+  if (METER_T.test(`${ab.t} ${ab.satz}`)) throw new Error(`lp ${slug}: preis.ab t/satz enthält Meterpreis oder Betrag (nur Pauschalpreise, Betrag nur im Feld preis)`);
+  if (ab.obj && !objekte.includes(ab.obj)) throw new Error(`lp ${slug}: preis.ab obj "${ab.obj}" steht nicht in objekte`);
+  const betrag = `${ab.preis.toLocaleString('de-DE')}\u00a0€`;
+  const attr = `href="#anfrage"${ab.obj ? ` data-obj="${escA(ab.obj)}"` : ''} data-via="preis"`;
+  return {
+    hero: `<a class="lp-pbsp lp-pbsp-hero" ${attr}><span class="pb-z"><b>${esc(ab.t)} ab ${betrag}</b> inkl.&nbsp;MwSt.</span> <span class="pb-s">${esc(ab.satz)}</span></a>`,
+    liste: `<a class="lp-pbsp lp-pbsp-liste" ${attr}><span class="pb-z"><b>${esc(ab.t)} ab ${betrag}</b> inkl.&nbsp;MwSt.</span> <span class="pb-s">${esc(ab.satz)}</span></a>${(ab.p || []).length ? `<div class="lp-pbsp-p">${ab.p.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}`,
+  };
+}
+
 // Frist-/Saison-Karte (Gegenstück zur Aktionskarte): dunkle Karte, Kalender-Symbol statt Prozent-Abzeichen, kein Dringlichkeitswort, keine Zahl außer den gesetzlichen Daten.
 export function fristKarte(f, { esc }) {
   if (!f) return '';
@@ -201,6 +218,20 @@ export function zusagenBand(z, esc) {
 // CSS nur für Hecken-LPs (eigener <style>-Block hinter LP_CSS, damit die Entrümpelungs-Seiten byteidentisch bleiben).
 export const HECKE_CSS = `<style>
 /* ---- Hecken-LPs: Designdurchgang 06.11.2026 ---- */
+/* Ehrliche Bildunterschrift unter dem Hero-Foto (hero.cap/sub), z. B. wenn das Foto eine andere Pflanze zeigt als die Leistung */
+.lp-shotcap{position:absolute;left:10px;top:10px;margin:0;max-width:calc(100% - 20px);padding:5px 10px;border-radius:999px;background:rgba(251,250,246,.94);font-size:12.5px;line-height:1.3;font-weight:600;color:var(--green-d);box-shadow:0 1px 4px rgba(14,46,31,.25)}
+@media(max-width:599px){.lp-hecke .lp-leist:has(+ .lp-pbsp-hero) :is(.lp-preise-n,.lp-preise-l){display:none}}
+/* Ab-Preiszeile (nur sichtbar, wenn lp.json preis.ab.preis trägt): Zeile im Hero, Zeile + Erläuterung in #preise */
+.lp-pbsp{display:block;min-height:44px;padding:10px 0;color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.4;text-wrap:pretty}
+.lp-pbsp .pb-z b{font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--green-d)}
+.lp-pbsp .pb-z{font-weight:600}
+.lp-pbsp .pb-s{color:var(--muted)}
+.lp-pbsp-hero{margin-top:2px;padding:8px 0 4px}
+.lp-pbsp-liste{padding:0 0 6px;font-size:16px}
+.lp-pbsp-liste .pb-z b{font-size:21px}
+.lp-pbsp-p p{margin:0 0 10px}
+a.lp-pbsp:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(hover:hover){a.lp-pbsp:hover .pb-z b{text-decoration:underline;text-underline-offset:3px}}
 /* Leistungs-Kacheln: gleicher Rhythmus wie die Preis-Kacheln, eigene Leistung mit Linie und leichter Grünfüllung */
 .lp-ltile .pp{font-size:22px;letter-spacing:-.005em}
 .lp-ltile.own{background:color-mix(in srgb,var(--green) 7%,var(--lp-surface));box-shadow:0 0 0 1.5px var(--green),0 10px 22px -14px rgba(14,46,31,.45)}

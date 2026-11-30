@@ -20,7 +20,7 @@
 
 import fs from 'fs';
 import { baSlider, gstripFrom, timelineFrom } from './components.mjs';
-import { topbar, trustZeile, preisBlock, zitat, aktionKarte, punkte, bewertungen, BLOECKE_CSS, ICON_ARROW, leistungsKacheln, fristKarte, FOTO_BADGE, HECKE_CSS, HECKE_JS, zusagenBand } from './lp-bloecke.mjs';
+import { topbar, trustZeile, preisBlock, zitat, aktionKarte, punkte, bewertungen, BLOECKE_CSS, ICON_ARROW, leistungsKacheln, preisZeile, fristKarte, FOTO_BADGE, HECKE_CSS, HECKE_JS, zusagenBand } from './lp-bloecke.mjs';
 import { aktionAktiv, aktionVon } from './aktion.mjs'; // Advents-Rabatt: Build-Zeit-Prüfung (SIM_NOW) + Root/LP-Merge
 import { VARIANTE, VARIANT_CSS } from './lp-varianten.mjs'; // LP_VARIANTE=a|b: ruhigere Varianten des ersten Bildschirms (ohne Variable: Ist-Stand)
 
@@ -341,7 +341,7 @@ export function buildLp(d) {
   const heroOf = lp => {
     const h = lp.hero || (Array.isArray(lp.fotos) && lp.fotos[0] ? { typ: 'ba', ...lp.fotos[0] } : { typ: 'text' });
     if (h.typ === 'ba' && pairOk(h)) return { cls: 'lp-hero-ba', shot: `<div class="shot">${baPair(h, { lcp: true, raum: lp.raeumung !== false, name: lp.name || 'Entrümpelung' })}</div>`, key: pairKey(h) };
-    if (h.typ === 'foto' && h.slug && pic(h.slug)) return { cls: 'lp-hero-foto', shot: `<div class="shot">${pic(h.slug, { cls: 'main', alt: altQ(h.alt || `${lp.name} im Havelland – ${nap.name}`), sizes: '(max-width:900px) 92vw, 46vw', lcp: true })}${lp.raeumung === false ? FOTO_BADGE : ''}</div>`, key: '' };
+    if (h.typ === 'foto' && h.slug && pic(h.slug)) return { cls: 'lp-hero-foto', shot: `<div class="shot">${pic(h.slug, { cls: 'main', alt: altQ(h.alt || `${lp.name} im Havelland – ${nap.name}`), sizes: '(max-width:900px) 92vw, 46vw', lcp: true })}${lp.raeumung === false ? FOTO_BADGE : ''}${lp.raeumung === false && h.cap ? `<p class="lp-shotcap">${esc(h.cap)}${h.sub ? ', ' + esc(h.sub) : ''}</p>` : ''}</div>`, key: '' };
     return { cls: 'lp-hero-text', shot: '', key: '' };
   };
 
@@ -434,7 +434,8 @@ ${alt}
     const anker = lp.preis && lp.preis.anker;
     if (lp.raeumung === false && anker) throw new Error(`lp ${lp.slug}: preis.anker (Preis-Kacheln, Räumungs-Wortlaut im Preis-CTA) wird bei raeumung:false nicht unterstützt`);
     if (lp.raeumung === false && (!lp.kacheln || !lp.frist)) throw new Error(`lp ${lp.slug}: kacheln und frist sind bei raeumung:false Pflicht (Leistungs-Kacheln, Frist-Karte)`);
-    const heroPreis = lp.raeumung === false ? leistungsKacheln(lp.kacheln, { esc, escA }) : preisBlock(anker, lp.preis.hero_note ?? 'Entsorgungsgebühren nach Beleg, ohne eigenen Aufschlag', { esc, escA });
+    const pz = lp.raeumung === false ? preisZeile(lp.preis && lp.preis.ab, { esc, escA }, { objekte: lp.objekte || [], slug: lp.slug }) : null; // Hecke: Ab-Preiszeile nur mit Zahl in lp.json (preis.ab)
+    const heroPreis = lp.raeumung === false ? leistungsKacheln(lp.kacheln, { esc, escA }) + (pz ? pz.hero : '') : preisBlock(anker, lp.preis.hero_note ?? 'Entsorgungsgebühren nach Beleg, ohne eigenen Aufschlag', { esc, escA });
     const quick = (lp.objekte || []).length ? `<div class="lp-quick"><p class="lp-quick-l" id="q-${escA(lp.slug)}">${esc(txt(lp, 'quick_label', 'Was soll geräumt werden?'))}</p><div class="lp-quick-c" role="group" aria-labelledby="q-${escA(lp.slug)}">${lp.objekte.map(o => `<a href="#anfrage" data-obj="${escA(o)}">${objLabel(o, lp)}</a>`).join('')}</div></div>` : '';
     const pos = lp.form_pos === 'nach-preis' ? 'nach-preis' : 'hero';
     const heroForm = pos === 'hero' ? `<div class="lp-hero-form">${form(lp, 'hero', wa)}</div>` : '';
@@ -466,7 +467,7 @@ ${wwt}${pfk}
 ${lp.raeumung === false ? rvIn(zusagenBand(cp.zusagen_hecke, esc)) : rvIn(gstripFrom((lp.nutzen || []).map(x => ({ h: esc(x.h), p: esc(x.p) }))))}
 ${lp.raeumung === false ? ablaufRow(lp, galHtml) : `<section class="sec${lp.raeumung === false && galHtml ? '' : ' section-alt'}"><div class="wrap"><div class="head"><h2>${esc(lp.abschnitt_ablauf || 'So läuft es ab')}</h2></div>${lp.ablauf_lead ? `<p class="sec-lead">${esc(lp.ablauf_lead)}</p>` : ''}${rvIn(timelineFrom((lp.ablauf || []).map(x => ({ when: x.when ? esc(x.when) : '', h: esc(x.h), p: esc(x.p) }))))}<div class="cta-row lp-cta"><a class="btn btn-acc" href="#anfrage">${esc(lp.cta)}</a></div></div></section>`}
 ${galHtml}
-<section class="sec" id="preise"><div class="wrap"><div class="head"><h2>${esc(lp.preis.h)}</h2></div><div class="lp-preis">${preisBlock(anker, anker && anker.note, { esc, escA }, { label: false })}${preisCta}${aktLp}${preisVerweis}${(lp.preis.p || []).map(t => `<p>${esc(t)}</p>`).join('')}</div><div class="cta-row lp-cta"><a class="btn btn-acc" href="#anfrage">${esc(lp.preis.cta || lp.cta)}</a><a class="btn btn-line" href="${wa}">Foto per WhatsApp schicken</a></div><p class="hint">${esc(txt(lp, 'preis.cta_hint', 'Den Festpreis für Räumung und Abtransport nennen wir nach der kostenlosen Besichtigung, schriftlich.'))}</p></div></section>
+<section class="sec" id="preise"><div class="wrap"><div class="head"><h2>${esc(lp.preis.h)}</h2></div><div class="lp-preis">${preisBlock(anker, anker && anker.note, { esc, escA }, { label: false })}${pz ? pz.liste : ''}${preisCta}${aktLp}${preisVerweis}${(pz && pz.liste.includes('lp-pbsp-p') ? [] : (lp.preis.p || [])).map(t => `<p>${esc(t)}</p>`).join('')}</div><div class="cta-row lp-cta"><a class="btn btn-acc" href="#anfrage">${esc(lp.preis.cta || lp.cta)}</a><a class="btn btn-line" href="${wa}">Foto per WhatsApp schicken</a></div><p class="hint">${esc(txt(lp, 'preis.cta_hint', 'Den Festpreis für Räumung und Abtransport nennen wir nach der kostenlosen Besichtigung, schriftlich.'))}</p></div></section>
 ${!revOn ? '' : bewertungen({ items: revItems(lp), gr: grLive ? gr : null, h2: lp.testimonials_h2 || 'Was Kunden über uns sagen', em: lp.testimonials_h2_em || 'sagen' }, esc)}
 ${kontaktSec}
 <section class="sec${lp.raeumung === false ? '' : ' section-alt'}" id="fragen"><div class="wrap"><div class="head"><h2>Häufige Fragen</h2></div><div class="faq">${(lp.faqs || []).map(f => `<details><summary>${esc(f.q)}<span class="pm" aria-hidden="true"></span></summary><p>${esc(f.a)}</p></details>`).join('')}</div></div></section>
