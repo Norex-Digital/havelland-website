@@ -6,6 +6,8 @@
 # Ein-Schritt-Formular (v7), ein Feld "Telefon oder E-Mail" (name=kontakt; seit 29.10.2026, JS teilt in die Hidden-Felder tel/email/kontaktweg).
 # SCENARIO=happy (Standard): E-Mail-Eingabe → POST email=…, tel leer, kontaktweg=E-Mail, user_data.email bei allow. SCENARIO=voll zusaetzlich: leeres Absenden
 # (form_error dsgvo,name,objekt,ort,tel je 1x; das Kontaktfeld meldet weiter field=tel) und Kurzstart ueber die echte Preis-Kachel (a.lp-tile[data-obj], form_quickstart:preis).
+# SCENARIO=kachel (30.11.2026): zuerst Tipp auf die echte Preis-/Leistungs-Kachel, danach normaler Durchlauf. Erwartet: form_quickstart x1, aber KEIN form_start
+# durch den Kachel-Tipp; form_start kommt erst mit der ersten echten Eingabe im Formular (Chip oder Feld). Seite ohne Kachel: wie happy, Protokoll sagt es.
 # SCENARIO=tel: Telefon-Eingabe → POST tel=…, email leer, kontaktweg=Anruf, user_data.phone_number bei allow.
 # Hat die Seite keinen solchen Link (Nachlass, Messie, Gewerbe), wird KEIN synthetischer eingehaengt: form_quickstart wird dort nicht erwartet (0 Ereignisse),
 # das Protokoll sagt "Quickstart-Preiszeile: nicht vorhanden". Ein eingehaengtes Element (#__synthetisch) waere ein Fehler.
@@ -17,7 +19,7 @@ export MSYS_NO_PATHCONV=1
 SLUG="${1:?Aufruf: lp-form-test.sh <slug> <deny|allow> [PORT]}"; C="${2:?deny|allow}"; PORT="${3:-${PORT:-4173}}"
 SCENARIO="${SCENARIO:-happy}"; S="form-$C-$$"
 case "$C" in deny|allow) ;; *) echo "Consent muss deny oder allow sein" >&2; exit 2 ;; esac
-case "$SCENARIO" in happy|voll|tel) ;; *) echo "SCENARIO muss happy, voll oder tel sein" >&2; exit 2 ;; esac
+case "$SCENARIO" in happy|voll|tel|kachel) ;; *) echo "SCENARIO muss happy, voll, tel oder kachel sein" >&2; exit 2 ;; esac
 URL="http://localhost:$PORT/lp/$SLUG/"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 RW="$ROOT"; command -v cygpath >/dev/null 2>&1 && RW="$(cygpath -m "$ROOT")"
@@ -59,6 +61,9 @@ if [ "$SCENARIO" = voll ]; then
 else
   VOLL_A=""
 fi
+if [ "$SCENARIO" = kachel ]; then
+  VOLL_A="if (await page.locator('a.lp-tile[data-obj]').count()) { await page.locator('a.lp-tile[data-obj]').first().click({ force: true }); await page.evaluate(() => { window.dataLayer.push({ event: 'test_kachel_check', started: JSON.parse(sessionStorage.getItem('__dl') || '[]').some(e => e.event === 'form_start') }); }); }"
+fi
 if [ "$SCENARIO" = tel ]; then
   WEG="await page.fill('.lp-hero-form input[name=name]', 'Test');
   await page.fill('.lp-hero-form input[name=kontakt]', '030 1234567');"
@@ -90,7 +95,7 @@ PW request-body "$N" | tr -d '\r' > "$T/post.txt"
 
 cat > "$T/check.js" <<'EOF'
 const fs = require('fs');
-const [T, C, SLUG, SCEN, HASLINK, DANKE, VIA] = process.argv.slice(2);
+const [T, C, SLUG, SCEN, HASLINK, DANKE, VIA, PRE] = process.argv.slice(2);
 const TEL = SCEN === 'tel';
 const rd = f => fs.readFileSync(T + '/' + f, 'utf8');
 const js = f => { let r = JSON.parse(rd(f)); if (typeof r === 'string') r = JSON.parse(r); return r; };
@@ -106,15 +111,25 @@ if (s1.loc !== '/lp/' + DANKE + '/') bad.push('Ziel ' + s1.loc);
 const cc = ev.filter(e => e.event === 'consent_choice');
 if (cc.length !== 1 || cc[0].consent_choice !== C) bad.push('consent_choice != ' + C);
 const fs0 = ev.find(e => e.event === 'form_start');
-if (!fs0 || fs0.start_via !== 'chip') bad.push('form_start:chip fehlt (start_via=' + (fs0 && fs0.start_via) + ')');
+if (!fs0 || (fs0.start_via !== 'chip' && !(SCEN === 'kachel' && fs0.start_via === 'field'))) bad.push('form_start:chip fehlt (start_via=' + (fs0 && fs0.start_via) + ')');
 const st = ev.find(e => e.event === 'form_step');
 if (!st || st.step !== 2) bad.push('form_step:2 fehlt');
-if (SCEN !== 'voll') {
+if (SCEN === 'kachel') {
+  if (n('form_error') !== 0) bad.push('form_error');
+  const q = ev.filter(e => e.event === 'form_quickstart');
+  if (HASLINK === '1') {
+    if (q.length !== 1 || q[0].start_via !== VIA) bad.push('form_quickstart:' + VIA + ' x' + q.length);
+    const kc = all.filter(e => e.event === 'test_kachel_check');
+    if (kc.length !== 1 || kc[0].started !== false) bad.push('Kachel-Tipp zaehlt als form_start (darf seit 30.11.2026 nicht mehr)');
+    const iq = ev.findIndex(e => e.event === 'form_quickstart'), is = ev.findIndex(e => e.event === 'form_start');
+    if (!(iq >= 0 && is > iq)) bad.push('form_start nicht nach form_quickstart');
+  } else if (q.length !== 0) bad.push('form_quickstart x' + q.length + ' obwohl die Seite keine Kachel hat');
+} else if (SCEN !== 'voll') {
   if (n('form_quickstart') !== 0) bad.push('form_quickstart ohne Preis-Kachel-Tipp');
   if (n('form_error') !== 0) bad.push('form_error');
 } else {
   const fe = ev.filter(e => e.event === 'form_error').map(e => e.field).sort().join(',');
-  const feSoll = '$PRE' === '1' ? 'dsgvo,name,ort,tel' : 'dsgvo,name,objekt,ort,tel';
+  const feSoll = PRE === '1' ? 'dsgvo,name,ort,tel' : 'dsgvo,name,objekt,ort,tel';
   if (fe !== feSoll) bad.push('form_error erwartet ' + feSoll + ' (je 1x), war: ' + fe);
   const q = ev.filter(e => e.event === 'form_quickstart');
   if (HASLINK === '1') { if (q.length !== 1 || q[0].start_via !== VIA) bad.push('form_quickstart:' + VIA + ' x' + q.length); const qc = all.filter(e => e.event === 'test_quickstart_check'); if (qc.length !== 1 || !qc[0].ok) bad.push('Preis-Kachel wählt das Objekt nicht vor'); }
@@ -176,6 +191,7 @@ if (posts.length !== 1) bad.push('POST-Anzahl ' + posts.length);
 else if (!/=> \[200\]/.test(posts[0])) bad.push('POST ohne 200 vom Mock: ' + posts[0]);
 // --- Protokoll
 console.log('Ereignisse (' + SCEN + ', ' + C + '): ' + ev.map(tag).join(' '));
+if (SCEN === 'kachel') console.log('Kachel-Start: ' + (HASLINK === '1' ? 'Kachel-Tipp ohne form_start; form_start erst bei echter Eingabe (start_via ' + (fs0 && fs0.start_via) + ')' : 'keine Kachel auf dieser Seite, nicht getestet'));
 if (SCEN === 'voll') console.log('Quickstart-Preis-Kachel: ' + (HASLINK === '1' ? 'echte Kachel der Seite, getestet (form_quickstart:' + VIA + ' x1)' : 'nicht vorhanden auf dieser Seite, nicht getestet und nicht erwartet (keine synthetische Kachel)'));
 const gp = Object.assign({}, gl); delete gp.eventTimeout;
 console.log('generate_lead: ' + JSON.stringify(gp));
@@ -187,5 +203,5 @@ if (bad.length) { console.error('FORM ROT: ' + bad.join(' | ')); process.exit(1)
 EOF
 # Windows: node ist nativ und versteht /tmp/… nicht, daher Pfad umwandeln (auf dem Mac gibt es kein cygpath)
 TW="$T"; command -v cygpath >/dev/null 2>&1 && TW="$(cygpath -m "$T")"
-node "$TW/check.js" "$TW" "$C" "$SLUG" "$SCENARIO" "$HASLINK" "$DANKE" "$VIA"
+node "$TW/check.js" "$TW" "$C" "$SLUG" "$SCENARIO" "$HASLINK" "$DANKE" "$VIA" "$PRE"
 echo "FORM GRÜN $SLUG $C ($SCENARIO; POST gemockt, gclid=TEST123, ads_consent=$C)"
