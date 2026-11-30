@@ -126,6 +126,9 @@ body:has(.consent:not([hidden])) .lp-foot{padding-bottom:210px}
 .lp-hero-form{margin:14px 0 6px}
 .lp-preisverweis a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--green-d)}
 #anfrage{scroll-margin-top:82px}
+/* Cookie-Banner offen (fixed, mobil ca. ein Viertel der Höhe): Haken und Absende-Knopf dürfen nicht darunter liegen. --cbh setzt BANNER_ABSTAND_JS auf die Banner-Höhe (0, solange er zu ist). Reines Layout, Banner und Consent-Logik bleiben unberührt. */
+html{scroll-padding-bottom:var(--cbh,0px)}
+body{padding-bottom:var(--cbh,0px)}
 .lp-person{display:flex;align-items:center;gap:12px;margin:14px 0 0;font-size:15px;line-height:1.4;color:var(--ink)}
 .lp-person picture{display:flex;flex:0 0 auto}
 .lp-person .av,.lp-person img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:0 0 auto}
@@ -228,6 +231,10 @@ document.addEventListener('click',function(e){var b=e.target.closest('#consent [
 }
 
 const jsStr = t => String(t).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/</g, '\\u003c').replace(/[\r\n]+/g, ' ');
+// Telefon-Normalisierung vor dem Senden (Owner 30.11.2026: eine echte Anfrage kam mit „+4949172…“). Greift nur bei erkennbar doppelter Vorwahl: zweites +49/0049 ausdrücklich,
+// „+49 0172“ (Null nach der Vorwahl) oder doppelte 49 direkt vor einer Mobilfunknummer (15x/16x/17x, 12 bis 13 Ziffern nach der ersten 49, kollidiert nicht mit echten 0491-Nummern).
+// Alles andere bleibt, wie getippt. Die Funktion steht als Quelltext hier, damit der Test (lp-bloecke.test.mjs) genau den ausgelieferten Code prüft.
+export const NORM_TEL_SRC = `function normTel(t){var s=String(t||'').trim();if(!s||s.indexOf('@')>-1)return s;var c=s.replace(/\\(\\s*0\\s*\\)/,'').replace(/[^0-9+]/g,''),m=/^(\\+|00)49/.exec(c);if(!m)return s;var r=c.slice(m[0].length),n=null,x;if(x=/^(?:\\+|00)49(.*)$/.exec(r))n=x[1].replace(/\\+/g,'').replace(/^0+/,'');else if(x=/^0(\\d+)$/.exec(r))n=x[1];else if(x=/^49(1[5-7]\\d{8,9})$/.exec(r))n=x[1];return n===null||!n?s:'+49'+n}`;
 function lpFormJS(slug, dankeUrl, consentKey, msgObjekt = 'Bitte wählen Sie aus, was geräumt werden soll.') {
   // Ein-Schritt-Formular. Events: form_start (erste echte Eingabe IM Formular: Chip oder Feld; seit 30.11.2026 NICHT mehr der Tipp auf eine Preis-/Leistungs-Kachel,
   // der zählte vorher als Start und blähte C7 „Formular gestartet“ auf, gbr-firma ads/tracking-plan.md), form_quickstart (Kachel-Klick), form_step{step:2} (Objekt + Ort gültig und ein Kontaktfeld
@@ -252,7 +259,8 @@ document.addEventListener('click',function(e){var q=e.target.closest('[data-obj]
 var NEXT={ort:'name',name:'kontakt'};
 f.addEventListener('keydown',function(e){if(e.key!=='Enter'||e.target.tagName!=='INPUT'||e.target.type==='checkbox'||e.target.type==='radio')return;var nx=NEXT[e.target.name];if(nx){e.preventDefault();var t=f.elements[nx];if(t)t.focus()}});
 window.addEventListener('pageshow',function(e){if(e.persisted&&sb){sb.disabled=false;sb.textContent=sbt;if(f.__sent){f.__sent=false;f.reset();started=false;sent2=false;errd={}}}});
-function fill(){try{var k=kv(),mail=k.indexOf('@')>-1;f.elements['tel'].value=mail?'':k;f.elements['email'].value=mail?k:'';f.elements['kontaktweg'].value=mail?'E-Mail':'Anruf'}catch(e){}try{var a=window.__hg||{};${JSON.stringify(ATTR_KEYS)}.forEach(function(k){var el=f.elements[k];if(el&&a[k])el.value=a[k]});var lu=f.elements['landing_url'];if(lu)lu.value=(a.landing||location.pathname)+(a.ts?' @'+new Date(a.ts).toISOString():'');var ac=f.elements['ads_consent'];if(ac)ac.value=consentState()}catch(e){}}
+function fill(){try{var k=kv(),mail=k.indexOf('@')>-1;f.elements['tel'].value=mail?'':normTel(k);f.elements['email'].value=mail?k:'';f.elements['kontaktweg'].value=mail?'E-Mail':'Anruf';var sj=f.elements['subject'];if(sj){if(!sj.getAttribute('data-b'))sj.setAttribute('data-b',sj.value);sj.value=(mail?'[Nur E-Mail, keine Telefonnummer] ':'')+sj.getAttribute('data-b')}}catch(e){}try{var a=window.__hg||{};${JSON.stringify(ATTR_KEYS)}.forEach(function(k){var el=f.elements[k];if(el&&a[k])el.value=a[k]});var lu=f.elements['landing_url'];if(lu)lu.value=(a.landing||location.pathname)+(a.ts?' @'+new Date(a.ts).toISOString():'');var ac=f.elements['ads_consent'];if(ac)ac.value=consentState()}catch(e){}}
+${NORM_TEL_SRC}
 function e164(t){t=String(t||'').replace(/\\(\\s*0\\s*\\)/,'').replace(/[^0-9+]/g,'');if(t.indexOf('00')===0)t='+'+t.slice(2);if(t.indexOf('0')===0)t='+49'+t.slice(1);if(t&&t[0]!=='+')t='+49'+t;t=t.replace(/^\\+490/,'+49');return /^\\+\\d{8,15}$/.test(t)?t:''}
 function validate(){var bad=[];ORDER.forEach(function(n){var e=el1(n);if(!e)return;var ok=e.checkValidity();if(ok&&e.required&&/^(text|tel|email)$/.test(e.type)&&!e.value.trim())ok=false;if(ok&&n==='kontakt'){var v=e.value.trim();ok=v.indexOf('@')>-1?/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(v):/^[+()\\d\\s\\/.-]+$/.test(v)&&v.replace(/\\D/g,'').length>=6}mark(n,!ok);if(!ok){bad.push(n);err1(n)}});if(!bad.length){err.classList.remove('show');return true}
 err.textContent=bad.length===1?(bad[0]==='kontakt'&&kv().indexOf('@')>-1?MSG.email:MSG[bad[0]]):'Bitte ergänzen Sie die markierten Felder.';err.classList.add('show');var first=bad[0],e=el1(first);if(first==='objekt'){var fs=e.closest('fieldset');if(fs)fs.scrollIntoView({behavior:sm,block:'center'});e.focus({preventScroll:true})}else{if(first==='email'&&more)more.open=true;e.focus()}return false}
@@ -263,6 +271,8 @@ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'applica
 // Klebende Kontaktleiste (.scta) erst einblenden, wenn ca. 0,6 Bildschirmhöhen gescrollt wurden (Owner 29.10.: nicht im ersten Bildschirm).
 // Nur auf den LPs (nicht auf /lp/danke/). .scta-wait + Transition (transform/visibility, .25 s; reduced-motion: keine Transition) stehen in site.css; die Leiste ist
 // position:fixed, es gibt also keinen Layout-Sprung (CLS 0). Einmal sichtbar bleibt sie sichtbar (kein Flackern). Ohne JS bleibt sie sichtbar (Klasse setzt erst das Skript).
+// Cookie-Banner offen: setzt --cbh (Banner-Höhe) für html{scroll-padding-bottom} und body{padding-bottom}. Ändert nichts am Banner selbst.
+const BANNER_ABSTAND_JS = `<script>(function(){var b=document.getElementById('consent');if(!b)return;var r=document.documentElement;function u(){r.style.setProperty('--cbh',b.hidden?'0px':b.offsetHeight+'px')}u();if(window.MutationObserver)new MutationObserver(u).observe(b,{attributes:true,attributeFilter:['hidden']});if(window.ResizeObserver)new ResizeObserver(u).observe(b);window.addEventListener('resize',u)})();</script>`;
 const SCTA_WAIT_JS = `<script>(function(){var s=document.querySelector('.scta');if(!s)return;function t(){return Math.round(window.innerHeight*.6)}function on(){if((window.pageYOffset||document.documentElement.scrollTop||0)>=t()){s.classList.remove('scta-wait');window.removeEventListener('scroll',on)}}s.classList.add('scta-wait');window.addEventListener('scroll',on,{passive:true});on()})();</script>`;
 
 // Danke: lead_confirmed nur, wenn die Seite über den Formular-Redirect (#ok) erreicht wurde; Fragment wird sofort entfernt (Reload zählt nicht).
@@ -389,7 +399,10 @@ export function buildLp(d) {
     // Ein Schritt (v2): Objekt als Segment-Leiste (Kurzlabel auf dem Handy, voller Wortlaut ab 760 px), PLZ/Name/Telefon mit Label im Feld,
     // Kontaktweg fest „Anruf“ (versteckt). „Weitere Angaben“ (E-Mail, Freitext, Kontaktweg-Wahl) auf Owner-Wunsch 29.10.2026 entfernt. Radio-Inputs bleiben echte Inputs (unsichtbar über dem Segment).
     if (![3, 4].includes((lp.objekte || []).length)) throw new Error(`lp ${lp.slug}: objekte braucht 3 oder 4 Einträge (Segment-Leiste)`);
-    const chips = (lp.objekte || []).map((o, i) => `<label><input type="radio" name="objekt" value="${escA(o)}"${i === 0 ? ' required' : ''}${i === 0 && lp.raeumung === false ? ' checked' : ''}>${objLabel(o, lp)}</label>`).join('');
+    // Vorwahl: Hecke wählt den ersten Chip vor, Entrümpelungs-LPs den in lp.json (vorwahl) genannten; ohne Vorwahl (gewerbe) bleibt die Auswahl Pflicht ohne Vorauswahl. Der vorgewählte Chip trägt required, damit Test und Validierung ihn kennen.
+    const vorwahl = lp.raeumung === false ? (lp.objekte || [])[0] : lp.vorwahl;
+    if (vorwahl && !(lp.objekte || []).includes(vorwahl)) throw new Error(`lp ${lp.slug}: vorwahl "${vorwahl}" steht nicht in objekte`);
+    const chips = (lp.objekte || []).map((o, i) => `<label><input type="radio" name="objekt" value="${escA(o)}"${o === vorwahl ? ' required checked' : (!vorwahl && i === 0 ? ' required' : '')}>${objLabel(o, lp)}</label>`).join('');
     const alt = pos === 'hero'
       ? `<p class="lp-alt"><a href="tel:${tel}">${PHONE_SVG} ${telDisp}</a><a href="${wa}">WhatsApp mit Foto</a></p>`
       : `<p class="kf-alt">Lieber direkt? <a href="tel:${tel}">Anrufen: ${telDisp}</a> · <a href="${wa}">WhatsApp schreiben</a></p>`;
@@ -477,7 +490,7 @@ ${kontaktSec}
     const baJs = /class="ba[ "]/.test(main) ? LP_BA_JS : '';
     const html = head(lp.title, lp.meta, url, orgSchema(), { noindex: true, extraHead: FONT_PRELOAD + LP_CSS + (lp.raeumung === false ? HECKE_CSS : '') + lpAttribJS(consentKey) })
       + lpHeader('/') + main + lpFooter + lpScta(lp.wa_text || 'Hallo, ich hätte gern eine kostenlose Besichtigung.') + SCTA_WAIT_JS
-      + CONSENT_BANNER + TRACK_EVENTS + lpFormJS(lp.slug, dankeOf(lp), consentKey, txt(lp, 'msg_objekt', 'Bitte wählen Sie aus, was geräumt werden soll.')) + resetJS + baJs + (lp.raeumung === false ? HECKE_JS : '') + (AKTION_JS || (lpAkt ? AKTION_SCRIPT : '')) + '</body></html>';
+      + CONSENT_BANNER + BANNER_ABSTAND_JS + TRACK_EVENTS + lpFormJS(lp.slug, dankeOf(lp), consentKey, txt(lp, 'msg_objekt', 'Bitte wählen Sie aus, was geräumt werden soll.')) + resetJS + baJs + (lp.raeumung === false ? HECKE_JS : '') + (AKTION_JS || (lpAkt ? AKTION_SCRIPT : '')) + '</body></html>';
     write(url, html);
     n++;
   }
@@ -504,7 +517,7 @@ ${kontaktSec}
 <section class="sec"><div class="wrap"><div class="head"><h2>So geht es weiter</h2></div>${rvIn(timelineFrom(dkSteps))}<p class="hint" style="margin-top:24px;color:var(--muted)">${esc(dk.eilig || '')}</p><div class="cta-row lp-cta"><a class="btn btn-acc" href="tel:${tel}">☎ ${telDisp}</a><a class="btn btn-line" href="${waHref(dkWa)}">Foto per WhatsApp nachschicken</a></div></div></section></main>`;
     write(dUrl, head(dk.title_voll || `${dk.title || 'Danke'} – Havelland`, dk.meta || 'Ihre Anfrage ist beim Haus- & Gartenservice Havelland eingegangen. Wir melden uns noch am selben Werktag.', dUrl, orgSchema(), { noindex: true, extraHead: FONT_PRELOAD + LP_CSS })
       + lpHeader('/') + main + lpFooter + lpScta(dkWa)
-      + CONSENT_BANNER + TRACK_EVENTS + DANKE_JS + resetJS + '</body></html>');
+      + CONSENT_BANNER + BANNER_ABSTAND_JS + TRACK_EVENTS + DANKE_JS + resetJS + '</body></html>');
     n++;
   }
   return n;

@@ -129,3 +129,10 @@ test('bewertungen: langes Zitat (> 320 Zeichen) bekommt class="lang", kurzes nic
   assert.equal((h.match(/<blockquote class="lang">/g) || []).length, 1);
   assert.equal((h.match(/<blockquote>/g) || []).length, 1);
 });
+
+test('normTel (lp.mjs): doppelte Landesvorwahl zusammengezogen, alles andere unverändert', async () => {
+  const { NORM_TEL_SRC } = await import('./lp.mjs');
+  const f = new Function(`${NORM_TEL_SRC}; return normTel`)();
+  for (const [ein, aus] of [['+4949172 1234567', '+491721234567'], ['+49 49172 1234567', '+491721234567'], ['0049 0049 172 1234567', '+491721234567'], ['+49 +49 172 1234567', '+491721234567'], ['+49 0172 1234567', '+491721234567'], ['+49 (0) 49172 1234567', '+491721234567']]) assert.equal(f(ein), aus, ein);
+  for (const t of ['0172 1234567', '+49 172 1234567', '030 1234567', '+49 30 1234567', '+49 491 5123456', '04915123456', '+49 (0) 30 1234567', 'test@example.de', '']) assert.equal(f(t), t, t);
+});

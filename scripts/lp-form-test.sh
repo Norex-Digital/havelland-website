@@ -177,6 +177,7 @@ if (!(f.redirect || '').endsWith('/lp/' + DANKE + '/')) bad.push('redirect=' + f
 if (!/^\/lp\/[a-z-]+\/ @\d{4}-/.test(f.landing_url || '')) bad.push('landing_url=' + f.landing_url);
 const wegOk = TEL ? (f.kontaktweg === 'Anruf' && f.tel === '030 1234567' && f.email === '') : (f.kontaktweg === 'E-Mail' && f.email === 'test@example.invalid' && f.tel === '');
 if (!f.objekt || f.ort !== '14612' || !wegOk || f.name !== 'Test' || f.dsgvo === undefined) bad.push('Nutzfelder im POST unvollstaendig (kontaktweg/tel/email: ' + JSON.stringify([f.kontaktweg, f.tel, f.email]) + ')');
+if (TEL ? /Nur E-Mail/.test(f.subject || '') : !String(f.subject || '').startsWith('[Nur E-Mail, keine Telefonnummer] ')) bad.push('Betreff-Kennzeichnung "nur E-Mail" falsch (subject=' + f.subject + ')');
 if ('kontakt' in f) bad.push('Sichtfeld kontakt im POST (soll nur tel/email/kontaktweg enthalten)');
 for (const k of ['tel', 'email', 'kontaktweg']) if (!(k in f)) bad.push('POST-Feld ' + k + ' fehlt');
 for (const k of ['wbraid', 'gbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'subject', 'from_name'])

@@ -109,6 +109,7 @@
   "lps": [
     {
       "slug": "haushaltsaufloesung-havelland",
+      "vorwahl": "Wohnung",
       "ag": "G1 Haushaltsauflösung",
       "name": "Haushaltsauflösung",
       "title": "Haushaltsauflösung & Entrümpelung im Havelland – Festpreis",
@@ -181,25 +182,25 @@
         "anker": {
           "items": [
             {
-              "t": "Entrümpelung ab 99 €",
+              "t": "Kellerabteil ab 99 €",
               "obj": "Keller / Dachboden",
-              "k": "Entrümpelung"
+              "k": "Kellerabteil"
             },
             {
               "t": "Wohnungsauflösung ab 499 €",
               "obj": "Wohnung",
-              "k": "Wohnung"
+              "k": "1 Zimmer"
             },
             {
               "t": "Komplettes Haus ab 749 €",
               "obj": "Haus",
-              "k": "Ganzes Haus"
+              "k": "Kleines Haus"
             }
           ],
           "note": "Alle Preise inkl. MwSt. Kostenfrei: Anfahrt, Besichtigung und Angebot."
         },
         "p": [
-          "Die Einstiegspreise gelten für kleine, gut zugängliche Objekte, etwa ein einzelnes Kellerabteil oder einen Raum mit wenig Inhalt; der Wohnungspreis gilt für eine kleine 1-Zimmer-Wohnung. Was Ihr Objekt kostet, hängt von Menge, Zugang und Entsorgungsaufwand ab. Den verbindlichen Festpreis für Räumung und Abtransport nennen wir nach der kostenlosen Besichtigung, schriftlich.",
+          "Die Einstiegspreise gelten für kleine, gut zugängliche Objekte: ein einzelnes Kellerabteil, eine kleine 1-Zimmer-Wohnung, ein kleines Haus. Wohnungen mit mehreren Zimmern und ganze Häuser liegen deutlich darüber. Den Pauschalpreis für Ihr Objekt nennen wir nach der kostenlosen Besichtigung schriftlich. Er hängt von Menge, Zugang und Entsorgungsaufwand ab und ist Ihr Endpreis für Räumung und Abtransport.",
           "Wertanrechnung: Gut erhaltene Möbel, Geräte oder Sammlerstücke prüfen wir auf ihren Wert und rechnen sie an. Das senkt Ihre Kosten.",
           "Entsorgungsgebühren der Annahmestellen weisen wir nach Beleg aus. Sie sehen jeden Posten, ohne eigenen Aufschlag."
         ]
@@ -273,6 +274,7 @@
     },
     {
       "slug": "messie-wohnung-raeumung",
+      "vorwahl": "Wohnung",
       "ag": "G8 Messie / Extremfall",
       "name": "Wohnungsräumung",
       "title": "Messie-Wohnung räumen lassen – diskret, Havelland/Spandau",
@@ -346,7 +348,7 @@
           "note": "Inkl. MwSt. Kostenfrei: Anfahrt, Besichtigung und Angebot."
         },
         "p": [
-          "Der Einstiegspreis gilt für eine kleine 1-Zimmer-Wohnung. Menge, Zugang und Entsorgungsart bestimmen den Aufwand. Nach der kostenlosen Besichtigung bekommen Sie einen schriftlichen Festpreis für Räumung und Abtransport. Der bleibt, auch wenn es am Tag selbst länger dauert.",
+          "Der Einstiegspreis gilt für eine kleine 1-Zimmer-Wohnung. Größere Wohnungen und Häuser liegen deutlich darüber. Menge, Zugang und Entsorgungsart bestimmen den Aufwand. Nach der kostenlosen Besichtigung bekommen Sie einen schriftlichen Pauschalpreis für Räumung und Abtransport. Der ist Ihr Endpreis und bleibt, auch wenn es am Tag selbst länger dauert.",
           "Wertanrechnung: Gut erhaltene Möbel oder Geräte prüfen wir auf ihren Wert und rechnen sie auf den Festpreis an.",
           "Entsorgungsgebühren der Annahmestellen rechnen wir nach Beleg ab, ohne eigenen Aufschlag."
         ]
@@ -519,6 +521,7 @@
     },
     {
       "slug": "nachlass-aufloesung",
+      "vorwahl": "Wohnung",
       "ag": "G2 Nachlass / nach Todesfall",
       "name": "Nachlass-Auflösung",
       "title": "Nachlassauflösung im Havelland – Haushalt diskret räumen",
@@ -594,7 +597,7 @@
         "cta_hint": "Den Festpreis für Räumung und Abtransport nennen wir nach der kostenlosen Besichtigung, schriftlich. Keine Vorkasse, keine Verpflichtung.",
         "p": [
           "Der Preis hängt von Größe, Menge und Zugang ab, zum Beispiel von Etage und Aufzug. Deshalb sehen wir uns die Räume an und nennen Ihnen danach einen schriftlichen Festpreis für Räumung und Abtransport, inkl. MwSt. Der bleibt, auch wenn es am Tag selbst länger dauert.",
-          "Zur Orientierung: „Wohnungsauflösung ab 499 €“ gilt für eine kleine 1-Zimmer-Wohnung, „Komplettes Haus ab 749 €“ für ein kleines, gut zugängliches Haus. Alle Preise inkl. MwSt.",
+          "Zur Orientierung: „Wohnungsauflösung ab 499 €“ gilt für eine kleine 1-Zimmer-Wohnung, „Komplettes Haus ab 749 €“ für ein kleines, gut zugängliches Haus. Größere Wohnungen und Häuser liegen deutlich darüber. Alle Preise inkl. MwSt.",
           "Wertanrechnung: Gut erhaltene Möbel, Geräte oder Sammlerstücke prüfen wir auf ihren Wert und rechnen sie an. Das senkt Ihren Preis.",
           "Entsorgungsgebühren der Annahmestellen weisen wir nach Beleg aus. Sie sehen jeden Posten, ohne eigenen Aufschlag. Anfahrt, Besichtigung und Angebot kosten nichts."
         ]
@@ -664,6 +667,7 @@
     },
     {
       "slug": "wohnungsaufloesung",
+      "vorwahl": "1–2 Zimmer",
       "ag": "G3 Wohnungsauflösung / Wohnung entrümpeln",
       "name": "Wohnungsauflösung",
       "title": "Wohnungsauflösung im Havelland – besenrein übergeben",
@@ -743,7 +747,7 @@
           "note": "Inkl. MwSt. Kostenfrei: Anfahrt, Besichtigung und Angebot."
         },
         "p": [
-          "Der Einstiegspreis gilt für kleine, gut zugängliche Objekte, hier eine kleine 1-Zimmer-Wohnung. Was Ihre Wohnung kostet, hängt von Menge, Etage, Aufzug und Entsorgungsaufwand ab. Den verbindlichen Festpreis für Räumung und Abtransport nennen wir nach der kostenlosen Besichtigung, schriftlich.",
+          "Der Einstiegspreis gilt für kleine, gut zugängliche Objekte, hier eine kleine 1-Zimmer-Wohnung. Wohnungen mit mehreren Zimmern liegen deutlich darüber. Den Pauschalpreis für Ihre Wohnung nennen wir nach der kostenlosen Besichtigung schriftlich. Er hängt von Menge, Etage, Aufzug und Entsorgungsaufwand ab und ist Ihr Endpreis für Räumung und Abtransport.",
           "Wertanrechnung: Gut erhaltene Möbel, Geräte oder Sammlerstücke prüfen wir auf ihren Wert und rechnen sie an. Das senkt Ihren Preis.",
           "Entsorgungsgebühren der Annahmestellen weisen wir nach Beleg aus. Sie sehen jeden Posten, ohne eigenen Aufschlag."
         ]
@@ -806,6 +810,7 @@
     },
     {
       "slug": "haus-entruempeln",
+      "vorwahl": "Ganzes Haus",
       "aktion": false,
       "ag": "G4 Haus entrümpeln",
       "name": "Hausentrümpelung",
@@ -885,7 +890,7 @@
           "note": "Inkl. MwSt. Kostenfrei: Anfahrt, Besichtigung und Angebot."
         },
         "p": [
-          "Der Einstiegspreis gilt für kleine, gut zugängliche Objekte, hier ein kleines Haus. Was Ihr Haus kostet, hängt von Menge, Zugang und Entsorgungsaufwand ab, zum Beispiel davon, ob Keller, Dachboden und Garage mitgeräumt werden. Den verbindlichen Festpreis für Räumung und Abtransport nennen wir nach der kostenlosen Besichtigung, schriftlich.",
+          "Der Einstiegspreis gilt für kleine, gut zugängliche Objekte, hier ein kleines Haus. Größere Häuser liegen deutlich darüber. Den Pauschalpreis für Ihr Haus nennen wir nach der kostenlosen Besichtigung schriftlich. Er hängt von Menge, Zugang und Entsorgungsaufwand ab, zum Beispiel davon, ob Keller, Dachboden und Garage mitgeräumt werden, und ist Ihr Endpreis für Räumung und Abtransport.",
           "Wertanrechnung: Gut erhaltene Möbel, Geräte oder Sammlerstücke prüfen wir auf ihren Wert und rechnen sie an. Das senkt Ihren Preis.",
           "Entsorgungsgebühren der Annahmestellen weisen wir nach Beleg aus. Sie sehen jeden Posten, ohne eigenen Aufschlag."
         ]
@@ -960,6 +965,7 @@
     },
     {
       "slug": "keller-dachboden-garage",
+      "vorwahl": "Keller",
       "ag": "G5 Keller, Dachboden & Garage",
       "name": "Keller, Dachboden & Garage",
       "title": "Keller, Dachboden & Garage entrümpeln – Havelland",
@@ -1038,7 +1044,7 @@
           "note": "Inkl. MwSt. Kostenfrei: Anfahrt, Besichtigung und Angebot."
         },
         "p": [
-          "Der Einstiegspreis gilt für kleine, gut zugängliche Objekte, hier ein einzelnes Kellerabteil. Dachboden und Garage hängen von Menge, Zugang und Entsorgungsaufwand ab. Den verbindlichen Festpreis für Räumung und Abtransport nennen wir nach der kostenlosen Besichtigung, schriftlich.",
+          "Der Einstiegspreis gilt für kleine, gut zugängliche Objekte, hier ein einzelnes Kellerabteil. Größere Keller, Dachböden und Garagen liegen darüber. Den Pauschalpreis für Ihr Objekt nennen wir nach der kostenlosen Besichtigung schriftlich. Er hängt von Menge, Zugang und Entsorgungsaufwand ab und ist Ihr Endpreis für Räumung und Abtransport.",
           "Wertanrechnung: Gut erhaltene Möbel, Geräte oder Sammlerstücke prüfen wir auf ihren Wert und rechnen sie an. Das senkt Ihren Preis.",
           "Entsorgungsgebühren der Annahmestellen weisen wir nach Beleg aus. Sie sehen jeden Posten, ohne eigenen Aufschlag."
         ]
@@ -1109,6 +1115,7 @@
     },
     {
       "slug": "entruempelung-havelland",
+      "vorwahl": "Wohnung",
       "ag": "G6 Kosten · G7a Ort · G7b generisch",
       "name": "Entrümpelung",
       "title": "Entrümpelung im Havelland – besenrein, mit Foto-Nachweis",
@@ -1208,18 +1215,18 @@
             {
               "t": "Wohnungsauflösung ab 499 €",
               "obj": "Wohnung",
-              "k": "Wohnung"
+              "k": "1 Zimmer"
             },
             {
               "t": "Komplettes Haus ab 749 €",
               "obj": "Haus",
-              "k": "Ganzes Haus"
+              "k": "Kleines Haus"
             }
           ],
           "note": "Alle Preise inkl. MwSt. Kostenfrei: Anfahrt, Besichtigung und Angebot."
         },
         "p": [
-          "Die Einstiegspreise gelten für kleine, gut zugängliche Objekte: ein einzelnes Kellerabteil, eine kleine 1-Zimmer-Wohnung, ein kleines Haus. Was Ihr Objekt kostet, hängt von Menge, Zugang und Entsorgungsaufwand ab. Den verbindlichen Festpreis für Räumung und Abtransport nennen wir nach der kostenlosen Besichtigung, schriftlich.",
+          "Die Einstiegspreise gelten für kleine, gut zugängliche Objekte: ein einzelnes Kellerabteil, eine kleine 1-Zimmer-Wohnung, ein kleines Haus. Wohnungen mit mehreren Zimmern und ganze Häuser liegen deutlich darüber. Den Pauschalpreis für Ihr Objekt nennen wir nach der kostenlosen Besichtigung schriftlich. Er hängt von Menge, Zugang und Entsorgungsaufwand ab und ist Ihr Endpreis für Räumung und Abtransport.",
           "Wertanrechnung: Gut erhaltene Möbel, Geräte oder Sammlerstücke prüfen wir auf ihren Wert und rechnen sie an. Das senkt Ihren Preis.",
           "Entsorgungsgebühren der Annahmestellen weisen wir nach Beleg aus. Sie sehen jeden Posten, ohne eigenen Aufschlag."
         ]
@@ -1282,6 +1289,7 @@
     },
     {
       "slug": "entruempelung-kosten-havelland",
+      "vorwahl": "Wohnung",
       "ag": "G6 Kosten",
       "name": "Entrümpelung",
       "title": "Was kostet eine Entrümpelung im Havelland? Festpreis nach Besichtigung",
@@ -1382,17 +1390,18 @@
             {
               "t": "Wohnungsauflösung ab 499 €",
               "obj": "Wohnung",
-              "k": "Wohnung"
+              "k": "1 Zimmer"
             },
             {
               "t": "Komplettes Haus ab 749 €",
               "obj": "Haus",
-              "k": "Ganzes Haus"
+              "k": "Kleines Haus"
             }
           ],
           "note": "Alle Preise inkl. MwSt. Kostenfrei: Anfahrt, Besichtigung und Angebot."
         },
         "p": [
+          "Die Einstiegspreise gelten für kleine, gut zugängliche Objekte: ein einzelnes Kellerabteil, eine kleine 1-Zimmer-Wohnung, ein kleines Haus. Wohnungen mit mehreren Zimmern und ganze Häuser liegen deutlich darüber. Den Pauschalpreis für Ihr Objekt nennen wir nach der kostenlosen Besichtigung schriftlich. Er hängt von Menge, Zugang und Entsorgungsaufwand ab und ist Ihr Endpreis für Räumung und Abtransport.",
           "Wertanrechnung: Gut erhaltene Möbel, Geräte oder Sammlerstücke prüfen wir auf ihren Wert und rechnen sie an. Das senkt Ihren Preis.",
           "Entsorgungsgebühren der Annahmestellen weisen wir nach Beleg aus. Sie sehen jeden Posten, ohne eigenen Aufschlag."
         ]

@@ -166,7 +166,7 @@ for (const [rel, label, o] of LPS) page(rel, label, h => {
       for (const x of ankerItems) check(id, `Preis wörtlich im Hero-Text: „${x.t}“`, textOf(heroH).includes(x.t));
     }
     if (o.einstieg) {
-      check(id, 'Haushalt-Hero: „Entrümpelung ab 99 €“ als Kachel', has(heroH, 'Entrümpelung</span> <span class="pp"><small>ab</small> 99 €'));
+      check(id, 'Haushalt-Hero: „Kellerabteil ab 99 €“ als Kachel (wie alle anderen Seiten und das Preis-Asset der Anzeigen), nicht „Entrümpelung ab 99 €“', has(heroH, 'Kellerabteil</span> <span class="pp"><small>ab</small> 99 €') && !has(heroH, 'Entrümpelung</span> <span class="pp"><small>ab</small>'));
       check(id, 'Haushalt-Hero: Hinweis „für kleine, gut zugängliche Objekte“ unter den Kacheln', has(heroH, '<p class="lp-preise-n">für kleine, gut zugängliche Objekte'));
     }
     // --- Zitat (v7): wörtlicher Auszug aus lp.json bewertungen (LP-Wert vor Standard), im Hero nach dem Formular
@@ -251,6 +251,13 @@ for (const [rel, label, o] of LPS) page(rel, label, h => {
     const nObj = (entryOf(rel).objekte || []).length;
     const segSoft = o.hecke ? ' seg-soft' : ''; // Hecke (Designdurchgang 06.11.): dezenter Chip-Zustand, kurze Labels auf jeder Breite
     check(id, `Objekt-Leiste mit ${nObj} Spalten (seg3 nur bei 3 Objekten${o.hecke ? ', Hecke: seg-soft' : ''})`, nObj === 3 ? has(h, `<div class="seg seg3${segSoft}"><label><input type="radio" name="objekt"`) : has(h, `<div class="seg${o.hecke && nObj === 4 ? ' seg4' : ''}${segSoft}"><label><input type="radio" name="objekt"`));   // seg4: vier Chips mobil 2×2 (Hecke + Obstbaum)
+    // Vorwahl (Owner 30.11.2026): Entrümpelungs-LPs wählen den in lp.json genannten Chip vor (required checked auf demselben Chip, Test PRE=1), gewerbe bleibt ohne Vorauswahl; Hecke wählt wie bisher den ersten vor.
+    { const vw = o.hecke ? (entryOf(rel).objekte || [])[0] : entryOf(rel).vorwahl, chipsH = [...h.matchAll(/<input type="radio" name="objekt" value="([^"]*)"([^>]*)>/g)];
+      check(id, vw ? `Objekt-Auswahl: „${vw}“ vorgewählt (genau ein Chip checked, required am selben Chip)` : 'Objekt-Auswahl: keine Vorwahl (Pflicht ohne Vorauswahl, bewusst: gemischte B2B-Anfragen)', vw ? chipsH.filter(m => /\bchecked\b/.test(m[2])).length === 1 && chipsH.some(m => m[1] === escH(vw) && /\brequired\b/.test(m[2]) && /\bchecked\b/.test(m[2])) : chipsH.length > 0 && !chipsH.some(m => /\bchecked\b/.test(m[2])) && /\brequired\b/.test(chipsH[0][2])); }
+    // Cookie-Banner offen: Layout-Abstand (scroll-padding/padding in Banner-Höhe über --cbh), Banner-Markup und Consent-Skript unverändert
+    check(id, 'Banner-Abstand: --cbh-Skript nach dem Banner, html-scroll-padding-bottom und body-padding-bottom aus --cbh', has(h, 'html{scroll-padding-bottom:var(--cbh,0px)}') && has(h, 'body{padding-bottom:var(--cbh,0px)}') && h.indexOf("setProperty('--cbh'") > h.indexOf('id="consent"'));
+    // Telefon-Normalisierung und Mail-Kennzeichnung im Formular-Skript
+    if (!o.danke) check(id, 'Formular-Skript: normTel vor dem Senden, Betreff-Präfix „[Nur E-Mail, keine Telefonnummer]“ bei E-Mail ohne Nummer', has(h, 'function normTel(') && has(h, "value=mail?'':normTel(k)") && has(h, '[Nur E-Mail, keine Telefonnummer] '));
     // --- Zweitwege (M3): Hero-Variante Buttons, Variante A Textlinks
     if (pos === 'hero') check(id, 'Zweitwege Anruf + WhatsApp (lp-alt)', /<p class="lp-alt">[\s\S]*?href="tel:[\s\S]*?href="https:\/\/wa\.me\//.test(h));
     // --- Wording (S-urteil 12, lp.json _meta)
