@@ -630,6 +630,7 @@ const LPS = [
   ['lp/danke/index.html', 'LP danke', { danke: true }],
   // Hecken-LPs (06.11.2026): Grundchecks; die Hecken-Gates stehen in accept-lp.mjs (Modus hecke)
   ['lp/heckenschnitt/index.html', 'LP heckenschnitt', { reviews: true }],
+  ['lp/obstbaumschnitt/index.html', 'LP obstbaumschnitt', { reviews: true }],
   ['lp/hecke-zurueckschneiden/index.html', 'LP hecke-zurueckschneiden', { reviews: true }],
   ['lp/hecke-radikalschnitt/index.html', 'LP hecke-radikalschnitt', { reviews: true }],
   ['lp/hecke-auf-den-stock-setzen/index.html', 'LP hecke-auf-den-stock-setzen', { reviews: true }],

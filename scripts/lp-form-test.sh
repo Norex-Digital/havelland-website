@@ -33,7 +33,8 @@ FILE="$(tr -d '\r' < "$ROOT/website/lp/$SLUG/index.html")"
 [ "$SERVED" = "$FILE" ] || { echo "Server liefert nicht website/lp/$SLUG/index.html aus (anderer Stand/anderes Verzeichnis auf Port $PORT)" >&2; exit 2; }
 # Echter Preiszeilen-Link vorhanden? (aus der ausgelieferten Seite; nur dann wird form_quickstart:preis getestet und erwartet)
 # Hecken-LPs (Designdurchgang 06.11.): Leistungs-Kacheln mit data-via="leistung" statt Preis-Kacheln, gleicher Test (form_quickstart mit start_via leistung)
-case "$FILE" in *'data-via="preis"'*) HASLINK=1; VIA=preis ;; *'data-via="leistung"'*) HASLINK=1; VIA=leistung ;; *) HASLINK=0; VIA=preis ;; esac
+# (30.11.2026: leistung zuerst — Hecken-LPs tragen zusaetzlich die Ab-Preiszeile a.lp-pbsp mit data-via="preis"; getestet wird weiter die Kachel a.lp-tile)
+case "$FILE" in *'data-via="leistung"'*) HASLINK=1; VIA=leistung ;; *'data-via="preis"'*) HASLINK=1; VIA=preis ;; *) HASLINK=0; VIA=preis ;; esac
 if [ "$FP" != hero ]; then echo "SKIP $SLUG (Variante A, form_pos=$FP: kein Hero-Formular, der Hero-Durchlauf gilt nicht)"; exit 0; fi
 T="$(mktemp -d)"
 trap 'playwright-cli -s="$S" close >/dev/null 2>&1 || true; rm -rf "$T"' EXIT

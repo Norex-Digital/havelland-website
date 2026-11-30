@@ -1555,7 +1555,17 @@
         "cta_hint": "Den Festpreis für Schnitt und Abfuhr nennen wir nach der kostenlosen Besichtigung, schriftlich. Die Besichtigung verpflichtet Sie zu nichts.",
         "p": [
           "Schnittgut und Abfuhr sind im Festpreis enthalten. Eine Zahl nennen wir erst, wenn wir Ihre Hecke gesehen haben, denn Länge, Höhe, Heckenart und Zugang unterscheiden sich von Garten zu Garten."
-        ]
+        ],
+        "ab": {
+          "obj": "Hecke schneiden",
+          "t": "Heckenschnitt",
+          "preis": 149,
+          "satz": "Immer als Pauschalpreis, Abfuhr inklusive.",
+          "p": [
+            "Wir nennen Ihnen einen festen Preis für die ganze Hecke, keinen Meterpreis. 149 € gilt für kleine, gut zugängliche Hecken. Größere Hecken, starker Rückschnitt und Entfernung kalkulieren wir nach Foto oder Besichtigung, ebenfalls als Pauschalpreis mit Abfuhr."
+          ],
+          "_quelle": "Owner-Entscheid Maurice 30.11.2026 (Chat): Ab-Preis nach Wettbewerbsvergleich, immer Pauschalpreis; Festlegung 149 € brutto durch Claude, Grundlage ads/daten/2026-11-30-winter-wettbewerb/recherche.md und wissen/preise.md"
+        }
       },
       "faqs": [
         {
@@ -1565,6 +1575,10 @@
         {
           "q": "Wann darf ich meine Hecke schneiden?",
           "a": "Schonende Form- und Pflegeschnitte sind auch in der Schonzeit möglich. Nach § 39 BNatSchG gilt vom 1. März bis 30. September Schonzeit: Starker Rückschnitt, Auf-den-Stock-Setzen und Entfernen sind nur vom 1. Oktober bis 28. Februar erlaubt. Muss Ihre Hecke stark zurück, planen wir den Termin in diesem Winterfenster."
+        },
+        {
+          "q": "Können Sie Hecke und Obstbaum in einem Einsatz schneiden?",
+          "a": "Ja. Hecke und Obstbaum erledigen wir in einem Einsatz: eine Anfahrt, ein Festpreis, eine Abfuhr. Wählen Sie im Formular „Hecke + Obstbaum“. Bei den Obstbäumen arbeiten wir vom Boden oder von der Leiter aus. Große Bäume, Fällungen, Kletterarbeiten und Hubsteiger gehören nicht dazu."
         },
         {
           "q": "Kommen Sie auch nach Potsdam und Berlin-Spandau?",
@@ -1586,12 +1600,14 @@
       "objekte": [
         "Hecke schneiden",
         "Hecke stark zurückschneiden",
-        "Hecke entfernen"
+        "Hecke entfernen",
+        "Hecke + Obstbaum"
       ],
       "objekte_kurz": {
         "Hecke schneiden": "Schnitt",
         "Hecke stark zurückschneiden": "Rückschnitt",
-        "Hecke entfernen": "Entfernen"
+        "Hecke entfernen": "Entfernen",
+        "Hecke + Obstbaum": "+ Obst"
       },
       "form_subject": "Neue Anfrage (Ads-LP Hecke heckenschnitt)",
       "fotos": [
@@ -1662,6 +1678,208 @@
       },
       "fotos_h2": "So sieht unsere Arbeit aus",
       "fotos_hint": "Fotos von unseren Einsätzen im Havelland"
+    },
+    {
+      "slug": "obstbaumschnitt",
+      "ag": "AG_Obstbaumschnitt",
+      "name": "Obstbaum",
+      "title": "Obstbaum schneiden lassen im Havelland: Festpreis",
+      "meta": "Obstbaumschnitt in Falkensee, Potsdam und Spandau: Wir schneiden Ihre Obstbäume vom Boden oder von der Leiter und fahren das Schnittgut ab. Festpreis nach kostenloser Besichtigung.",
+      "kick": "Winterschnitt · Vom Boden oder von der Leiter · Abfuhr inklusive",
+      "h1": "Obstbaum schneiden lassen im Havelland",
+      "h1_em": "im Havelland",
+      "lead": "Wir schneiden Obstbäume, die wir vom Boden oder von der Leiter erreichen, und fahren alles ab. Festpreis nach Besichtigung.",
+      "cta": "Kostenlose Besichtigung anfragen",
+      "wa_text": "Hallo, ich möchte meine Obstbäume schneiden lassen. Ich schicke Ihnen ein Foto.",
+      "trust_zeile": "Betrieb aus Falkensee · Festpreis",
+      "trust": [
+        {
+          "b": "Betrieb aus Falkensee",
+          "t": "fester Ansprechpartner"
+        },
+        {
+          "b": "Festpreis nach Besichtigung",
+          "t": "Abfuhr inklusive"
+        },
+        {
+          "b": "Foto-Nachweis aufs Handy",
+          "t": "nach dem Einsatz"
+        },
+        {
+          "b": "Kostenlose Besichtigung",
+          "t": "und Angebot"
+        }
+      ],
+      "raeumung": false,
+      "aktion": false,
+      "ort_satz": "In Falkensee, im Havelland, in Potsdam und Berlin-Spandau",
+      "danke_slug": "danke-hecke",
+      "msg_objekt": "Bitte wählen Sie, was geschnitten werden soll.",
+      "form_legend": "Was soll geschnitten werden, und wo?",
+      "quick_label": "Was soll geschnitten werden?",
+      "end_h2": "Ihre Obstbäume, wieder in Form.",
+      "end_p": "Schicken Sie uns ein Foto per WhatsApp oder fragen Sie die kostenlose Besichtigung an. Wir antworten am selben Tag und nennen Ihnen danach den Festpreis, Abfuhr inklusive.",
+      "was_wir_tun": {
+        "h": "Was wir an Ihren Obstbäumen tun",
+        "p": "Schnitt und Abfuhr erledigen wir in einem Einsatz, in Leiterhöhe.",
+        "items": [
+          {
+            "h": "Obstbäume schneiden",
+            "p": "Wir schneiden Obstbäume, die sich vom Boden oder von der Leiter sicher erreichen lassen. Je nach Alter des Baums: Erziehungsschnitt bei jungen, Erhaltungsschnitt bei tragenden, Verjüngungsschnitt bei alten Bäumen."
+          },
+          {
+            "h": "Lange nicht geschnittene Bäume",
+            "p": "Ist ein Obstbaum lange nicht geschnitten worden, bauen wir ihn schonend über zwei bis drei Jahre zurück."
+          },
+          {
+            "h": "Abfuhr des Schnittguts",
+            "p": "Wir laden die Äste auf und nehmen sie mit. Die Fläche übergeben wir besenrein, die Entsorgung steckt im Festpreis."
+          },
+          {
+            "h": "Wo wir aufhören",
+            "p": "Wir arbeiten vom Boden oder von der Leiter aus. Große Bäume, Fällungen, Kletterarbeiten und Hubsteiger gehören nicht zu unserem Angebot. Ob Ihr Baum passt, sagen wir nach einem Foto oder bei der Besichtigung offen."
+          }
+        ]
+      },
+      "preis_faktoren": {
+        "h": "Was den Festpreis bestimmt",
+        "p": "Eine Zahl ohne Blick auf Ihre Bäume wäre geraten. Vier Punkte entscheiden, danach steht Ihr Festpreis schriftlich fest, Schnittgut und Abfuhr inklusive.",
+        "items": [
+          {
+            "h": "Zahl und Größe der Bäume",
+            "p": "Mehr Bäume und größere Kronen bedeuten mehr Schnittzeit und mehr Schnittgut. Wir sehen es vor Ort oder schätzen es nach Ihrem Foto ein."
+          },
+          {
+            "h": "Zeit seit dem letzten Schnitt",
+            "p": "Ein regelmäßig geschnittener Baum ist schnell erledigt. Ist er lange gewachsen, dauert der Schnitt länger, und sehr alte Bäume bauen wir über zwei bis drei Jahre zurück."
+          },
+          {
+            "h": "Zustand der Krone",
+            "p": "Viel Totholz oder eine dichte Krone bedeuten mehr Arbeit und mehr Schnittgut."
+          },
+          {
+            "h": "Zugang (Gartenseite, Leiterstand, Wege)",
+            "p": "Ob wir den Baum bequem vom Boden oder nur von der Leiter erreichen und wie weit der Weg des Schnittguts ist, bestimmt Aufbau und Aufwand."
+          }
+        ]
+      },
+      "ablauf": [
+        {
+          "when": "Antwort am selben Tag",
+          "h": "Anfrage mit Foto oder Anruf",
+          "p": "Ein Foto per WhatsApp, ein Anruf oder das Formular genügt. Wir antworten am selben Tag und sagen Ihnen, ob wir den Baum schneiden können."
+        },
+        {
+          "when": "Kostenlos · vor Ort",
+          "h": "Kostenlose Besichtigung und Festpreis",
+          "p": "Wir sehen uns Bäume und Zugang an, auch in Potsdam und Berlin-Spandau, und nennen Ihnen den Festpreis schriftlich. Die Besichtigung kostet nichts."
+        },
+        {
+          "when": "Zum vereinbarten Termin",
+          "h": "Saubere Ausführung, Abfuhr inklusive",
+          "p": "Pünktlich und gründlich, zur passenden Schnittzeit. Vor dem Schnitt prüfen wir die Krone auf besetzte Nester. Wir fahren das Schnittgut ab, die Fläche bleibt besenrein."
+        },
+        {
+          "when": "Direkt nach der Arbeit",
+          "h": "Foto-Nachweis aufs Handy",
+          "p": "Fotos von vorher und nachher gehen direkt aufs Handy, auch wenn Sie nicht vor Ort waren."
+        }
+      ],
+      "preis": {
+        "h": "Was kostet Obstbaumschnitt? Pauschal, nach Besichtigung",
+        "cta": "Festpreis anfragen",
+        "cta_hint": "Pauschalpreis nach Foto oder Besichtigung, Abfuhr inklusive, schriftlich. Die Besichtigung verpflichtet Sie zu nichts.",
+        "p": [
+          "Pauschalpreis nach Foto oder Besichtigung, Abfuhr inklusive. Eine Zahl nennen wir erst, wenn wir Ihre Bäume gesehen haben, denn Zahl, Größe, Zustand und Zugang unterscheiden sich von Garten zu Garten."
+        ]
+      },
+      "faqs": [
+        {
+          "q": "Was kostet es, Obstbäume schneiden zu lassen?",
+          "a": "Der Preis hängt an Zahl und Größe der Bäume, am Zustand der Krone, am Zugang und an der Menge Schnittgut. Schicken Sie uns ein Foto per WhatsApp oder lassen Sie uns kostenlos vorbeikommen. Danach nennen wir Ihnen einen schriftlichen Festpreis, Schnittgut und Abfuhr inklusive."
+        },
+        {
+          "q": "Wann ist die beste Zeit für den Obstbaumschnitt?",
+          "a": "Für Apfel und Birne ist der Winterschnitt in der Saftruhe von November bis März der Standard, an frostfreien Tagen. Süßkirsche schneidet man dagegen nach der Ernte im Sommer. Wir planen den Termin passend zur Baumart."
+        },
+        {
+          "q": "Schneiden Sie Apfel-, Birn-, Kirsch- und Pflaumenbäume?",
+          "a": "Ja, wenn wir den Baum vom Boden oder von der Leiter sicher erreichen. Bei Kirschbäumen ist das oft die Frage, denn viele sind hoch gewachsen. Schicken Sie uns ein Foto, wir sagen Ihnen vorab, ob wir ihn schneiden können."
+        },
+        {
+          "q": "Welche Bäume schneiden Sie nicht?",
+          "a": "Wir arbeiten vom Boden oder von der Leiter aus. Große Bäume, Fällungen, Kletterarbeiten und Arbeiten mit dem Hubsteiger bieten wir nicht an. Ob Ihr Baum dazugehört, sagen wir nach einem Foto oder bei der kostenlosen Besichtigung."
+        },
+        {
+          "q": "Darf ich Obstbäume im Sommer schneiden?",
+          "a": "Für Bäume in Hausgärten gibt es kein pauschales Sommer-Schnittverbot, die Fristenregel des § 39 BNatSchG (1. Oktober bis 28. Februar) betrifft Hecken und Gebüsche. Wichtig sind drei Dinge: keine besetzten Nester im Baum, Rücksicht auf die Brutzeit und die Baumschutzsatzung Ihrer Gemeinde, Falkensee hat eine. Fachlich schneidet man die meisten Bäume trotzdem am besten im Winter, in der Saftruhe."
+        },
+        {
+          "q": "Kommen Sie auch nach Potsdam und Berlin-Spandau?",
+          "a": "Ja. Wir sitzen in Falkensee und schneiden Obstbäume im Havelland, in Potsdam und in Berlin-Spandau. Die Besichtigung ist an jedem dieser Orte kostenlos."
+        },
+        {
+          "q": "Was passiert mit dem Schnittgut?",
+          "a": "Wir laden es auf und fahren es ab. Die Entsorgung ist im Festpreis enthalten, die Fläche kehren wir besenrein."
+        }
+      ],
+      "objekte": [
+        "Obstbaum schneiden",
+        "Mehrere Obstbäume",
+        "Hecke + Obstbaum"
+      ],
+      "objekte_kurz": {
+        "Obstbaum schneiden": "Ein Baum",
+        "Mehrere Obstbäume": "Mehrere",
+        "Hecke + Obstbaum": "+ Hecke"
+      },
+      "form_subject": "Neue Anfrage (Ads-LP Obstbaumschnitt)",
+      "fotos": [],
+      "hero": {
+        "typ": "foto",
+        "slug": "arbeit/gbp-hecke-10-leiter",
+        "cap": "Arbeit von der Leiter",
+        "sub": "hier an einer Thuja-Hecke",
+        "alt": "Mitarbeiter im Firmenshirt auf der Leiter beim Rückschnitt einer hohen Thuja-Hecke"
+      },
+      "testimonials_h2": "Was Kundinnen und Kunden schreiben",
+      "testimonials_h2_em": "schreiben",
+      "bewertungen_lp": [
+        "nikita",
+        "adis",
+        "raoul"
+      ],
+      "zitat_hero": {
+        "t": "Zuverlässig, pünktlich und sehr professionell.",
+        "a": "Nikita",
+        "tag": "Zuverlässigkeit",
+        "quelle": "nikita"
+      },
+      "kacheln": {
+        "label": "Leistung und Zeitfenster",
+        "items": [
+          {
+            "obj": "Obstbaum schneiden",
+            "k": "Obstbaum",
+            "v": "im Winter"
+          },
+          {
+            "obj": "Mehrere Obstbäume",
+            "k": "Mehrere Bäume",
+            "v": "ein Einsatz"
+          },
+          {
+            "obj": "Hecke + Obstbaum",
+            "k": "Hecke + Obst",
+            "v": "eine Anfahrt"
+          }
+        ],
+        "note": "Winterschnitt für Apfel und Birne. Pauschalpreis nach Foto oder Besichtigung, Abfuhr inklusive."
+      },
+      "frist": {
+        "titel": "Apfel und Birne: Winterschnitt von November bis März",
+        "bedingung": "Obstbäume vom Boden oder von der Leiter · keine Fällung, keine Kletterarbeiten"
+      }
     },
     {
       "slug": "hecke-zurueckschneiden",
@@ -1771,7 +1989,17 @@
         "cta_hint": "Festpreis schriftlich nach der kostenlosen Besichtigung. Er steht vor dem Einsatz fest.",
         "p": [
           "Der Preis gilt pauschal für Ihre Hecke. Schnittgut und Abfuhr sind darin enthalten."
-        ]
+        ],
+        "ab": {
+          "obj": "Hecke schneiden",
+          "t": "Heckenschnitt",
+          "preis": 149,
+          "satz": "Immer als Pauschalpreis, Abfuhr inklusive.",
+          "p": [
+            "Wir nennen Ihnen einen festen Preis für die ganze Hecke, keinen Meterpreis. 149 € gilt für kleine, gut zugängliche Hecken. Größere Hecken, starker Rückschnitt und Entfernung kalkulieren wir nach Foto oder Besichtigung, ebenfalls als Pauschalpreis mit Abfuhr."
+          ],
+          "_quelle": "Owner-Entscheid Maurice 30.11.2026 (Chat): Ab-Preis nach Wettbewerbsvergleich, immer Pauschalpreis; Festlegung 149 € brutto durch Claude, Grundlage ads/daten/2026-11-30-winter-wettbewerb/recherche.md und wissen/preise.md"
+        }
       },
       "faqs": [
         {
@@ -1783,6 +2011,10 @@
           "a": "Das hängt von der Heckenart ab. Austriebsfähige Laubhecken wie Hainbuche oder Liguster treiben nach einem kräftigen Rückschnitt meist wieder aus. Die Eibe ist die Nadelhecke, die aus altem Holz neu austreibt. Thuja treibt aus altem, braunem Holz nicht neu aus. Bei der Besichtigung sagen wir Ihnen, was Ihre Hecke verträgt."
         },
         {
+          "q": "Können Sie Hecke und Obstbaum in einem Einsatz schneiden?",
+          "a": "Ja. Hecke und Obstbaum erledigen wir in einem Einsatz: eine Anfahrt, ein Festpreis, eine Abfuhr. Wählen Sie im Formular „Hecke + Obstbaum“. Bei den Obstbäumen arbeiten wir vom Boden oder von der Leiter aus. Große Bäume, Fällungen, Kletterarbeiten und Hubsteiger gehören nicht dazu."
+        },
+        {
           "q": "Was ist der Unterschied zwischen Rückschnitt, Radikalschnitt und auf den Stock setzen?",
           "a": "Beim starken Rückschnitt gehen Höhe und Breite deutlich zurück, die Hecke bleibt stehen. Der Radikalschnitt baut eine verwilderte Hecke neu auf. Beim Auf-den-Stock-Setzen kürzen wir bodennah, die Hecke treibt aus den Stöcken neu aus. Welche Stufe passt, entscheidet die Heckenart."
         },
@@ -1792,7 +2024,7 @@
         },
         {
           "q": "Was kostet es, eine Hecke zurückschneiden zu lassen?",
-          "a": "Ohne Blick auf die Hecke lässt sich das nicht seriös sagen. Vier Punkte bestimmen den Preis: wie viel die Hecke runter soll (30 cm oder 2 m), Länge und Höhe, die Schnittgutmenge und der Zugang. Schicken Sie ein Foto per WhatsApp, wir sagen Ihnen, was wir daran sehen. Den Festpreis für Ihre Hecke nennen wir nach der kostenlosen Besichtigung, schriftlich."
+          "a": "Wie viel es kostet, hängt an vier Punkten: wie viel die Hecke runter soll (30 cm oder 2 m), Länge und Höhe, die Schnittgutmenge und der Zugang. Schicken Sie ein Foto per WhatsApp, wir sagen Ihnen, was wir daran sehen. Den Festpreis für Ihre Hecke nennen wir nach der kostenlosen Besichtigung, schriftlich."
         },
         {
           "q": "Was passiert mit dem Schnittgut?",
@@ -1802,12 +2034,14 @@
       "objekte": [
         "Hecke stark zurückschneiden",
         "Hecke schneiden",
-        "Hecke entfernen"
+        "Hecke entfernen",
+        "Hecke + Obstbaum"
       ],
       "objekte_kurz": {
         "Hecke stark zurückschneiden": "Rückschnitt",
         "Hecke schneiden": "Schnitt",
-        "Hecke entfernen": "Entfernen"
+        "Hecke entfernen": "Entfernen",
+        "Hecke + Obstbaum": "+ Obst"
       },
       "form_subject": "Neue Anfrage (Ads-LP Hecke hecke-zurueckschneiden)",
       "fotos": [
@@ -1980,7 +2214,17 @@
         "cta_hint": "Den Festpreis nennen wir nach der kostenlosen Besichtigung, schriftlich.",
         "p": [
           "Schnittgut, Abfuhr und Entsorgung sind im Festpreis enthalten. Er gilt pauschal für Ihre Hecke und steht schriftlich vor dem Einsatz fest."
-        ]
+        ],
+        "ab": {
+          "obj": "Hecke schneiden",
+          "t": "Heckenschnitt",
+          "preis": 149,
+          "satz": "Immer als Pauschalpreis, Abfuhr inklusive.",
+          "p": [
+            "Wir nennen Ihnen einen festen Preis für die ganze Hecke, keinen Meterpreis. 149 € gilt für kleine, gut zugängliche Hecken. Größere Hecken, starker Rückschnitt und Entfernung kalkulieren wir nach Foto oder Besichtigung, ebenfalls als Pauschalpreis mit Abfuhr."
+          ],
+          "_quelle": "Owner-Entscheid Maurice 30.11.2026 (Chat): Ab-Preis nach Wettbewerbsvergleich, immer Pauschalpreis; Festlegung 149 € brutto durch Claude, Grundlage ads/daten/2026-11-30-winter-wettbewerb/recherche.md und wissen/preise.md"
+        }
       },
       "faqs": [
         {
@@ -2182,7 +2426,17 @@
         "cta_hint": "Den Festpreis nennen wir nach der kostenlosen Besichtigung, schriftlich. Die Besichtigung ist kostenlos.",
         "p": [
           "Der Festpreis gilt für Ihre Hecke als Ganzes. Schnittgut und Abfuhr sind darin enthalten."
-        ]
+        ],
+        "ab": {
+          "obj": "Hecke schneiden",
+          "t": "Heckenschnitt",
+          "preis": 149,
+          "satz": "Immer als Pauschalpreis, Abfuhr inklusive.",
+          "p": [
+            "Wir nennen Ihnen einen festen Preis für die ganze Hecke, keinen Meterpreis. 149 € gilt für kleine, gut zugängliche Hecken. Größere Hecken, starker Rückschnitt und Entfernung kalkulieren wir nach Foto oder Besichtigung, ebenfalls als Pauschalpreis mit Abfuhr."
+          ],
+          "_quelle": "Owner-Entscheid Maurice 30.11.2026 (Chat): Ab-Preis nach Wettbewerbsvergleich, immer Pauschalpreis; Festlegung 149 € brutto durch Claude, Grundlage ads/daten/2026-11-30-winter-wettbewerb/recherche.md und wissen/preise.md"
+        }
       },
       "faqs": [
         {
@@ -2384,7 +2638,17 @@
         "cta_hint": "Den Festpreis für Rodung, Wurzel und Abfuhr nennen wir nach der kostenlosen Besichtigung, schriftlich. Die Besichtigung verpflichtet Sie zu nichts.",
         "p": [
           "Rodung, Abfuhr und Entsorgung sind im Festpreis enthalten. Eine Zahl nennen wir erst, wenn wir Ihre Hecke gesehen haben, denn Länge, Höhe, Heckenart, Wurzel und Zugang unterscheiden sich von Garten zu Garten."
-        ]
+        ],
+        "ab": {
+          "obj": "Hecke schneiden",
+          "t": "Heckenschnitt",
+          "preis": 149,
+          "satz": "Immer als Pauschalpreis, Abfuhr inklusive.",
+          "p": [
+            "Wir nennen Ihnen einen festen Preis für die ganze Hecke, keinen Meterpreis. 149 € gilt für kleine, gut zugängliche Hecken. Größere Hecken, starker Rückschnitt und Entfernung kalkulieren wir nach Foto oder Besichtigung, ebenfalls als Pauschalpreis mit Abfuhr."
+          ],
+          "_quelle": "Owner-Entscheid Maurice 30.11.2026 (Chat): Ab-Preis nach Wettbewerbsvergleich, immer Pauschalpreis; Festlegung 149 € brutto durch Claude, Grundlage ads/daten/2026-11-30-winter-wettbewerb/recherche.md und wissen/preise.md"
+        }
       },
       "faqs": [
         {
