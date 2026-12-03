@@ -50,7 +50,7 @@
         },
         {
           "q": "Bieten Sie regelmäßige Gartenpflege im Abo an?",
-          "a": "Ja. Sie buchen die Pflege im festen 14-tägigen Rhythmus, dann kümmern wir uns laufend um Rasen, Hecken und Laub. Winterdienst läuft als Saisonvertrag über einen Partner-Fachbetrieb. Ein Abo spart Ihnen die Terminplanung und hält den Garten das ganze Jahr in Form. Für alle Arbeiten rund ums Haus bleibt eine feste Nummer Ihr Draht zu uns."
+          "a": "Ja, die Gartenpflege gibt es im Abo: Sie buchen die Pflege im festen 14-tägigen Rhythmus, dann kümmern wir uns laufend um Rasen, Hecken und Laub. Winterdienst läuft als Saisonvertrag über einen Partner-Fachbetrieb. Ein Abo spart Ihnen die Terminplanung und hält den Garten das ganze Jahr in Form. Für alle Arbeiten rund ums Haus bleibt eine feste Nummer Ihr Draht zu uns."
         },
         {
           "q": "Wer macht Gartenpflege in Falkensee und in der Nähe?",
@@ -526,12 +526,12 @@
         },
         {
           "q": "Gibt es Winterdienst in meiner Nähe, etwa in Falkensee, Brieselang oder Dallgow-Döberitz?",
-          "a": "Ja. Ein Partner-Fachbetrieb übernimmt Schneeräumung und Streudienst in Falkensee, Brieselang, Dallgow-Döberitz, Schönwalde-Glien, Wustermark und Nauen, außerdem in Hennigsdorf, Birkenwerder, Glienicke/Nordbahn, Oranienburg und Berlin-Spandau. Je dichter die Objekte beieinander liegen, desto günstiger wird der Einsatz. Schreiben Sie uns Ihre Adresse, wir prüfen, ob Ihre Fläche in die Tour passt.",
+          "a": "Ja, ein Partner-Fachbetrieb übernimmt Schneeräumung und Streudienst in Falkensee, Brieselang, Dallgow-Döberitz, Schönwalde-Glien, Wustermark und Nauen, außerdem in Hennigsdorf, Birkenwerder, Glienicke/Nordbahn, Oranienburg und Berlin-Spandau. Je dichter die Objekte beieinander liegen, desto günstiger wird der Einsatz. Schreiben Sie uns Ihre Adresse, wir prüfen, ob Ihre Fläche in die Tour passt.",
           "hub_only": true
         },
         {
           "q": "Gibt es Winterdienst auch für Hausverwaltungen, WEG und Gewerbe?",
-          "a": "Ja. Für Mehrfamilienhäuser und WEG gilt ein gemeinsamer Saisonvertrag für das ganze Objekt. Bei Gewerbe räumt der Betrieb Parkplätze, Zufahrten und Laderampen maschinell, Eingänge und schmale Wege von Hand. Hausverwaltungen bündeln mehrere Objekte in einer Anfrage und erhalten je Objekt einen Nachweis."
+          "a": "Ja, auch Hausverwaltungen, WEG und Gewerbe bekommen Winterdienst. Für Mehrfamilienhäuser und WEG gilt ein gemeinsamer Saisonvertrag für das ganze Objekt. Bei Gewerbe räumt der Betrieb Parkplätze, Zufahrten und Laderampen maschinell, Eingänge und schmale Wege von Hand. Hausverwaltungen bündeln mehrere Objekte in einer Anfrage und erhalten je Objekt einen Nachweis."
         },
         {
           "q": "Wer klärt Zugang, Räumzeiten und Einsatz an Feiertagen?",
@@ -540,7 +540,7 @@
         },
         {
           "q": "Lässt sich Winterdienst mit Laub und Dachrinne verbinden?",
-          "a": "Ja. Unsere eigene Leistung ist das Laub von Rasen, Wegen und Terrasse im Oktober, danach reinigt der Partner-Fachbetrieb die Dachrinne. Statt fünf Betriebe zu sortieren, haben Sie einen Ansprechpartner, der die Termine verbindet und das schriftliche Angebot des ausführenden Betriebs einholt.",
+          "a": "Ja, Winterdienst, Laub und Dachrinne laufen über einen Ansprechpartner. Unsere eigene Leistung ist das Laub von Rasen, Wegen und Terrasse im Oktober, danach reinigt der Partner-Fachbetrieb die Dachrinne. Statt fünf Betriebe zu sortieren, haben Sie einen Ansprechpartner, der die Termine verbindet und das schriftliche Angebot des ausführenden Betriebs einholt.",
           "hub_only": true
         },
         {
@@ -1303,7 +1303,7 @@
         },
         {
           "q": "Muss ich persönlich vor Ort sein?",
-          "a": "Nein. Für Besichtigung und Räumung reichen eine Schlüsselübergabe und eine kurze schriftliche Vollmacht, in der steht, was weg darf und was bleibt. Wir schicken Ihnen die Vorher-Nachher-Fotos aufs Handy, und Sie prüfen die Übergabe von zu Hause aus. Beim letzten Auftrag in Falkensee wohnte die Kundin in einem anderen Bundesland; Schlüssel und Absprachen liefen über eine Vertrauensperson vor Ort."
+          "a": "Nein, bei der Entrümpelung müssen Sie nicht vor Ort sein. Für Besichtigung und Räumung reichen eine Schlüsselübergabe und eine kurze schriftliche Vollmacht, in der steht, was weg darf und was bleibt. Wir schicken Ihnen die Vorher-Nachher-Fotos aufs Handy, und Sie prüfen die Übergabe von zu Hause aus. Beim letzten Auftrag in Falkensee wohnte die Kundin in einem anderen Bundesland; Schlüssel und Absprachen liefen über eine Vertrauensperson vor Ort."
         },
         {
           "q": "Räumen Sie auch nur die Garage oder nur den Keller?",
@@ -1319,11 +1319,11 @@
         },
         {
           "q": "Rechnen Sie verwertbare Gegenstände an?",
-          "a": "Ja. Gut erhaltene Möbel, funktionierende Elektrogeräte, Werkzeug, Fahrräder oder Sammlerstücke prüfen wir bei der kostenlosen Besichtigung und rechnen sie auf den Festpreis an, statt sie zu entsorgen. Wir sagen Ihnen vorher offen, was einen Wert hat und was nur Gewicht bringt. Was Sie behalten wollen, markieren Sie, und es bleibt stehen."
+          "a": "Ja, verwertbare Gegenstände rechnen wir auf den Festpreis an. Gut erhaltene Möbel, funktionierende Elektrogeräte, Werkzeug, Fahrräder oder Sammlerstücke prüfen wir bei der kostenlosen Besichtigung und rechnen sie auf den Festpreis an, statt sie zu entsorgen. Wir sagen Ihnen vorher offen, was einen Wert hat und was nur Gewicht bringt. Was Sie behalten wollen, markieren Sie, und es bleibt stehen."
         },
         {
           "q": "Gehen Sie bei sensiblen Entrümpelungen diskret vor?",
-          "a": "Ja. Wir arbeiten ruhig, kommentieren nichts gegenüber Nachbarn und stimmen den Termin so ab, wie es für Sie passt. Sie haben eine feste Nummer und feste Ansprechpartner, Maurice Brehm und Noah Telo, vom ersten Foto bis zur Abnahme. Persönliche Dinge wie Briefe oder Fotos, die beim Räumen auftauchen, legen wir beiseite und übergeben sie Ihnen. Die Vorher-Nachher-Fotos bekommen ausschließlich Sie."
+          "a": "Ja, sensible Entrümpelungen erledigen wir diskret. Wir arbeiten ruhig, kommentieren nichts gegenüber Nachbarn und stimmen den Termin so ab, wie es für Sie passt. Sie haben eine feste Nummer und feste Ansprechpartner, Maurice Brehm und Noah Telo, vom ersten Foto bis zur Abnahme. Persönliche Dinge wie Briefe oder Fotos, die beim Räumen auftauchen, legen wir beiseite und übergeben sie Ihnen. Die Vorher-Nachher-Fotos bekommen ausschließlich Sie."
         }
       ],
       "ortsseite_lead": "Ihre Entrümpelung in {ort}: Keller, Garage, Dachboden, Schuppen oder Wohnung — ausgeräumt und besenrein übergeben. Festpreis für Räumung und Abtransport nach kostenloser Besichtigung in {ort}, Entsorgung nach Beleg, Foto-Nachweis.",
@@ -1599,7 +1599,7 @@
         },
         {
           "q": "Übernehmen Sie Hausmeisterservice auch für Privathaushalte und Gewerbe?",
-          "a": "Ja. Wir betreuen Mehrfamilienhäuser, Gewerbeobjekte und Privatgrundstücke, für Eigentümer ebenso wie für Verwaltungen. Der Umfang richtet sich nach dem Objekt und steht nach der Besichtigung schriftlich fest."
+          "a": "Ja, den Hausmeisterservice gibt es für Privathaushalte und Gewerbe. Wir betreuen Mehrfamilienhäuser, Gewerbeobjekte und Privatgrundstücke, für Eigentümer ebenso wie für Verwaltungen. Der Umfang richtet sich nach dem Objekt und steht nach der Besichtigung schriftlich fest."
         },
         {
           "q": "Wer übernimmt den Winterdienst?",
@@ -3075,7 +3075,7 @@
       "faqs": [
         {
           "q": "Gibt es einen Zaunbauer in der Nähe von Falkensee?",
-          "a": "Ja. Der Haus- & Gartenservice Havelland, Darmstädter Str. 15 in Falkensee, ist Zaunfirma und Zaunbauer für Falkensee, Dallgow-Döberitz, Brieselang, Schönwalde-Glien, Wustermark und Nauen. Erreichbar unter 03322 5078450, ein Foto der Zaunlinie per WhatsApp an 01515 6198195 genügt."
+          "a": "Ja: Der Haus- & Gartenservice Havelland, Darmstädter Str. 15 in Falkensee, ist Zaunfirma und Zaunbauer für Falkensee, Dallgow-Döberitz, Brieselang, Schönwalde-Glien, Wustermark und Nauen. Erreichbar unter 03322 5078450, ein Foto der Zaunlinie per WhatsApp an 01515 6198195 genügt."
         },
         {
           "q": "Was kostet Zaunbau pro Meter?",
@@ -3139,7 +3139,7 @@
         },
         {
           "q": "Liefern und montieren Sie auch Tore?",
-          "a": "Ja. Wir liefern und montieren mechanische Tore passend zum Zaunsystem, mit Scharnieren und Schließmechanik, die auch nach Jahren leichtgängig bleiben. Breite und Öffnungsrichtung legen wir bei der Besichtigung fest. Alu-Tore sind der größte Kostentreiber im gesamten Zaunprojekt. Tor-, End- und Eckpfosten setzen wir in Beton, dort wirken die größten Kräfte."
+          "a": "Ja, Tore liefern und montieren wir mit. Wir liefern und montieren mechanische Tore passend zum Zaunsystem, mit Scharnieren und Schließmechanik, die auch nach Jahren leichtgängig bleiben. Breite und Öffnungsrichtung legen wir bei der Besichtigung fest. Alu-Tore sind der größte Kostentreiber im gesamten Zaunprojekt. Tor-, End- und Eckpfosten setzen wir in Beton, dort wirken die größten Kräfte."
         }
       ],
       "garantie_text": "Mehraufwand wie Bauschutt im Boden sprechen wir vorher an.",

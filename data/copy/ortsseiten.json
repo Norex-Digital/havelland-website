@@ -127,7 +127,7 @@
               },
               {
                 "q": "Muss ich in Falkensee vor Ort sein?",
-                "a": "Nein. Sie geben den Schlüssel an uns, an eine Vertrauensperson oder die Hausverwaltung und schreiben in einer kurzen Vollmacht, was weg darf. Wir schicken Fotos vor und nach der Räumung aufs Handy, Rechnung und Entsorgungsbelege kommen per Mail. Der letzte Falkenseer Auftrag lief so ab: Die Kundin wohnte in einem anderen Bundesland, den Schlüssel gab uns eine Vertrauensperson."
+                "a": "Nein, bei der Entrümpelung in Falkensee müssen Sie nicht dabei sein. Sie geben den Schlüssel an uns, an eine Vertrauensperson oder die Hausverwaltung und schreiben in einer kurzen Vollmacht, was weg darf. Wir schicken Fotos vor und nach der Räumung aufs Handy, Rechnung und Entsorgungsbelege kommen per Mail. Der letzte Falkenseer Auftrag lief so ab: Die Kundin wohnte in einem anderen Bundesland, den Schlüssel gab uns eine Vertrauensperson."
               },
               {
                 "q": "Wohin bringen Sie den Sperrmüll aus Falkensee?",
@@ -138,7 +138,8 @@
                 "a": "Ja, eine einzelne Garage, ein Carport oder ein Schuppen ist bei uns ein normaler Auftrag, ohne Mindestumfang. Schicken Sie ein Foto vom Inhalt per WhatsApp, wir geben eine erste Einschätzung und kommen zur kostenlosen Besichtigung. Sie sortieren nichts vor und stellen nichts an die Straße; abends steht das Auto wieder drin."
               }
             ]
-          }
+          },
+          "title": "Entrümpelung Falkensee: Keller, Wohnung, Haus zum Festpreis"
         },
         "dallgow-doeberitz": {
           "hook": "Dallgow-Döberitz liegt zwischen Falkensee und Berlin-Spandau, mit Wustermark im Westen und den Ortsteilen Seeburg und Rohrbeck. Die Gemeinde ist in den letzten Jahren stark gewachsen; neben den Neubaugebieten stehen ältere Höfe und Siedlungshäuser. Gerade beim Einzug ins neue Haus oder beim Verkauf des alten bleibt oft ein voller Keller oder eine Garage zurück, die niemand mehr braucht. Wir räumen solche Flächen diskret aus und übergeben sie besenrein. Von Falkensee und Spandau sind die Wege kurz, ein Termin lässt sich schnell einschieben. Platz geschafft, sauber übergeben.",
@@ -1235,7 +1236,7 @@
               },
               {
                 "q": "Muss ich bei der Haushaltsauflösung in Falkensee dabei sein?",
-                "a": "Nein. Schlüssel über eine Vertrauensperson oder die Hausverwaltung, dazu eine kurze schriftliche Vollmacht, mehr brauchen wir nicht. Fundstücke klären wir per Foto und WhatsApp, jede Etappe dokumentieren wir mit Bildern, Rechnung und Belege kommen per Mail. Die Übergabe an den Vermieter nehmen wir mit Ihrer Vollmacht wahr, wenn Sie nicht anreisen können."
+                "a": "Nein, bei der Haushaltsauflösung in Falkensee müssen Sie nicht dabei sein. Schlüssel über eine Vertrauensperson oder die Hausverwaltung, dazu eine kurze schriftliche Vollmacht, mehr brauchen wir nicht. Fundstücke klären wir per Foto und WhatsApp, jede Etappe dokumentieren wir mit Bildern, Rechnung und Belege kommen per Mail. Die Übergabe an den Vermieter nehmen wir mit Ihrer Vollmacht wahr, wenn Sie nicht anreisen können."
               },
               {
                 "q": "Wie lange dauert eine Haushaltsauflösung in Falkensee?",
@@ -2381,7 +2382,7 @@
               },
               {
                 "q": "Muss die Stadt Falkensee zustimmen, wenn ein Fachbetrieb für mich räumt?",
-                "a": "Ja. § 3 Abs. 4 der Satzung verlangt für die Übertragung auf einen Dritten eine schriftliche Erklärung, die Zustimmung der Stadt und einen Haftpflichtnachweis. Ohne diesen Schritt bleibt die Pflicht in vollem Umfang bei Ihnen, mit ihm bleibt die Kontrollpflicht: Sie müssen prüfen, ob geräumt wurde. Dafür bekommen Sie vom Fachbetrieb nach jedem Einsatz einen Nachweis mit Datum und Uhrzeit."
+                "a": "Ja, die Stadt Falkensee muss zustimmen, wenn ein Fachbetrieb Ihre Räum- und Streupflicht übernimmt. § 3 Abs. 4 der Satzung verlangt für die Übertragung auf einen Dritten eine schriftliche Erklärung, die Zustimmung der Stadt und einen Haftpflichtnachweis. Ohne diesen Schritt bleibt die Pflicht in vollem Umfang bei Ihnen, mit ihm bleibt die Kontrollpflicht: Sie müssen prüfen, ob geräumt wurde. Dafür bekommen Sie vom Fachbetrieb nach jedem Einsatz einen Nachweis mit Datum und Uhrzeit."
               }
             ]
           },
@@ -3184,7 +3185,7 @@
               {
                 "id": "preise-falkensee",
                 "h2": "Was Zaunbau in Falkensee kostet",
-                "body": "Der Preis hängt an Ecken, Toren, Boden und Fundament, weniger an der Meterzahl. Deshalb nennen wir den Festpreis erst nach der Besichtigung, den Materialanteil offen im Angebot, alle Beträge inkl. MwSt.",
+                "body": "Für 20 Meter montiert kostet ein Staketenzaun aus Kastanie 1.300 bis 2.400 Euro, ein Doppelstabmattenzaun 2.100 bis 3.600 Euro und ein Sichtschutzzaun aus WPC 6.500 bis 8.200 Euro, jeweils inkl. MwSt. (Stand 2026). Wo Ihr Zaun in der Spanne liegt, hängt an Ecken, Toren, Boden und Fundament. Den Festpreis nennen wir nach der Besichtigung, den Materialanteil offen im Angebot.",
                 "bullets": [
                   "Günstiger: gerade Linie ohne Tor auf tragfähigem Boden",
                   "Teurer: Ecken, Gehtor, Punktfundamente",
@@ -3213,14 +3214,15 @@
               },
               {
                 "q": "Was kostet Zaunbau in Falkensee?",
-                "a": "Das hängt an Ecken, Toren, Boden und Fundament. Nach der kostenlosen Besichtigung bekommen Sie in Falkensee einen schriftlichen Festpreis inkl. MwSt., der Materialanteil steht offen im Angebot. Richtwerte je Zaunart für 20 Meter stehen auf der Seite Zaunbau im Havelland."
+                "a": "Für 20 Meter montiert kostet ein Staketenzaun aus Kastanie 1.300 bis 2.400 Euro, ein Doppelstabmattenzaun 2.100 bis 3.600 Euro und ein WPC-Sichtschutzzaun 6.500 bis 8.200 Euro, jeweils inkl. MwSt. (Stand 2026). Ecken, Tore, Boden und Fundament bestimmen, wo Ihr Zaun liegt. Nach der kostenlosen Besichtigung in Falkensee bekommen Sie einen schriftlichen Festpreis, der Materialanteil steht offen im Angebot."
               },
               {
                 "q": "Wie schnell antwortet Ihr Zaunbauer in Falkensee?",
                 "a": "Auf ein Foto der Zaunlinie per WhatsApp antworten wir am selben Tag, weil wir selbst in Falkensee sitzen. Die kostenlose Besichtigung mit Spatenprobe folgt meist innerhalb weniger Tage. Danach steht der Festpreis schriftlich, die Montage zahlen Sie nach der Abnahme mit Foto."
               }
             ]
-          }
+          },
+          "title": "Zaunbau Falkensee: Doppelstabmatte, Staketen, Sichtschutz"
         },
         "dallgow-doeberitz": {
           "hook": "In Dallgow-Döberitz gibt es Neubaugebiete wie Neu-Döberitz, und auf frisch bebauten Grundstücken ist rundherum oft noch alles offen. Dort setzt der Haus- & Gartenservice Havelland den ersten Zaun nach dem Hausbau, in Seeburg, Rohrbeck, Neurohrbeck und Neu-Döberitz genauso wie am Ortsrand zu Falkensee.",
@@ -4106,7 +4108,7 @@
             "faqs": [
               {
                 "q": "Darf die Hecke im November noch stark zurückgeschnitten werden?",
-                "a": "Ja. Starker Rückschnitt und das Auf-den-Stock-Setzen sind nach § 39 Abs. 5 Nr. 2 BNatSchG vom 1. Oktober bis 28. Februar erlaubt. Vom 1. März bis 30. September sind beide verboten, schonende Form- und Pflegeschnitte bleiben ganzjährig zulässig. Vor dem Schnitt prüfen wir die Hecke auf besetzte Nester. Wer in Falkensee eine verwachsene Grenzhecke zurücknehmen will, legt den Termin deshalb vor Ende Februar."
+                "a": "Ja, im November ist der starke Rückschnitt erlaubt. Starker Rückschnitt und das Auf-den-Stock-Setzen sind nach § 39 Abs. 5 Nr. 2 BNatSchG vom 1. Oktober bis 28. Februar erlaubt. Vom 1. März bis 30. September sind beide verboten, schonende Form- und Pflegeschnitte bleiben ganzjährig zulässig. Vor dem Schnitt prüfen wir die Hecke auf besetzte Nester. Wer in Falkensee eine verwachsene Grenzhecke zurücknehmen will, legt den Termin deshalb vor Ende Februar."
               },
               {
                 "q": "Was passiert mit dem Schnittgut?",
@@ -4248,6 +4250,95 @@
             "w": 675,
             "h": 790,
             "alt": "Hecke beim Rückschnitt"
+          }
+        }
+      }
+    },
+    "gartenpflege": {
+      "orte": {
+        "falkensee": {
+          "title": "Gartenpflege Falkensee – Rasen, Hecke und Laub im Abo",
+          "meta": "Gartenpflege in Falkensee vom Haus- & Gartenservice Havelland aus der Darmstädter Straße: Rasen, Hecken, Laub und kleine Obstbäume, einmalig oder im 14-tägigen Abo. Festpreis nach kostenloser Besichtigung.",
+          "hook": "Gartenpflege in Falkensee übernimmt der Haus- & Gartenservice Havelland GbR aus der Darmstädter Straße 15: Rasen mähen und vertikutieren, Hecken und Sträucher schneiden, Laub räumen und kleine Obstbäume in Form halten. Sie buchen einen einzelnen Termin oder das 14-tägige Abo, den Festpreis nennen wir nach der kostenlosen Besichtigung.",
+          "rahmen": "Ein großer Teil der Falkenseer Wohngebiete geht auf die Kolonien zurück, die ab 1898 aus dem Rittergut Seegefeld parzelliert wurden: Neu-Finkenkrug, Waldheim und Falkenhain, später Falkenhöh. Wir planen jede Pflege nach Fläche und Bewuchs Ihres Grundstücks und legen fest, was bei jedem Termin erledigt wird.",
+          "trust": "Nach der kostenlosen Besichtigung steht der Festpreis schriftlich fest, er ist Ihr Endpreis. Nach jedem Termin bekommen Sie Vorher-Nachher-Fotos aufs Handy. Fällt ein vereinbarter Pflegetermin ohne Vorankündigung aus, ist Ihr nächster Termin kostenlos.",
+          "tief": {
+            "h2": "Gartenpflege in Falkensee: was wann ansteht",
+            "sections": [
+              {
+                "h3": "Rasen mähen, vertikutieren, nachsäen",
+                "kurz": "Von April bis Oktober braucht der Rasen alle ein bis zwei Wochen einen Schnitt, im Frühjahr vertikutieren wir gegen Moos.",
+                "body": "Im 14-tägigen Abo mähen wir zu festen Terminen, schneiden die Kanten ab und nehmen das Schnittgut mit. Nach dem Winter vertikutieren wir, säen kahle Stellen nach und düngen, damit das Gras wieder dicht wird."
+              },
+              {
+                "h3": "Hecken und Sträucher in Form",
+                "kurz": "Formschnitt geht das ganze Jahr, den starken Rückschnitt erlaubt § 39 BNatSchG nur vom 1. Oktober bis 28. Februar.",
+                "body": "Liguster, Hainbuche, Thuja und Kirschlorbeer bringen wir auf Höhe und Breite. Eine verwachsene Grenzhecke nehmen Sie am besten vor Ende Februar kräftig zurück, ab März sind bis Ende September nur schonende Form- und Pflegeschnitte erlaubt.",
+                "link_to": "heckenschnitt-falkensee",
+                "link_text": "Heckenschnitt in Falkensee"
+              },
+              {
+                "h3": "Obstbäume und kleine Bäume",
+                "kurz": "Apfel und Birne schneiden wir in der Saftruhe von November bis März, soweit vom Boden oder von der Leiter erreichbar.",
+                "body": "Wir lichten die Krone aus und nehmen totes Holz heraus. Für größere Bäume gilt in Falkensee die Baumschutzsatzung vom 12.11.2025; ob eine Fällung genehmigt werden muss, klären wir vor dem ersten Schnitt.",
+                "link_to": "baumfaellung-falkensee",
+                "link_text": "Baumfällung in Falkensee"
+              },
+              {
+                "h3": "Laub und Grünschnitt abfahren",
+                "kurz": "Laub und Schnittgut nehmen wir mit, Sie brauchen keine Fahrt zum Wertstoffhof.",
+                "body": "Der Wertstoffhof Falkensee in der Nauener Straße 97 nimmt Gartenabfälle nur gegen Gebühr an. Bei uns gehört die Abfuhr zum Auftrag, Wege und Beete kehren wir besenrein."
+              }
+            ],
+            "ortsblock": {
+              "h2": "Gartenpflege in Falkensee: Regeln, Abfuhr, Anfahrt",
+              "items": [
+                {
+                  "k": "Hecken",
+                  "v": "Starker Rückschnitt und Entfernen vom 1. Oktober bis 28. Februar, schonende Form- und Pflegeschnitte das ganze Jahr (§ 39 Abs. 5 BNatSchG)."
+                },
+                {
+                  "k": "Bäume",
+                  "v": "Baumschutzsatzung der Stadt Falkensee vom 12.11.2025, zuständig ist der Fachbereich Grünflächen, Falkenhagener Straße 43/49."
+                },
+                {
+                  "k": "Grünschnitt",
+                  "v": "Wertstoffhof Falkensee, Nauener Straße 97: Gartenabfälle gegen Gebühr nach der Abfallgebührensatzung des Landkreises Havelland 2026."
+                },
+                {
+                  "k": "Anfahrt",
+                  "v": "Der Haus- & Gartenservice Havelland sitzt in Falkensee, Darmstädter Straße 15. Falkenhagen, Seegefeld, Finkenkrug, Alter Finkenkrug, Falkenhain, Falkenhöh und Waldheim liegen in kurzer Fahrt, PLZ 14612."
+                }
+              ],
+              "quelle": "gesetze-im-internet.de (BNatSchG § 39), Baumschutzsatzung der Stadt Falkensee vom 12.11.2025, abfall-havelland.de (Wertstoffhof Falkensee, Abfallgebührensatzung 2026), geschichte-falkensee.de/chronik, Abruf 03.12.2026"
+            },
+            "cta_after": {
+              "h2": "Foto vom Garten schicken, Festpreis bekommen.",
+              "txt": "Antwort am selben Tag, kostenlose Besichtigung in Falkensee, schriftlicher Festpreis für Pflege und Abfuhr."
+            },
+            "faqs": [
+              {
+                "q": "Wer macht Gartenpflege in Falkensee?",
+                "a": "Der Haus- & Gartenservice Havelland GbR aus der Darmstädter Straße 15 in Falkensee pflegt Privatgärten in allen Wohngebieten der Stadt, von Falkenhagen bis Finkenkrug. Wir mähen, schneiden Hecken und kleine Obstbäume, räumen Laub und fahren das Schnittgut ab. Den Festpreis nennen wir nach einer kostenlosen Besichtigung."
+              },
+              {
+                "q": "Was kostet Gartenpflege in Falkensee?",
+                "a": "Der Preis richtet sich nach Gartengröße, Aufwand und Rhythmus, deshalb nennen wir ihn nach der kostenlosen Besichtigung. Sie bekommen einen schriftlichen Festpreis, der Ihr Endpreis ist, die Anfahrt ist darin enthalten. Im Abo steht der Preis je Termin vorher fest."
+              },
+              {
+                "q": "Kann ich die Gartenpflege in Falkensee im Abo buchen?",
+                "a": "Die Garten- und Rasenpflege buchen Sie bei uns im festen 14-tägigen Rhythmus oder als einzelnen Auftrag. Im Abo kommen wir zu festen Terminen, Sie müssen sich um nichts kümmern. Fällt ein vereinbarter Pflegetermin ohne Vorankündigung aus, ist Ihr nächster Termin kostenlos."
+              },
+              {
+                "q": "Was steht im Winter im Garten an?",
+                "a": "Im Winter ist Zeit für den starken Heckenrückschnitt, den § 39 BNatSchG nur vom 1. Oktober bis 28. Februar erlaubt, und für den Obstbaumschnitt in der Saftruhe. Rasen und Beete ruhen bis zum Frühjahr. Wer in Falkensee eine verwachsene Hecke zurücknehmen will, legt den Termin vor Ende Februar."
+              },
+              {
+                "q": "Wie schnell bekomme ich in Falkensee einen Termin?",
+                "a": "Weil wir in Falkensee sitzen, klappt die kostenlose Besichtigung oft schon in derselben Woche. Schreiben Sie uns per WhatsApp, was im Garten ansteht, ein Foto hilft bei der Einschätzung. Wir antworten am selben Tag, nach jedem Termin bekommen Sie Vorher-Nachher-Fotos aufs Handy."
+              }
+            ],
+            "media": false
           }
         }
       }

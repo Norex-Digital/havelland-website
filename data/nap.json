@@ -21,7 +21,7 @@
     "lat": 52.585035,
     "lng": 13.079492
   },
-  "same_as": ["https://www.google.com/maps?cid=17746606392988466405"],
+  "same_as": ["https://www.google.com/maps?cid=17746606392988466405", "https://www.gelbeseiten.de/gsbiz/6f7dbbe0-16a9-44e0-9868-ea18d9d691ac", "https://www.11880.com/branchenbuch/falkensee/170211840B113989224/haus-gartenservice-havelland-gbr.html"],
   "service_radius_km": 30,
   "areaServed_pattern": "PostalAddress IMMER Falkensee-Zentrale; je Ortsseite nur areaServed{name + amtlich verifizierte PLZ}",
   "rechtsform": "GbR",
