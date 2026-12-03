@@ -181,7 +181,7 @@ export function heckenKompass({ heading = 'Welche Hecke steht bei <em>Ihnen?</em
 const JZ = [
   ['fruehjahr', 'Frühjahr', 'Garten im Frühjahr im Havelland', 'März – Mai', 'Beete vorbereiten, erster Formschnitt', '', '/gartenpflege/'],
   ['', 'Sommer', 'Garten im Sommer im Havelland', 'Juni – August', 'Rasen, Hecke, Bewässerung im Blick', 'd1', '/heckenschnitt/'],
-  ['herbst', 'Herbst', 'Garten im Herbst im Havelland', 'September – November', 'Laub, letzter Schnitt vor dem Winter', 'd2', '/gartenpflege/#herbst-paket'],
+  ['herbst', 'Herbst', 'Garten im Herbst im Havelland', 'September – November', 'Laub, letzter Schnitt vor dem Winter', 'd2', '/gartenpflege/#laub'],
   ['winter', 'Winter', 'Garten im Winter im Havelland', 'Dezember – Februar', 'Rückschnitt-Zeit, Winterdienst', 'd3', '/winterdienst/']
 ];
 export function jahreszeiten({ heading = 'Ein Garten durch <em>vier Jahreszeiten.</em>',
@@ -698,7 +698,7 @@ export function saisonTeaser(monat, { kasten = '', bis = '', weg = '' } = {}) {
   const herbst = m >= 9 && m <= 11, winter = m === 12 || (m >= 1 && m <= 2);
   if (!herbst && !winter) return '';
   const items = herbst
-    ? [['Laub und letzter Schnitt', 'Herbst-Paket: Laub räumen, Rasen, Hecke — ein Termin, Festpreis nach Besichtigung.', '/gartenpflege/#herbst-paket'],
+    ? [['Laub und letzter Schnitt', 'Laub räumen, Rasen, Hecke an einem Termin, Festpreis nach Besichtigung.', '/gartenpflege/#laub'],
        ['Dachrinne frei', 'Reinigung durch den Partner-Fachbetrieb, bevor das Laub die Rinne verstopft.', '/dachrinnenreinigung/'],
        ['Winterdienst-Saisonvertrag', 'Räumen und Streuen durch den Partner-Fachbetrieb — Vertrag vor dem ersten Schnee.', '/winterdienst/']]
     : [['Hecke zurückschneiden oder entfernen', 'Starker Rückschnitt, Auf-den-Stock-Setzen und Rodung sind nur vom 1. Oktober bis Ende Februar erlaubt (§ 39 BNatSchG). Die Abfuhr steckt im Festpreis.', '/hecke-zurueckschneiden/'],

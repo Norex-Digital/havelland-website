@@ -111,7 +111,7 @@ const GW_PARTNER_EXTRA = new Set();   // Owner 20.10. abends: Grundreinigung ist
 // kern = groß (Menü, Buttons), auf_anfrage = kleine Textlinks („Auf Anfrage auch“). Einträge: Service-Slug oder {href,label}.
 const LEISTUNGEN_KATEGORIEN = [
   { key: 'garten', label: 'Garten & Pflege', href: '/gartenpflege/', satz: 'Damit der Garten das ganze Jahr ordentlich aussieht.', foto: 'svc-baumschnitt-hero',
-    kern: ['gartenpflege', 'heckenschnitt', 'hecke-zurueckschneiden', 'baumschnitt', 'heckenentfernung', { href: '/gartenpflege/#herbst-paket', label: 'Herbst-Paket' }], auf_anfrage: [] },
+    kern: ['gartenpflege', 'heckenschnitt', 'hecke-zurueckschneiden', 'baumschnitt', 'heckenentfernung'], auf_anfrage: [] },   // 03.12.2026 (Owner): Herbst-Paket aus Menü und Fußzeile entfernt
   { key: 'haus', label: 'Haus & Reinigung', href: '/leistungen/#haus', satz: 'Rund ums Haus sauber und sicher, auch im Winter.', foto: 'svc-dachrinnenreinigung-hero',
     kern: ['dachrinnenreinigung', 'winterdienst', 'steinreinigung'], auf_anfrage: ['fensterreinigung', 'dachreinigung'] },
   { key: 'galabau', label: 'Garten- und Landschaftsbau', href: '/galabau/', satz: 'Bauen, pflastern, neu anlegen — und vorher roden.', foto: 'svc-pflasterarbeiten-hero',
@@ -513,7 +513,7 @@ function home() {
   // Kernleistungen = 4 Cluster (17.09., Plan organisch-entruempelung §2). Reihenfolge saisonneutral; Saisonales im saisonTeaser.
   const CLUSTER = [
     { href: '/gartenpflege/', kick: 'Garten & Pflege', h3: 'Gepflegt durchs Jahr', p: 'Rasen, Hecke, Laub und Baumschnitt — im Abo oder einmalig, mit festem Termin und Foto-Nachweis.',
-      subs: [{ href: '/gartenpflege-falkensee/', label: 'Gartenpflege Falkensee' }, { href: '/heckenschnitt/', label: 'Heckenschnitt' }, { href: '/heckenschnitt-falkensee/', label: 'Heckenschnitt Falkensee' }, { href: '/baumschnitt/', label: 'Baumschnitt' }, { href: '/heckenentfernung/', label: 'Hecke entfernen' }, { href: '/baumstumpf-entfernen/', label: 'Baumstumpf entfernen' }, { href: '/gartenpflege/#herbst-paket', label: 'Herbst-Paket' }] },
+      subs: [{ href: '/gartenpflege-falkensee/', label: 'Gartenpflege Falkensee' }, { href: '/heckenschnitt/', label: 'Heckenschnitt' }, { href: '/heckenschnitt-falkensee/', label: 'Heckenschnitt Falkensee' }, { href: '/baumschnitt/', label: 'Baumschnitt' }, { href: '/heckenentfernung/', label: 'Hecke entfernen' }, { href: '/baumstumpf-entfernen/', label: 'Baumstumpf entfernen' }] },
     { href: '/leistungen/#haus', kick: 'Haus & Reinigung', h3: 'Rund ums Haus sauber', p: 'Dachrinne, Winterdienst und Steinreinigung — ein Termin, ein Ansprechpartner.',
       subs: [{ href: '/dachrinnenreinigung/', label: 'Dachrinne' }, { href: '/winterdienst/', label: 'Winterdienst' }, { href: '/winterdienst-falkensee/', label: 'Winterdienst Falkensee' }, { href: '/fensterreinigung/', label: 'Fensterreinigung' }, { href: '/steinreinigung/', label: 'Steinreinigung' }] },
     { href: '/galabau/', kick: 'Garten- und Landschaftsbau', h3: 'Gebaut, gepflastert, neu angelegt', p: 'Pflaster, Terrasse, Zaun, Erdarbeiten und Rollrasen — dazu Gartenrodung. Festpreis nach kostenloser Besichtigung.',
@@ -648,7 +648,7 @@ function hub(s) {
   // b2b_only-Hub (hausmeisterservice): Querverlinkung zu /fuer-hausverwaltungen/ (Design §2 — beide Richtungen)
   const b2bCross = s.b2b_only ? `<section class="sec section-alt"><div class="wrap"><div class="prose wide rv"><h2>${esc(s.name)} für Hausverwaltungen &amp; Gewerbe</h2><p>${esc(s.name)} bieten wir im Havelland vor allem für Hausverwaltungen, WEG und Gewerbeobjekte an — mit festem Ansprechpartner, schriftlichem Angebot und Foto-Reporting nach jedem Einsatz. Den vollständigen Überblick über unser Objekt-Angebot finden Sie unter <a href="/fuer-hausverwaltungen/">Für Hausverwaltungen &amp; Gewerbe</a>.</p></div></div></section>` : '';
   // Optionale Copy-Blöcke (H2 + Fließtext, optionale Service-Querverlinkung): Wohnungsauflösungs-H2 + Kannibalisierungs-Firewall Entrümpelung↔Haushaltsauflösung (Design §4). Nur Hubs mit copy.blocks; sonst ''.
-  // Blocks: optionales id (Anker-Ziel, z. B. /gartenpflege/#herbst-paket) + zweiter Link link2_to/link2_text; Ziele auch mit #anker oder ratgeber/… (Umbau 03.09.).
+  // Blocks: optionales id (Anker-Ziel, z. B. /gartenpflege/#laub) + zweiter Link link2_to/link2_text; Ziele auch mit #anker oder ratgeber/… (Umbau 03.09.).
   // Pillar-Hub (17.09.): optionales b.lead (fetter Kernsatz vor dem Body, z. B. Übergabe-Garantie) + optionales Bild b.img/b.img_alt (Manifest-Slug, z. B. Ansprechpartner-Arbeitsfoto).
   // Layout-Runde 20.10.: Winterdienst-Leistungsfoto = neutrales Räum-Motiv ohne Fremdmarke (altes svc-winterdienst-detail zeigte einen Streuwagen mit lesbarem „SUBSTRAL“-Aufdruck); Zaunbau hat kein -detail mehr (war Dublette von zaunart-doppelstab).
   const detailKey = s.slug === 'winterdienst' ? '' : (c && c.detail_img) || 'svc-' + s.slug + '-detail';   // Winterdienst: das neutrale Räum-Motiv ist jetzt das Hero-Bild (21.10., kein Logo-Personal bei Partnerleistung), kein zweites Leistungsfoto

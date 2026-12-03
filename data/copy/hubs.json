@@ -3,8 +3,8 @@
   "hubs": [
     {
       "slug": "gartenpflege",
-      "title": "Gartenpflege Havelland – Rasen, Laub & Herbst-Paket",
-      "meta": "Gartenpflege im Havelland: Rasen, Grünschnitt, Laub entfernen und Baumschnitt aus einer Hand. Herbst-Paket mit Laub, Dachrinne und Hecke an einem Termin.",
+      "title": "Gartenpflege Havelland – Rasen, Hecke und Laub im Abo",
+      "meta": "Gartenpflege im Havelland: Rasen, Hecken, Laub und kleiner Baumschnitt aus einer Hand, einmalig oder im 14-tägigen Abo. Festpreis nach Besichtigung.",
       "h1": "Ihre regelmäßige Gartenpflege in Falkensee und im Havelland – verlässlich und sauber",
       "h1_em": "verlässlich",
       "intro": "Gartenpflege in Falkensee und im Havelland: Rasen, Hecken, Laub und kleiner Baumschnitt aus einer Hand. Schreiben Sie uns per WhatsApp, was im Garten ansteht. Sie bekommen Rückmeldung, kostenlose Besichtigung und einen schriftlichen Festpreis.",
@@ -71,8 +71,8 @@
       "garantie_text": "Fällt ein vereinbarter Pflegetermin ohne Vorankündigung aus, ist Ihr nächster Termin kostenlos.",
       "blocks": [
         {
-          "id": "herbst-paket",
-          "h2": "Laub entfernen lassen: Herbst-Paket für Laub, Hecke und Rasen",
+          "id": "laub",
+          "h2": "Laub entfernen lassen: Laub, Hecke und Rasen an einem Termin",
           "body": "Nasses Laub erstickt den Rasen und wird auf Gehweg und Zufahrt bei Frost rutschig. Wir räumen im Oktober und November, schneiden die Hecke ein letztes Mal und machen den Rasen winterfest, zum Festpreis nach Besichtigung.",
           "bullets": [
             "Laub entfernen: von Rasen, Wegen, Zufahrt und Beeten einsammeln und abfahren, im Frühjahr holen wir die Reste aus den Ecken. Lichtschächte befreien wir auf Wunsch gleich mit.",
@@ -583,10 +583,10 @@
       "layout": "ueberblick",
       "passt": [
         {
-          "to": "gartenpflege#herbst-paket",
-          "h3": "Herbst-Winter-Paket",
+          "to": "gartenpflege#laub",
+          "h3": "Laub, Dachrinne und Winterdienst abgestimmt",
           "p": "Laub holen wir selbst, Dachrinne und Winterdienst übernehmen Partner-Fachbetriebe.",
-          "link_text": "Zum Herbst-Paket"
+          "link_text": "Zum Laub entfernen"
         },
         {
           "to": "fuer-hausverwaltungen",
@@ -1002,10 +1002,10 @@
       "layout": "ueberblick",
       "passt": [
         {
-          "to": "gartenpflege#herbst-paket",
+          "to": "gartenpflege#laub",
           "h3": "Laub und letzter Schnitt gleich mit",
           "p": "Wir holen Laub und letzten Heckenschnitt zum selben Termin.",
-          "link_text": "Zum Herbst-Paket"
+          "link_text": "Zum Laub entfernen"
         },
         {
           "to": "winterdienst",
