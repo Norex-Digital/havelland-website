@@ -1527,7 +1527,26 @@ function sitemaps() {
   const firstSentence = t => { if (!t) return ''; const m = String(t).match(/^[^.!?]*[.!?]/); let x = (m ? m[0] : String(t)).trim(); if (x.length > 160) x = x.slice(0, 157).trimEnd() + '…'; return x; };
   // B2B-Seite (17.09., Launch-Gate-Fund): fehlte in llms.txt, obwohl ab aktive_welle>=2 indexiert und in sitemap-services.xml — gleiche Gate-Bedingung wie dort.
   const b2bLlms = (() => { const b2b = J('b2b.json'); const zeile = (titel, href, lead) => `- [${titel}](${DOMAIN}${href})${lead ? `: ${firstSentence(lead)}` : ''}`; const zg = k => ({ ...(k === 'hausverwaltungen' ? b2b : {}), ...((GW.zielgruppen || {})[k] || {}) }); return `\n\n## Für Gewerbe\n${[zeile(gwU.title || 'Für Gewerbe: Objektpflege und Reinigung', '/gewerbe/', gwU.lead), ...Object.entries(ZG).map(([k, m]) => zeile(zg(k).title || m.nav, m.url, zg(k).lead))].join('\n')}`; })();   // Paket 3b: /gewerbe/ + vier Zielgruppenseiten (vorher nur B2B-Seite)
-  const llms = `# ${nap.name}\n\n> Haus- & Gartenservice im Havelland und Berliner Umland. Ein fester Ansprechpartner für Garten, Reinigung, Entrümpelung und Hausmeisterdienste; Winterdienst und Dachrinnenreinigung koordiniert über Partner-Fachbetriebe. Sitz: ${nap.city}. Garten und Reinigung: Festpreis nach kostenloser Besichtigung, Foto-Nachweis nach jedem Auftrag.\n\n## Leistungen\n${services.map(s=>{ const def = hubCopy[s.slug] && hubCopy[s.slug].definition; return `- [${s.name}](${DOMAIN}/${s.slug}/)${def ? `: ${firstSentence(def)}` : ''}`; }).join('\n')}${b2bLlms}\n\n## Ratgeber\n${(ratCopy.length?ratCopy:RATGEBER_FALLBACK).map(r=>`- [${r.title}](${DOMAIN}/ratgeber/${r.slug}/)${r.lead ? `: ${r.lead}` : ''}`).join('\n')}\n\n## Kontakt\n- Telefon: ${nap.phone_display}\n- Ort: ${nap.street}, ${nap.zip} ${nap.city}\n`;
+  // 03.12.2026 (GEO, 29-e): Falkensee-Seiten als eigener Abschnitt, nur indexierbare; Kontakt mit Rechtsform, Zeiten und WhatsApp-Hinweis
+  // (KI-Systeme verwechseln uns mit einem anderen Betrieb und führen die WhatsApp-Mobilnummer als Telefon).
+  const LLMS_FALKENSEE = [
+    ['gartenpflege', 'Rasen, Hecken, Laub und kleine Obstbäume, einmalig oder im 14-tägigen Abo, Festpreis nach kostenloser Besichtigung.'],
+    ['heckenschnitt', 'Rückschnitt und Formschnitt, starker Rückschnitt vom 1. Oktober bis 28. Februar (§ 39 BNatSchG), Abfuhr im Festpreis.'],
+    ['entruempelung', 'Keller, Garage, Wohnung und Haus, ab 99 € inkl. MwSt. für ein Kellerabteil, Entsorgungsgebühren nach Beleg ohne eigenen Aufschlag.'],
+    ['zaunbau', 'Doppelstabmatte, Staketenzaun und Sichtschutz, für 20 Meter montiert 1.300 bis 8.200 € inkl. MwSt. je nach System (Stand 2026).'],
+    ['winterdienst', 'Räumen und Streuen im Saisonvertrag über einen Partner-Fachbetrieb, nach der Straßenreinigungssatzung der Stadt Falkensee.'],
+    ['pflasterarbeiten', 'Pflaster für Hof, Einfahrt, Weg und Terrasse, Festpreis nach kostenloser Besichtigung.']
+  ].filter(([sv]) => written.ortsseitenIdx.includes(`/${sv}-falkensee/`));
+  const llmsFalkensee = LLMS_FALKENSEE.length ? `\n\n## Falkensee (Sitz des Betriebs)\n${LLMS_FALKENSEE.map(([sv, txt]) => `- [${(services.find(x => x.slug === sv) || { name: sv }).name} Falkensee](${DOMAIN}/${sv}-falkensee/): ${txt}`).join('\n')}${ortsHubSlugs.has('falkensee') ? `\n- [Alle Leistungen in Falkensee](${DOMAIN}/standorte/falkensee/)` : ''}` : '';
+  const llmsKontakt = [
+    `- Firma: ${nap.legal_name || nap.name}${Array.isArray(nap.gesellschafter) && nap.gesellschafter.length ? ` (Gesellschafter: ${nap.gesellschafter.join(', ')})` : ''}. Nicht zu verwechseln mit anderen Betrieben mit „Havelland“ im Namen.`,
+    `- Telefon: ${nap.phone_display}${ohDisplay() ? ` (${ohDisplay()})` : ''}`,
+    nap.whatsapp_display ? `- WhatsApp (nur Nachrichten, keine Anrufe): ${nap.whatsapp_display}` : '',
+    nap.email ? `- E-Mail: ${nap.email}` : '',
+    `- Ort: ${nap.street}, ${nap.zip} ${nap.city}`,
+    ...(Array.isArray(nap.same_as) ? nap.same_as.filter(u => u.includes('google.com/maps')).map(u => `- Google-Unternehmensprofil: ${u}`) : [])
+  ].filter(Boolean).join('\n');
+  const llms = `# ${nap.name}\n\n> Haus- & Gartenservice im Havelland und Berliner Umland. Ein fester Ansprechpartner für Garten, Reinigung, Entrümpelung und Hausmeisterdienste; Winterdienst und Dachrinnenreinigung koordiniert über Partner-Fachbetriebe. Sitz: ${nap.city}. Garten und Reinigung: Festpreis nach kostenloser Besichtigung, Foto-Nachweis nach jedem Auftrag.\n\n## Leistungen\n${services.map(s=>{ const def = hubCopy[s.slug] && hubCopy[s.slug].definition; return `- [${s.name}](${DOMAIN}/${s.slug}/)${def ? `: ${firstSentence(def)}` : ''}`; }).join('\n')}${b2bLlms}\n\n## Ratgeber\n${(ratCopy.length?ratCopy:RATGEBER_FALLBACK).map(r=>`- [${r.title}](${DOMAIN}/ratgeber/${r.slug}/)${r.lead ? `: ${r.lead}` : ''}`).join('\n')}${llmsFalkensee}\n\n## Kontakt\n${llmsKontakt}\n`;
   fs.writeFileSync('website/llms.txt', llms);
   // IndexNow-Verifikationsdatei (Root) — nur bei echtem Key
   if (config.indexnow_key && !/TBD|XXXX|null/i.test(config.indexnow_key)) fs.writeFileSync(`website/${config.indexnow_key}.txt`, config.indexnow_key);
