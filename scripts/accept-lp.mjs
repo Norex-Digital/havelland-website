@@ -267,7 +267,10 @@ for (const [rel, label, o] of LPS) page(rel, label, h => {
     if (o.hecke) { // Korrektur 06.11.: Hecken-LPs tragen „Festpreis anfragen“ als preis.cta (Button in #preise), nirgends im Fließtext
       const pH = h.indexOf('id="preise"'), preiseSec = pH > -1 ? h.slice(pH, h.indexOf('</section>', pH)) : '';
       const nBtn = (preiseSec.match(/>Festpreis anfragen<\/a>/g) || []).length;
-      check(id, 'Hecke: „Festpreis anfragen“ nur als Button in #preise (kein Fließtext)', (h.match(/Festpreis anfragen/g) || []).length === nBtn && nBtn <= 1);
+      // 24.12.2026 (LP-Analyse, Owner „fix das“): zweiter Button am Ende von #preisfaktoren (Sprung zum Formular nach der Preis-Erklärung). Weiterhin nur als Button, nie im Fließtext.
+      const fS0 = h.indexOf('id="preisfaktoren"'), fakSec = fS0 > -1 ? h.slice(fS0, h.indexOf('</section>', fS0)) : '';
+      const nBtnF = (fakSec.split(FPA).length - 1);
+      check(id, 'Hecke: „Festpreis anfragen“ nur als Button in #preise und am Ende von #preisfaktoren (kein Fließtext, je höchstens einmal)', (h.match(/Festpreis anfragen/g) || []).length === nBtn + nBtnF && nBtn <= 1 && nBtnF === 1 && fakSec.trimEnd().endsWith(`<div class="cta-row lp-cta">${FPA}</div></div>`));
     } else
     check(id, '„Festpreis anfragen“ nur als Preis-CTA-Button (kein Fließtext)', (h.match(/Festpreis anfragen/g) || []).length === (hatKacheln ? 1 : 0) && (!hatKacheln || has(h, FPA)));
     if (hatKacheln) {
@@ -321,7 +324,7 @@ for (const [rel, label, o] of LPS) page(rel, label, h => {
     // ===== Modus hecke: Pflicht-Gates der Hecken-LPs (lp-architektur.md §3, §6 Schritt 2; Owner 06.11.) =====
     if (o.hecke) {
       const en = entryOf(rel);
-      const obst = en.slug === 'obstbaumschnitt'; // Obstbaum-LP (30.11.2026): Winterschnitt-Karte statt § 39-Frist (die Hecken-Frist gilt für Obstbäume nicht), Hero-Foto Leiter, keine Preiszahl
+      const obst = en.slug === 'obstbaumschnitt'; // Obstbaum-LP (30.11.2026): Winterschnitt-Karte statt § 39-Frist (die Hecken-Frist gilt für Obstbäume nicht), Hero-Foto Leiter; Preiszahl seit Owner-Entscheid 24.12.2026 erlaubt
       // Preise: kein €-Betrag, kein Meterpreis in Sichttext, Title, Meta und JS-Strings; Selbsttest mit Testbetrag (muss rot werden)
       check(id, 'Hecke: kein €-/Euro-Betrag in Sichttext, Title, Meta und JS-Strings (Preis-Blöcke und der Preisfaktoren-Satz mit der Zahl aus lp.json sind eigens geprüft)', betragFrei(h.replace(/<section class="sec[^"]*" id="preisfaktoren">[\s\S]*?<\/section>/, ' ')));
       check(id, 'Hecke: kein Meterpreis (je/pro Meter, lfm, laufende Meter, Meterpreis, Quadratmeterpreis) in Sichttext, Title, Meta und JS-Strings', meterFrei(h));
@@ -391,6 +394,20 @@ for (const [rel, label, o] of LPS) page(rel, label, h => {
       check(id, 'Hecke: Zusagen-Band dunkelgrün (gstrip gstrip-dark zone-dark) mit Serifen-Headline und genau 4 Zusagen', gsH.length > 100 && /<h2 class="serif rv in">/.test(gsH) && (gsH.match(/class="gs rv/g) || []).length === 4);
       check(id, 'Hecke: Zusagen wörtlich aus lp.json zusagen_hecke (Festpreis ist Endpreis · Abfuhr und Entsorgung inklusive · Foto-Nachweis aufs Handy · Antwort am selben Tag)', (lpJson.zusagen_hecke || {}).items && ['Festpreis ist Endpreis', 'Abfuhr und Entsorgung inklusive', 'Foto-Nachweis aufs Handy', 'Antwort am selben Tag'].every((t, i) => lpJson.zusagen_hecke.items[i].h === t && has(gsH, `<h3>${escH(t)}</h3>`)));
       check(id, 'Hecke: Zusagen-Band im CSS dunkel (--green-d, Text --dark-text2, Headline 700, kein Grain/Hintergrundbild, keine Hex-Werte)', has(h, '.gstrip.gstrip-dark{background:var(--green-d)') && has(h, 'color:var(--dark-text2)') && /\.gstrip-dark h2\{[^}]*font-weight:700/.test(h) && !/\.gstrip-dark[^{]*\{[^}]*(url\(|#[0-9a-f]{3,6}\b|grain)/i.test(h));
+      // Zonenfolge, Nebentext und Kopf-Foto (Owner 24.12.2026: „immer weiß, zu wenig Kontrast“, Ablauf wie auf der normalen Seite; Gegenprüfung 24.12.: bisher prüfte das kein Gate).
+      // Nach dem Zusagen-Band wechseln die Abschnitte Sand (.section-alt, #F1EEE4 wie die normale Website) und hell, beginnend mit #ablauf auf Sand; nur bekannte Abschnitte, nie zwei gleiche nebeneinander.
+      const zonenOk = html => { const a = html.indexOf('class="gstrip gstrip-dark zone-dark"'), b = html.indexOf('<section class="zone-deep end"'); if (a < 0 || b < a) return false;
+        const z = [...html.slice(a, b).matchAll(/<section class="([^"]*)"(?: id="([^"]*)")?/g)].map(x => ({ cls: x[1].split(' '), id: x[2] || '' }));
+        return z.length >= 3 && z[0].id === 'ablauf' && z[z.length - 1].id === 'fragen' && z.every((x, i) => x.cls.includes('sec') && ['ablauf', 'fotos', 'preise', 'bewertungen', 'kontakt', 'fragen'].includes(x.id) && x.cls.includes('section-alt') === (i % 2 === 0)); };
+      check(id, 'Hecke: Zonenfolge nach dem Zusagen-Band wechselt Sand/hell, beginnt mit #ablauf auf Sand, endet mit #fragen', zonenOk(h));
+      check(id, 'Selbsttest: Zone von #preise umgedreht → Zonen-Gate rot', !zonenOk(h.includes('<section class="sec section-alt" id="preise">') ? h.replace('<section class="sec section-alt" id="preise">', '<section class="sec" id="preise">') : h.replace('<section class="sec" id="preise">', '<section class="sec section-alt" id="preise">')));
+      check(id, 'Selbsttest: unbekannter Abschnitt vor #fragen → Zonen-Gate rot', !zonenOk(h.replace(/<section class="sec( section-alt)?" id="fragen">/, '<section class="sec" id="neu"></section>$&')));
+      check(id, 'Hecke: #was-wir-tun (falls vorhanden) auf Sand, #preisfaktoren hell', !/<section class="sec" id="was-wir-tun"/.test(h) && /<section class="sec" id="preisfaktoren"/.test(h));
+      check(id, 'Hecke: CSS für Sandton, dunkleren Nebentext, weißen Preis-Kasten und Kursiv-Schrift vorhanden', has(h, 'body:has(.lp-hecke) .section-alt{background:#F1EEE4}') && has(h, 'body:has(.lp-hecke){--muted:var(--muted-d)}') && has(h, 'body:has(.lp-hecke) .lp-preis{background:var(--lp-surface)}') && has(h, 'body:has(.lp-hecke) .vn,body:has(.lp-hecke) main h2 em{font-family:"Fraunces LP"'));
+      { const hs = h.indexOf('<section class="phero lp-hero'), heroH = hs > -1 ? h.slice(hs, h.indexOf('</section>', hs)) : '', shotH = heroH.slice(Math.max(0, heroH.indexOf('class="shot"')));
+        const fotoOk = x => x.includes('class="shot"') ? !x.includes('fetchpriority="high"') && !x.slice(x.indexOf('class="shot"')).includes('loading="lazy"') : !x.includes('fetchpriority="high"');
+        check(id, 'Hecke: Kopf-Foto ohne fetchpriority="high" und ohne lazy (liegt auf dem Handy unter dem ersten Bildschirm, Google-Prüfung 24.12.2026)', heroH.length > 100 && fotoOk(heroH));
+        check(id, 'Selbsttest: fetchpriority="high" im Kopf → Foto-Gate rot', !fotoOk(heroH.replace('<img', '<img fetchpriority="high"')) || !heroH.includes('<img')); }
       check(id, 'Hecke: Hero-Klasse lp-hecke (Foto-Karte, Badge) und HECKE_CSS im Kopf, Chips seg-soft', has(h, ' lp-hecke"') && has(h, '.lp-form .seg.seg-soft label:has(input:checked)'));
       const imgSlugs = [...h.matchAll(/\/assets\/img\/([a-z0-9_-]+?)(?:-\d+)?\.(?:webp|avif|jpg|png)/g)].map(m => m[1]);
       check(id, 'Hecke: Personenbilder nur gbp-hecke-06-einfahrt und gbp-hecke-10-leiter (echte Mitarbeiter von hinten), kein hecke-hinten-*-noah/zaun-hinten-*/Ansprechpartner/KI-Avatar', !imgSlugs.some(x => PERSON_RE.test(x)) && !has(h, 'class="lp-person"'));
@@ -405,19 +422,20 @@ for (const [rel, label, o] of LPS) page(rel, label, h => {
       const zw = pfS > -1 ? h.slice(heroEnd2 + 10, h.lastIndexOf('<section', pfS)).replace(/<script[\s\S]*?<\/script>/g, '') : 'x<section';
       const zwSecs = (zw.match(/<section/g) || []).length;
       check(id, 'Hecke: #preisfaktoren steht direkt nach dem Hero (nur #was-wir-tun darf dazwischen)', pfS > -1 && (zwSecs === 0 || (zwSecs === 1 && /<section class="sec( section-alt)?" id="was-wir-tun"/.test(zw))));
-      { // Preisfaktoren: ohne preis.ab keine Beträge; mit preis.ab genau die Zahl aus lp.json, einmal, mit „inkl. MwSt.“ (Owner 30.11.2026, nur /lp/heckenschnitt/)
+      { // Preisfaktoren: ohne preis.ab keine Beträge; mit preis.ab genau die Zahl aus lp.json, einmal, mit „inkl. MwSt.“ (Owner 30.11.2026 /lp/heckenschnitt/; Owner 24.12.2026 Rückschnitt, Radikalschnitt, Obstbaum, Heckenentfernung, Auf den Stock setzen)
         const zf = ((en.preis || {}).ab || {}).preis, tf = textOf(pfH).replace(/&nbsp;|\u00a0/g, ' ');
         const bf = tf.match(/\d[\d.]*(?:,\d+)?\s?€/g) || [];
         check(id, zf ? `Hecke: Preisfaktoren nennen genau einmal ${Number(zf).toLocaleString('de-DE')} € inkl. MwSt. (Zahl aus lp.json), sonst keinen Betrag` : 'Hecke: Preisfaktoren ohne Beträge', pfH.length > 200 && (zf ? bf.length === 1 && bf[0].replace(/\s/g, '') === `${Number(zf).toLocaleString('de-DE')}€` && new RegExp(`${Number(zf).toLocaleString('de-DE')} € inkl\\. MwSt\\.`).test(tf) : !PREIS_RE.test(textOf(pfH))));
       }
       // Ab-Preiszeile (Owner-Entscheid 30.11.2026, lp.json preis.ab): ohne Zahl nichts im Output (kein Platzhalter, kein „ab 0 €“, kein € überhaupt); mit Zahl genau Hero-Zeile + Zeile in #preise,
-      // jede mit „inkl. MwSt.“, die Zahl aus lp.json, kein Meterpreis, jeder Betrag der Seite steht in einem Preis-Block. Obstbaum: nie eine Zahl (keine Grundlage).
+      // jede mit „inkl. MwSt.“, die Zahl aus lp.json, kein Meterpreis, jeder Betrag der Seite steht in einem Preis-Block. Zahlen je LP nur aus einem Owner-Entscheid (preis.ab._quelle): 149 € Heckenschnitt (30.11.2026), 250 € Rückschnitt/Radikalschnitt/Heckenentfernung/Auf den Stock setzen und 50 € Obstbaumschnitt (24.12.2026).
       {
         const ab = (en.preis || {}).ab, zahl = ab && ab.preis;
         const pbs = [...h.matchAll(/<a class="lp-pbsp[^"]*"[\s\S]*?<\/a>/g)].map(m => m[0]);
         const betraege = (sichtText(h).match(/\d[\d.]*(?:,\d+)?\s?€/g) || []);
-        if (obst) check(id, 'Obstbaum: keine Preiszahl, keine Ab-Preiszeile (lp.json preis.ab.preis leer, kein € im Sichttext)', !zahl && pbs.length === 0 && betraege.length === 0 && /Pauschalpreis nach Foto oder Besichtigung, Abfuhr inklusive/.test(sichtText(h)));
-        else if (!zahl) check(id, 'Hecke: ohne preis.ab.preis nichts gerendert (kein Preisblock, kein €, kein Platzhalter)', pbs.length === 0 && !has(h, 'class="lp-pbsp') && betraege.length === 0 && !/ab 0|ab\s*€/.test(sichtText(h)));
+        // Owner-Entscheid Maurice 24.12.2026: Obstbaumschnitt ab 50 € brutto. Die Regel „Obstbaum: nie eine Zahl“ (30.11.) entfällt, die Zahl wird wie bei den Hecken-LPs geprüft.
+        if (obst) check(id, 'Obstbaum: Hinweis „Pauschalpreis nach Foto oder Besichtigung, Abfuhr inklusive“ steht im Sichttext', /Pauschalpreis nach Foto oder Besichtigung, Abfuhr inklusive/.test(sichtText(h)));
+        if (!zahl) check(id, 'Hecke: ohne preis.ab.preis nichts gerendert (kein Preisblock, kein €, kein Platzhalter)', pbs.length === 0 && !has(h, 'class="lp-pbsp') && betraege.length === 0 && !/ab 0|ab\s*€/.test(sichtText(h)));
         else {
           const betrag = `${Number(zahl).toLocaleString('de-DE')}\u00a0€`;
           check(id, `Hecke: Ab-Preiszeile „${ab.t} ab ${betrag} inkl. MwSt. ${ab.satz}“ genau 2× (Hero + #preise), beide mit „inkl. MwSt.“ und „Pauschalpreis“ und „Abfuhr inklusive“`, pbs.length === 2 && pbs.every(b => textOf(b).replace(/&nbsp;|\u00a0/g, ' ') === `${ab.t} ab ${String(betrag).replace(/\u00a0/g, ' ')} inkl. MwSt. ${ab.satz}` && /Pauschalpreis/.test(b) && /Abfuhr inklusive/.test(b)));

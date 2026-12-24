@@ -1496,6 +1496,9 @@
       "raeumung": false,
       "aktion": { "variante": "hecke" },
       "ort_satz": "In Falkensee, im Havelland, in Potsdam und Berlin-Spandau",
+      "ort_swap": {
+        "h1": "im Havelland"
+      },
       "danke_slug": "danke-hecke",
       "msg_objekt": "Bitte wählen Sie, was an der Hecke ansteht.",
       "form_legend": "Was soll an der Hecke gemacht werden, und wo?",
@@ -1522,23 +1525,23 @@
       },
       "preis_faktoren": {
         "h": "Was den Festpreis bestimmt",
-        "p": "Kleine, gut zugängliche Hecken schneiden wir ab 149 € inkl. MwSt. Was Ihre Hecke kostet, entscheiden vier Punkte. Danach steht Ihr Festpreis schriftlich fest, Schnittgut und Abfuhr inklusive.",
+        "p": "Kleine, gut zugängliche Hecken schneiden wir ab 149 € inkl. MwSt. Was Ihre Hecke kostet, entscheiden vier Punkte. Danach steht Ihr Festpreis schriftlich fest, Schnittgut und Abfuhr inklusive.",
         "items": [
           {
-            "h": "Länge und Höhe der Hecke",
-            "p": "Mehr Heckenfläche bedeutet mehr Schnittzeit und mehr Schnittgut. Wir sehen es vor Ort oder schätzen es nach Ihrem Foto ein."
+            "h": "Länge der Hecke",
+            "p": "Eine lange Hecke braucht mehr Schnittzeit und bringt mehr Schnittgut als eine kurze. Wir sehen es vor Ort oder schätzen es nach Ihrem Foto ein."
           },
           {
-            "h": "Zeit seit dem letzten Schnitt",
-            "p": "Eine regelmäßig geschnittene Hecke ist schnell erledigt. Ist sie lange gewachsen, dauert der Schnitt länger und es fällt mehr Grünschnitt an."
-          },
-          {
-            "h": "Heckenart (Thuja, Kirschlorbeer, Hainbuche …)",
-            "p": "Jede Art verlangt eine andere Schnitttiefe und andere Technik. Kirschlorbeer mit großen Blättern bekommt zum Beispiel Handarbeit mit der Schere."
+            "h": "Höhe der Hecke",
+            "p": "Hohe Hecken schneiden wir von der Leiter. Das dauert länger als der Schnitt vom Boden."
           },
           {
             "h": "Zugang (Gartenseite, Nachbargrenze, Hanglage)",
             "p": "Ob wir die Hecke bequem vom Garten aus erreichen oder an Grenze und Hang arbeiten, bestimmt Aufbau, Geräte und den Weg des Schnittguts."
+          },
+          {
+            "h": "Zustand der Hecke",
+            "p": "Eine regelmäßig geschnittene Hecke ist schnell erledigt. Ist sie lange gewachsen, dauert der Schnitt länger und es fällt mehr Grünschnitt an. Auch die Heckenart zählt: Kirschlorbeer mit großen Blättern bekommt Handarbeit mit der Schere."
           }
         ]
       },
@@ -1575,17 +1578,17 @@
           "obj": "Hecke schneiden",
           "t": "Heckenschnitt",
           "preis": 149,
-          "satz": "Immer als Pauschalpreis, Abfuhr inklusive.",
+          "satz": "Pauschalpreis nach Länge, Höhe, Zugang und Zustand der Hecke, Abfuhr inklusive.",
           "p": [
-            "Wir nennen Ihnen einen festen Preis für die ganze Hecke, keinen Meterpreis. 149 € gilt für kleine, gut zugängliche Hecken. Größere Hecken, starker Rückschnitt und Entfernung kalkulieren wir nach Foto oder Besichtigung, ebenfalls als Pauschalpreis mit Abfuhr."
+            "Wir nennen Ihnen einen festen Preis für die ganze Hecke, keinen Meterpreis. 149 € gilt für den normalen Formschnitt einer kleinen, gut zugänglichen Hecke. Länge, Höhe, Zugang und Zustand entscheiden, was Ihre Hecke kostet. Starken Rückschnitt und Entfernung kalkulieren wir getrennt, ebenfalls pauschal mit Abfuhr."
           ],
-          "_quelle": "Owner-Entscheid Maurice 30.11.2026 (Chat): Ab-Preis nach Wettbewerbsvergleich, immer Pauschalpreis; Festlegung 149 € brutto durch Claude, Grundlage ads/daten/2026-11-30-winter-wettbewerb/recherche.md und wissen/preise.md"
+          "_quelle": "Owner-Entscheid Maurice 30.11.2026 (Chat): Ab-Preis nach Wettbewerbsvergleich, immer Pauschalpreis; Festlegung 149 € brutto durch Claude, Grundlage ads/daten/2026-11-30-winter-wettbewerb/recherche.md und wissen/preise.md Ergänzt 24.12.2026 (Owner Maurice, Chat): Preis-Erklärung nach Länge, Höhe, Zugänglichkeit und Zustand; 149 € = normaler Formschnitt."
         }
       },
       "faqs": [
         {
           "q": "Was kostet ein Heckenschnitt?",
-          "a": "Der Preis hängt an vier Dingen: Länge und Höhe der Hecke, Zeit seit dem letzten Schnitt, Heckenart und Zugang. Schicken Sie uns ein Foto per WhatsApp oder lassen Sie uns kostenlos vorbeikommen. Danach nennen wir Ihnen einen schriftlichen Festpreis für Ihre Hecke, Schnittgut und Abfuhr inklusive."
+          "a": "Der Preis hängt an vier Dingen: Länge, Höhe, Zugang und Zustand der Hecke. Schicken Sie uns ein Foto per WhatsApp oder lassen Sie uns kostenlos vorbeikommen. Danach nennen wir Ihnen einen schriftlichen Festpreis für Ihre Hecke, Schnittgut und Abfuhr inklusive."
         },
         {
           "q": "Wann darf ich meine Hecke schneiden?",
@@ -1593,7 +1596,7 @@
         },
         {
           "q": "Können Sie Hecke und Obstbaum in einem Einsatz schneiden?",
-          "a": "Ja. Hecke und Obstbaum erledigen wir in einem Einsatz: eine Anfahrt, ein Festpreis, eine Abfuhr. Wählen Sie im Formular „Hecke + Obstbaum“. Bei den Obstbäumen arbeiten wir vom Boden oder von der Leiter aus. Große Bäume, Fällungen, Kletterarbeiten und Hubsteiger gehören nicht dazu."
+          "a": "Ja. Hecke und Obstbaum erledigen wir in einem Einsatz: eine Anfahrt, ein Festpreis, eine Abfuhr. Wählen Sie im Formular „Hecke + Bäume“. Bei den Obstbäumen arbeiten wir vom Boden oder von der Leiter aus. Große Bäume, Fällungen, Kletterarbeiten und Hubsteiger gehören nicht dazu."
         },
         {
           "q": "Kommen Sie auch nach Potsdam und Berlin-Spandau?",
@@ -1616,13 +1619,13 @@
         "Hecke schneiden",
         "Hecke stark zurückschneiden",
         "Hecke entfernen",
-        "Hecke + Obstbaum"
+        "Hecke + Bäume"
       ],
       "objekte_kurz": {
         "Hecke schneiden": "Schnitt",
         "Hecke stark zurückschneiden": "Rückschnitt",
         "Hecke entfernen": "Entfernen",
-        "Hecke + Obstbaum": "+ Obst"
+        "Hecke + Bäume": "+ Bäume"
       },
       "form_subject": "Neue Anfrage (Ads-LP Hecke heckenschnitt)",
       "fotos": [
@@ -1728,6 +1731,9 @@
       "raeumung": false,
       "aktion": { "variante": "hecke" },
       "ort_satz": "In Falkensee, im Havelland, in Potsdam und Berlin-Spandau",
+      "ort_swap": {
+        "h1": "im Havelland"
+      },
       "danke_slug": "danke-hecke",
       "msg_objekt": "Bitte wählen Sie, was geschnitten werden soll.",
       "form_legend": "Was soll geschnitten werden, und wo?",
@@ -1758,23 +1764,23 @@
       },
       "preis_faktoren": {
         "h": "Was den Festpreis bestimmt",
-        "p": "Eine Zahl ohne Blick auf Ihre Bäume wäre geraten. Vier Punkte entscheiden, danach steht Ihr Festpreis schriftlich fest, Schnittgut und Abfuhr inklusive.",
+        "p": "Einen kleinen Obstbaum schneiden wir ab 50 € inkl. MwSt. Was Ihr Auftrag kostet, entscheiden vier Punkte. Danach steht Ihr Festpreis schriftlich fest, Schnittgut und Abfuhr inklusive.",
         "items": [
           {
-            "h": "Zahl und Größe der Bäume",
-            "p": "Mehr Bäume und größere Kronen bedeuten mehr Schnittzeit und mehr Schnittgut. Wir sehen es vor Ort oder schätzen es nach Ihrem Foto ein."
+            "h": "Zahl der Bäume",
+            "p": "Mehrere Bäume schneiden wir in einem Einsatz. Jeder weitere Baum bringt Schnittzeit und Schnittgut dazu."
           },
           {
-            "h": "Zeit seit dem letzten Schnitt",
-            "p": "Ein regelmäßig geschnittener Baum ist schnell erledigt. Ist er lange gewachsen, dauert der Schnitt länger, und sehr alte Bäume bauen wir über zwei bis drei Jahre zurück."
-          },
-          {
-            "h": "Zustand der Krone",
-            "p": "Viel Totholz oder eine dichte Krone bedeuten mehr Arbeit und mehr Schnittgut."
+            "h": "Höhe und Krone",
+            "p": "Einen kleinen Baum schneiden wir vom Boden. Für große Kronen arbeiten wir von der Leiter, das dauert länger."
           },
           {
             "h": "Zugang (Gartenseite, Leiterstand, Wege)",
             "p": "Ob wir den Baum bequem vom Boden oder nur von der Leiter erreichen und wie weit der Weg des Schnittguts ist, bestimmt Aufbau und Aufwand."
+          },
+          {
+            "h": "Zustand des Baums",
+            "p": "Ein regelmäßig geschnittener Baum ist schnell erledigt. Viel Totholz oder eine dichte Krone bedeuten mehr Arbeit, und sehr alte Bäume bauen wir über zwei bis drei Jahre zurück."
           }
         ]
       },
@@ -1806,12 +1812,22 @@
         "cta_hint": "Pauschalpreis nach Foto oder Besichtigung, Abfuhr inklusive, schriftlich. Die Besichtigung verpflichtet Sie zu nichts.",
         "p": [
           "Pauschalpreis nach Foto oder Besichtigung, Abfuhr inklusive. Eine Zahl nennen wir erst, wenn wir Ihre Bäume gesehen haben, denn Zahl, Größe, Zustand und Zugang unterscheiden sich von Garten zu Garten."
-        ]
+        ],
+        "ab": {
+          "obj": "Obstbaum schneiden",
+          "t": "Obstbaumschnitt",
+          "preis": 50,
+          "satz": "Pauschalpreis nach Zahl und Höhe der Bäume, Zugang und Zustand, Abfuhr inklusive.",
+          "p": [
+            "50 € gilt für einen kleinen Baum, den wir vom Boden aus schneiden. Zahl und Höhe der Bäume, Zugang und Zustand entscheiden, was Ihr Auftrag kostet. Den festen Preis nennen wir nach Foto oder Besichtigung."
+          ],
+          "_quelle": "Owner-Entscheid Maurice 24.12.2026 (Chat): Rückschnitt und Radikalschnitt ab 250 € brutto („bei den super kleinen“), Obstbaumschnitt ab 50 € brutto, Heckenschnitt bleibt bei 149 € (normaler Formschnitt); dazu die Erklärung, wie der Preis zustande kommt (Länge, Höhe, Zugänglichkeit, Zustand der Hecke). Immer Pauschalpreis, Abfuhr inklusive."
+        }
       },
       "faqs": [
         {
           "q": "Was kostet es, Obstbäume schneiden zu lassen?",
-          "a": "Der Preis hängt an Zahl und Größe der Bäume, am Zustand der Krone, am Zugang und an der Menge Schnittgut. Schicken Sie uns ein Foto per WhatsApp oder lassen Sie uns kostenlos vorbeikommen. Danach nennen wir Ihnen einen schriftlichen Festpreis, Schnittgut und Abfuhr inklusive."
+          "a": "Der Preis hängt an vier Punkten: Zahl der Bäume, Höhe und Krone, Zugang und Zustand. Schicken Sie uns ein Foto per WhatsApp oder lassen Sie uns kostenlos vorbeikommen. Danach nennen wir Ihnen einen schriftlichen Festpreis, Schnittgut und Abfuhr inklusive."
         },
         {
           "q": "Wann ist die beste Zeit für den Obstbaumschnitt?",
@@ -1930,6 +1946,9 @@
       "raeumung": false,
       "aktion": { "variante": "hecke" },
       "ort_satz": "In Falkensee, im Havelland, in Potsdam und Berlin-Spandau",
+      "ort_swap": {
+        "h1": "im Havelland"
+      },
       "danke_slug": "danke-hecke",
       "msg_objekt": "Bitte wählen Sie, was an der Hecke ansteht.",
       "form_legend": "Was soll an der Hecke gemacht werden, und wo?",
@@ -1955,24 +1974,24 @@
         ]
       },
       "preis_faktoren": {
-        "h": "Was den Preis bestimmt",
-        "p": "Eine Zahl ohne Blick auf Ihre Hecke wäre geraten. Diese vier Punkte entscheiden. Den Festpreis für Ihre Hecke nennen wir nach der kostenlosen Besichtigung, schriftlich.",
+        "h": "Was den Festpreis bestimmt",
+        "p": "Den Rückschnitt einer kurzen, niedrigen Hecke übernehmen wir ab 250 € inkl. MwSt. Was Ihre Hecke kostet, entscheiden vier Punkte. Danach steht Ihr Festpreis schriftlich fest, Schnittgut und Abfuhr inklusive.",
         "items": [
           {
-            "h": "Wie viel runter (30 cm oder 2 m)",
+            "h": "Länge der Hecke",
+            "p": "Die Länge bestimmt, wie viel Holz anfällt und wie lange wir zerkleinern und laden. Die Abfuhr ist im Festpreis enthalten."
+          },
+          {
+            "h": "Höhe, und wie viel runter soll",
             "p": "Ein Rückschnitt um 30 cm ist schnell gemacht. Wird die Hecke um 2 m gekürzt, fällt deutlich mehr Holz an und die Äste sind dicker."
-          },
-          {
-            "h": "Länge und Höhe der Hecke",
-            "p": "Beides zusammen ergibt die Masse. Wie lange der letzte Schnitt her ist, sehen wir ebenfalls: Je länger, desto dicker das Holz."
-          },
-          {
-            "h": "Schnittgutmenge",
-            "p": "Je mehr abfällt, desto länger dauert das Zerkleinern und Abfahren. Die Abfuhr ist im Festpreis enthalten."
           },
           {
             "h": "Zugang (Gartenseite, Nachbargrenze, Hanglage)",
             "p": "Liegt die Hecke an der Straße oder hinter dem Haus, an der Nachbargrenze oder am Hang? Den Zugang sehen wir uns bei der Besichtigung an."
+          },
+          {
+            "h": "Zustand der Hecke",
+            "p": "Am Holz sehen wir, wie lange der letzte Schnitt her ist. Je länger, desto dicker die Äste und desto mehr Schnittgut."
           }
         ]
       },
@@ -2004,7 +2023,17 @@
         "cta_hint": "Festpreis schriftlich nach der kostenlosen Besichtigung. Er steht vor dem Einsatz fest.",
         "p": [
           "Der Preis gilt pauschal für Ihre Hecke. Schnittgut und Abfuhr sind darin enthalten."
-        ]
+        ],
+        "ab": {
+          "obj": "Hecke stark zurückschneiden",
+          "t": "Rückschnitt",
+          "preis": 250,
+          "satz": "Pauschalpreis nach Länge, Höhe, Zugang und Zustand der Hecke, Abfuhr inklusive.",
+          "p": [
+            "250 € gilt für den Rückschnitt einer kurzen, niedrigen Hecke, die wir gut erreichen. Länge, Höhe, Zugang und Zustand entscheiden, was Ihre Hecke kostet. Wir nennen Ihnen einen festen Preis für die ganze Hecke, keinen Meterpreis, nach Foto oder Besichtigung."
+          ],
+          "_quelle": "Owner-Entscheid Maurice 24.12.2026 (Chat): Rückschnitt und Radikalschnitt ab 250 € brutto („bei den super kleinen“), Obstbaumschnitt ab 50 € brutto, Heckenschnitt bleibt bei 149 € (normaler Formschnitt); dazu die Erklärung, wie der Preis zustande kommt (Länge, Höhe, Zugänglichkeit, Zustand der Hecke). Immer Pauschalpreis, Abfuhr inklusive."
+        }
       },
       "faqs": [
         {
@@ -2017,7 +2046,7 @@
         },
         {
           "q": "Können Sie Hecke und Obstbaum in einem Einsatz schneiden?",
-          "a": "Ja. Hecke und Obstbaum erledigen wir in einem Einsatz: eine Anfahrt, ein Festpreis, eine Abfuhr. Wählen Sie im Formular „Hecke + Obstbaum“. Bei den Obstbäumen arbeiten wir vom Boden oder von der Leiter aus. Große Bäume, Fällungen, Kletterarbeiten und Hubsteiger gehören nicht dazu."
+          "a": "Ja. Hecke und Obstbaum erledigen wir in einem Einsatz: eine Anfahrt, ein Festpreis, eine Abfuhr. Wählen Sie im Formular „Hecke + Bäume“. Bei den Obstbäumen arbeiten wir vom Boden oder von der Leiter aus. Große Bäume, Fällungen, Kletterarbeiten und Hubsteiger gehören nicht dazu."
         },
         {
           "q": "Was ist der Unterschied zwischen Rückschnitt, Radikalschnitt und auf den Stock setzen?",
@@ -2029,7 +2058,7 @@
         },
         {
           "q": "Was kostet es, eine Hecke zurückschneiden zu lassen?",
-          "a": "Wie viel es kostet, hängt an vier Punkten: wie viel die Hecke runter soll (30 cm oder 2 m), Länge und Höhe, die Schnittgutmenge und der Zugang. Schicken Sie ein Foto per WhatsApp, wir sagen Ihnen, was wir daran sehen. Den Festpreis für Ihre Hecke nennen wir nach der kostenlosen Besichtigung, schriftlich."
+          "a": "Der Preis hängt an vier Punkten: Länge, Höhe, Zugang und Zustand der Hecke. Dazu gehört, wie viel sie runter soll (30 cm oder 2 m). Schicken Sie ein Foto per WhatsApp, wir sagen Ihnen, was wir daran sehen. Den Festpreis für Ihre Hecke nennen wir nach der kostenlosen Besichtigung, schriftlich."
         },
         {
           "q": "Was passiert mit dem Schnittgut?",
@@ -2040,13 +2069,13 @@
         "Hecke stark zurückschneiden",
         "Hecke schneiden",
         "Hecke entfernen",
-        "Hecke + Obstbaum"
+        "Hecke + Bäume"
       ],
       "objekte_kurz": {
         "Hecke stark zurückschneiden": "Rückschnitt",
         "Hecke schneiden": "Schnitt",
         "Hecke entfernen": "Entfernen",
-        "Hecke + Obstbaum": "+ Obst"
+        "Hecke + Bäume": "+ Bäume"
       },
       "form_subject": "Neue Anfrage (Ads-LP Hecke hecke-zurueckschneiden)",
       "fotos": [
@@ -2171,23 +2200,23 @@
       },
       "preis_faktoren": {
         "h": "Was den Festpreis bestimmt",
-        "p": "Der Festpreis gilt pauschal für Ihre Hecke als Ganzes. Diese vier Punkte entscheiden darüber. Schnittgut und Abfuhr sind enthalten.",
+        "p": "Den Radikalschnitt einer kurzen, niedrigen Hecke übernehmen wir ab 250 € inkl. MwSt. Was Ihre Hecke kostet, entscheiden vier Punkte. Danach steht Ihr Festpreis schriftlich fest, Schnittgut und Abfuhr inklusive.",
         "items": [
           {
-            "h": "Wie viel runter (30 cm oder 2 m)",
-            "p": "Ein Rückschnitt um eine Handbreit ist weniger Arbeit als ein Radikalschnitt tief ins alte Holz. Wie weit es gehen soll, klären wir bei der Besichtigung."
+            "h": "Länge der Hecke",
+            "p": "Die Länge bestimmt die Fläche, die wir bearbeiten, und die Menge Grünschnitt, die wir laden und abfahren. Abfuhr und Entsorgung stecken im Festpreis."
           },
           {
-            "h": "Länge und Höhe der Hecke",
-            "p": "Beides zusammen ergibt die Fläche, die wir bearbeiten. Lange und hohe Hecken brauchen beim Radikalschnitt deutlich mehr Zeit."
-          },
-          {
-            "h": "Schnittgutmenge",
-            "p": "Je kräftiger der Rückschnitt, desto mehr Grünschnitt fällt an. Die Menge bestimmt, wie viel wir laden und abfahren. Abfuhr und Entsorgung stecken im Festpreis."
+            "h": "Höhe und Schnitttiefe",
+            "p": "Ein Rückschnitt um eine Handbreit ist weniger Arbeit als ein Radikalschnitt tief ins alte Holz. Hohe Hecken brauchen deutlich mehr Zeit."
           },
           {
             "h": "Zugang (Gartenseite, Nachbargrenze, Hanglage)",
             "p": "Wie weit der Weg zum Fahrzeug ist, ob wir von der Gartenseite oder an der Nachbargrenze arbeiten und ob das Gelände abfällt, sehen wir bei der Besichtigung."
+          },
+          {
+            "h": "Zustand der Hecke",
+            "p": "Eine verwilderte Hecke mit dicken Ästen und Totholz kostet mehr Zeit als eine, die nur aus der Form geraten ist. Wie weit es gehen soll, klären wir bei der Besichtigung."
           }
         ]
       },
@@ -2219,7 +2248,17 @@
         "cta_hint": "Den Festpreis nennen wir nach der kostenlosen Besichtigung, schriftlich.",
         "p": [
           "Schnittgut, Abfuhr und Entsorgung sind im Festpreis enthalten. Er gilt pauschal für Ihre Hecke und steht schriftlich vor dem Einsatz fest."
-        ]
+        ],
+        "ab": {
+          "obj": "Hecke stark zurückschneiden",
+          "t": "Radikalschnitt",
+          "preis": 250,
+          "satz": "Pauschalpreis nach Länge, Höhe, Zugang und Zustand der Hecke, Abfuhr inklusive.",
+          "p": [
+            "250 € gilt für den Radikalschnitt einer kurzen, niedrigen Hecke, die wir gut erreichen. Länge, Höhe, Zugang und Zustand entscheiden, was Ihre Hecke kostet. Wir nennen Ihnen einen festen Preis für die ganze Hecke, keinen Meterpreis, nach Foto oder Besichtigung."
+          ],
+          "_quelle": "Owner-Entscheid Maurice 24.12.2026 (Chat): Rückschnitt und Radikalschnitt ab 250 € brutto („bei den super kleinen“), Obstbaumschnitt ab 50 € brutto, Heckenschnitt bleibt bei 149 € (normaler Formschnitt); dazu die Erklärung, wie der Preis zustande kommt (Länge, Höhe, Zugänglichkeit, Zustand der Hecke). Immer Pauschalpreis, Abfuhr inklusive."
+        }
       },
       "faqs": [
         {
@@ -2240,7 +2279,7 @@
         },
         {
           "q": "Was kostet ein Radikalschnitt?",
-          "a": "Vier Punkte bestimmen den Preis: wie viel die Hecke zurückgenommen wird, Länge und Höhe, die Menge an Schnittgut und der Zugang. Ein Foto per WhatsApp hilft uns bei der ersten Einschätzung. Den Festpreis für Ihre Hecke nennen wir nach der kostenlosen Besichtigung, schriftlich. Schnittgut, Abfuhr und Entsorgung sind enthalten."
+          "a": "Vier Punkte bestimmen den Preis: Länge, Höhe, Zugang und Zustand der Hecke. Ein Foto per WhatsApp hilft uns bei der ersten Einschätzung. Den Festpreis für Ihre Hecke nennen wir nach der kostenlosen Besichtigung, schriftlich. Schnittgut, Abfuhr und Entsorgung sind enthalten."
         },
         {
           "q": "Was passiert mit dem Schnittgut?",
@@ -2372,24 +2411,24 @@
         ]
       },
       "preis_faktoren": {
-        "h": "Was den Preis bestimmt",
-        "p": "Wir arbeiten mit einem Festpreis für Ihre Hecke. Diese vier Punkte bestimmen ihn. Nennen können wir ihn nach der kostenlosen Besichtigung, schriftlich und mit Abfuhr.",
+        "h": "Was den Festpreis bestimmt",
+        "p": "Eine kurze, niedrige Hecke setzen wir ab 250 € inkl. MwSt. auf den Stock. Was Ihre Hecke kostet, entscheiden vier Punkte. Danach steht Ihr Festpreis schriftlich fest, Schnittgut und Abfuhr inklusive.",
         "items": [
           {
-            "h": "Wie viel runter (30 cm oder 2 m)",
-            "p": "Bei der Besichtigung klären wir, ob Ihre Hecke ganz auf den Stock soll oder nur stark zurück. Je mehr runter muss, desto mehr Zeit und Schnittgut fallen an."
-          },
-          {
             "h": "Länge und Höhe der Hecke",
-            "p": "Beides zusammen ergibt die Masse, die wir auf den Stock setzen und abfahren. Eine lange, hohe Hecke braucht mehr Zeit als eine kurze, niedrige."
+            "p": "Die Größe bestimmt die Masse, die wir auf den Stock setzen und abfahren. Eine hohe Hecke bringt mehr Schnittgut und dickere Äste als eine niedrige."
           },
           {
-            "h": "Schnittgutmenge",
-            "p": "Eine Hecke auf den Stock zu setzen bringt viel Schnittgut, auch dicke Äste. Abfuhr und Entsorgung sind im Festpreis enthalten."
+            "h": "Breite der Hecke",
+            "p": "Eine breite, dichte Hecke hat mehr Stämme und mehr Schnittgut als eine schmale Reihe gleicher Länge."
           },
           {
             "h": "Zugang (Gartenseite, Nachbargrenze, Hanglage)",
-            "p": "Fahrzeug nah an der Hecke oder alles durch den Garten tragen: Das gilt bei Stämmen und dicken Ästen besonders. Wir sehen es bei der Besichtigung an."
+            "p": "Steht das Fahrzeug nah an der Hecke, oder tragen wir alles durch den Garten? Bei Stämmen und dicken Ästen macht der Weg viel aus."
+          },
+          {
+            "h": "Heckenart und Zustand",
+            "p": "Austriebsfähige Laubhecken treiben aus dem Stock neu aus, Thuja nicht. Alte Hecken mit dicken Stämmen brauchen mehr Zeit. Ob Ihre Hecke ganz auf den Stock soll oder nur stark zurück, klären wir bei der Besichtigung."
           }
         ]
       },
@@ -2421,7 +2460,17 @@
         "cta_hint": "Den Festpreis nennen wir nach der kostenlosen Besichtigung, schriftlich. Die Besichtigung ist kostenlos.",
         "p": [
           "Der Festpreis gilt für Ihre Hecke als Ganzes. Schnittgut und Abfuhr sind darin enthalten."
-        ]
+        ],
+        "ab": {
+          "obj": "Hecke auf den Stock setzen",
+          "t": "Auf den Stock setzen",
+          "preis": 250,
+          "satz": "Pauschalpreis nach Größe, Breite, Zugang und Heckenart, Abfuhr inklusive.",
+          "p": [
+            "250 € gilt für eine kurze, niedrige und schmale Hecke, die wir gut erreichen. Länge, Höhe, Breite, Zugang und Heckenart entscheiden, was Ihre Hecke kostet."
+          ],
+          "_quelle": "Owner-Entscheid Maurice 24.12.2026 (Chat, zweite Antwort): Heckenentfernung und „Auf den Stock setzen“ ab 250 € brutto; Erklärung nach Größe und Breite der Hecke, Erreichbarkeit, Heckenart und Wurzel („manche haben größere und schwerere Wurzeln als andere“). Immer Pauschalpreis, Abfuhr inklusive."
+        }
       },
       "faqs": [
         {
@@ -2442,7 +2491,7 @@
         },
         {
           "q": "Was kostet es, eine Hecke auf den Stock zu setzen?",
-          "a": "Wir arbeiten mit einem Festpreis für Ihre Hecke. Er hängt an vier Punkten: wie weit die Hecke zurückgenommen wird, Länge und Höhe, Schnittgutmenge und Zugang. Schicken Sie uns ein Foto per WhatsApp oder lassen Sie kostenlos besichtigen. Den Festpreis bekommen Sie schriftlich, Abfuhr und Entsorgung sind enthalten."
+          "a": "Wir arbeiten mit einem Festpreis für Ihre Hecke. Er hängt an vier Punkten: wie groß und wie breit die Hecke ist, wie wir an sie herankommen und welche Art sie ist. Schicken Sie uns ein Foto per WhatsApp oder lassen Sie kostenlos besichtigen. Den Festpreis bekommen Sie schriftlich, Abfuhr und Entsorgung sind enthalten."
         },
         {
           "q": "Was passiert mit dem Schnittgut?",
@@ -2521,7 +2570,7 @@
       "name": "Hecke",
       "title": "Hecke entfernen lassen mit Wurzel: Festpreis, Abfuhr",
       "meta": "Hecke entfernen lassen im Havelland: Wir roden mit Wurzel, fahren alles ab und hinterlassen eine freie Fläche. Kostenlose Besichtigung, Festpreis, Abfuhr.",
-      "kick": "Entfernen · Roden · Wurzel raus · Abfuhr",
+      "kick": "Thuja · Kirschlorbeer · Wurzel raus · Abfuhr",
       "h1": "Hecke entfernen lassen, mit Wurzel",
       "h1_em": "entfernen",
       "lead": "Wir roden mit Wurzel und fahren alles ab. Festpreis nach kostenloser Besichtigung.",
@@ -2575,23 +2624,23 @@
       },
       "preis_faktoren": {
         "h": "Was den Festpreis bestimmt",
-        "p": "Jede Hecke ist anders. Diese vier Punkte entscheiden, was Ihre Hecke pauschal kostet. Eine Zahl nennen wir erst nach der kostenlosen Besichtigung.",
+        "p": "Eine kurze, niedrige Hecke entfernen wir mit Wurzel ab 250 € inkl. MwSt. Was Ihre Hecke kostet, entscheiden vier Punkte. Danach steht Ihr Festpreis schriftlich fest, Rodung und Abfuhr inklusive.",
         "items": [
           {
             "h": "Länge und Höhe der Hecke",
-            "p": "Beides zusammen ergibt die Masse, die wir zerkleinern und abfahren. Ein niedriger Streifen am Zaun ist schnell erledigt, eine hohe Thuja-Reihe braucht mehr Zeit."
+            "p": "Die Größe bestimmt die Masse, die wir roden, zerkleinern und abfahren. Ein niedriger Streifen am Zaun ist schnell erledigt, eine hohe Thuja-Reihe braucht mehr Zeit."
           },
           {
-            "h": "Wurzel mit raus: ja oder nein",
-            "p": "Bleibt die Wurzel im Boden, ist die Arbeit kleiner. Soll sie mit raus, fräsen oder baggern wir die Stubben aus. Das ist der größte Einzelfaktor."
-          },
-          {
-            "h": "Schnittgut- und Wurzelmenge",
-            "p": "Thuja und Eibe haben dichtes Holz und kompakte Wurzelteller, Liguster und Hainbuche sind schneller gerodet. Die Abfuhr steckt im Festpreis."
+            "h": "Breite der Hecke",
+            "p": "Eine breite, dichte Hecke hat mehr Holz und mehr Grünschnitt als eine schmale Reihe gleicher Länge. Wir zerkleinern und laden entsprechend länger."
           },
           {
             "h": "Zugang (Fahrzeug, Durchgang)",
             "p": "Kommen wir mit dem Fahrzeug nah an die Hecke, oder müssen wir alles durch einen schmalen Durchgang tragen? Je weiter der Weg, desto mehr Handarbeit."
+          },
+          {
+            "h": "Heckenart und Wurzel",
+            "p": "Manche Hecken haben größere und schwerere Wurzeln als andere. Ob Thuja, Kirschlorbeer, Liguster oder Hainbuche: Bei der Besichtigung sehen wir, wie viel Arbeit die Rodung macht."
           }
         ]
       },
@@ -2622,13 +2671,23 @@
         "cta": "Festpreis anfragen",
         "cta_hint": "Den Festpreis für Rodung, Wurzel und Abfuhr nennen wir nach der kostenlosen Besichtigung, schriftlich. Die Besichtigung verpflichtet Sie zu nichts.",
         "p": [
-          "Rodung, Abfuhr und Entsorgung sind im Festpreis enthalten. Eine Zahl nennen wir erst, wenn wir Ihre Hecke gesehen haben, denn Länge, Höhe, Heckenart, Wurzel und Zugang unterscheiden sich von Garten zu Garten."
-        ]
+          "Rodung, Abfuhr und Entsorgung sind im Festpreis enthalten."
+        ],
+        "ab": {
+          "obj": "Hecke entfernen",
+          "t": "Heckenentfernung",
+          "preis": 250,
+          "satz": "Pauschalpreis nach Größe, Breite, Zugang, Heckenart und Wurzel, Abfuhr inklusive.",
+          "p": [
+            "250 € gilt für eine kurze, niedrige und schmale Hecke, die wir gut erreichen. Wurzel und Abfuhr sind darin enthalten. Länge, Höhe, Breite, Zugang, Heckenart und Wurzel entscheiden, was Ihre Hecke kostet."
+          ],
+          "_quelle": "Owner-Entscheid Maurice 24.12.2026 (Chat, zweite Antwort): Heckenentfernung und „Auf den Stock setzen“ ab 250 € brutto; Erklärung nach Größe und Breite der Hecke, Erreichbarkeit, Heckenart und Wurzel („manche haben größere und schwerere Wurzeln als andere“). Immer Pauschalpreis, Abfuhr inklusive. Owner-Entscheid Maurice 24.12.2026 (dritte Antwort): Die 250 € gelten für die kleinste Hecke einschließlich Wurzel."
+        }
       },
       "faqs": [
         {
           "q": "Was kostet eine Heckenentfernung?",
-          "a": "Vier Dinge bestimmen den Preis: Länge und Höhe der Hecke, ob die Wurzel mit raus soll, wie viel Schnittgut und Wurzelholz anfällt und wie wir an die Hecke kommen. Nach der kostenlosen Besichtigung nennen wir Ihnen den Festpreis schriftlich. Rodung, Abfuhr und Entsorgung sind darin enthalten."
+          "a": "Vier Dinge bestimmen den Preis: Größe und Breite der Hecke, der Zugang, die Heckenart und wie groß die Wurzeln sind. Die Wurzel roden wir mit, sie ist im Festpreis enthalten, ebenso Abfuhr und Entsorgung. Den Festpreis nennen wir Ihnen nach der kostenlosen Besichtigung schriftlich."
         },
         {
           "q": "Darf ich meine Hecke entfernen lassen? Was gilt nach § 39 BNatSchG?",

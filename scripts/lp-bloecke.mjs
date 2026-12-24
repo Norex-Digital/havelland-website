@@ -72,13 +72,14 @@ export function punkte(items, esc) {
 }
 
 // Bewertungen: Kopf mit Note/Zahl/Stand aus proof.google_reviews (gr nur bei grLive), Karten wörtlich, erste hervorgehoben, ein kursives Wort im H2.
-export function bewertungen({ items, gr, h2, em }, esc) {
+// cta (optional, 24.12.2026): fertiges HTML einer Knopf-Zeile am Ende des Abschnitts (Hecken-LPs: Sprung zum Formular nach den Bewertungen); leer = wie bisher.
+export function bewertungen({ items, gr, h2, em, cta = '', alt = true }, esc) {
   const xs = (items || []).filter(r => r && r.t && r.a);
   if (!xs.length) return '';
   const titel = em && h2.includes(em) ? esc(h2).replace(esc(em), `<em>${esc(em)}</em>`) : esc(h2);
   const kopf = gr ? `<div class="lp-rsum"><span class="n">${esc(note5(gr.rating))}</span><span class="c">${sterne()}<b>${esc(gr.count)} Bewertungen bei Google</b><small>Stand ${esc(datumDE(gr.as_of))} · Auszug, wörtlich</small></span></div>` : '';
   const karte = (r, i) => `<figure class="review-card lp-rc${i === 0 ? ' feat' : ''}"><div class="top">${sterne()}${r.tag ? `<span class="tag">${esc(r.tag)}</span>` : ''}</div><blockquote${r.t.length > 320 ? ' class="lang"' : ''}>${esc(r.t)}</blockquote><figcaption><b>${esc(r.a)}</b>${esc(monatDE(r.datum))} · Google-Bewertung</figcaption></figure>`;
-  return `<section class="sec section-alt" id="bewertungen"><div class="wrap"><div class="head"><h2>${titel}</h2></div>${kopf}<div class="lp-rgrid n${xs.length}">${xs.map(karte).join('')}</div></div></section>`;
+  return `<section class="sec${alt ? ' section-alt' : ''}" id="bewertungen"><div class="wrap"><div class="head"><h2>${titel}</h2></div>${kopf}<div class="lp-rgrid n${xs.length}">${xs.map(karte).join('')}</div>${cta}</div></section>`;
 }
 
 // CSS der Bausteine (nur Tokens aus tokens.css/site.css, kein #fff: --lp-surface aus LP_CSS). Wird in lp.mjs ans Ende von LP_CSS gehängt.

@@ -91,6 +91,12 @@ ${FONT_FACE}
 .lp-cta .btn{width:100%}
 .lp-cta .btn svg,.end .btn svg{width:18px;height:18px;flex:0 0 auto}
 .tl+.lp-cta{margin-top:36px}
+.vals+.lp-cta,.lp-rgrid+.lp-cta{margin-top:32px}
+body:has(.lp-hecke) .section-alt{background:#F1EEE4}
+body:has(.lp-hecke){--muted:var(--muted-d)}
+body:has(.lp-hecke) .lp-preis{background:var(--lp-surface)}
+body:has(.lp-hecke) .vn,body:has(.lp-hecke) main h2 em{font-family:"Fraunces LP","Fraunces",Georgia,serif}
+body:has(.lp-hecke) .gstrip-dark h2 em{font-weight:600}
 main .sec .head h2{max-width:22em}
 .lp-gallery{display:grid;gap:18px}
 .lp-preis{background:var(--paper);border:1px solid var(--hair);border-left:3px solid var(--green);border-radius:0 var(--r-el) var(--r-el) 0;padding:18px 20px}
@@ -290,7 +296,40 @@ const ORT_IDS = {
   B: [1003854, 9061138, 9210414, 9258317, 9191153, 9192284, 9193553, 9210882, 9214403, 9214627, 9043137, 9068352, 9043140, 9043193, 9043189, 9043188, 9068272, 9043143, 9043138, 9043139, 9043141, 9043144],
 };
 const ORT_FORM = { P: { in: 'in Potsdam', n: 'Potsdam' }, B: { in: 'in Berlin-Spandau', n: 'Berlin-Spandau' } };
-const ORT_JS = `<script>(function(){try{var id=new URLSearchParams(location.search).get('loc_physical_ms');if(!id)return;var I=${JSON.stringify(ORT_IDS)},F=${JSON.stringify(ORT_FORM)},k=null;for(var g in I){if(I[g].indexOf(+id)>-1){k=g;break}}if(!k)return;Array.prototype.forEach.call(document.querySelectorAll('[data-ort]'),function(el){el.textContent=F[k][el.getAttribute('data-ort')]||el.textContent});document.documentElement.setAttribute('data-ort-gebiet',k)}catch(e){}})();</script>`;
+const ortScript = (IDS, FORM) => `<script>(function(){try{var id=new URLSearchParams(location.search).get('loc_physical_ms');if(!id)return;var I=${JSON.stringify(IDS)},F=${JSON.stringify(FORM)},k=null;for(var g in I){if(I[g].indexOf(+id)>-1){k=g;break}}if(!k)return;Array.prototype.forEach.call(document.querySelectorAll('[data-ort]'),function(el){el.textContent=F[k][el.getAttribute('data-ort')]||el.textContent});document.documentElement.setAttribute('data-ort-gebiet',k)}catch(e){}})();</script>`;
+const ORT_JS = ortScript(ORT_IDS, ORT_FORM);
+// Hecken-/Obstbaum-LPs (24.12.2026, Owner Maurice: Ort in der Überschrift je Standort des Klicks): eigene Karte, weil die Hecke-Kampagne 24431592891 mehr Gebiete
+// ansteuert als die Entrümpelung (Charlottenburg-Wilmersdorf, Steglitz-Zehlendorf, Oberhavel, Werder). IDs aus user_location_view + geo_target_constant
+// (Konto 5818024627, Abruf 24.12.2026, Klicks 07.11.–23.12.). Nur eindeutige Zuordnungen: PLZ 14641 (Nauen UND Wustermark), 16727 (Velten UND Oberkrämer) und
+// 16515 (Oranienburg UND Zühlsdorf) fehlen absichtlich und zeigen den Standardtext. „Berlin“ ohne Bezirk (1003854) heißt hier „in Berlin“, nicht „in Berlin-Spandau“.
+const ORT_IDS_HECKE = {
+  P: ORT_IDS.P,
+  B: ORT_IDS.B.filter(x => x !== 1003854),
+  BE: [1003854, 9061131, 9061139, 9060641, 9060642, 9191941, 9210691, 9249858, 9194851, 9259678, 9194866, 9192964, 9225958, 9235318, 9255954, 9192332,
+    9043142, 9043146, 9043147, 9043149, 9043152, 9043155, 9068221, 9068263, 9116186, 9043104, 9043105, 9043106, 9043107, 9043108, 9043109, 9043111, 9043112, 9043113,
+    9043145, 9043148, 9043150, 9043151, 9043153, 9043154, 9068099, 9068112, 9068170, 9068279, 9068290, 9068435],
+  F: [9048337, 9043190],
+  N: [9048585, 9218222],
+  W: [9048893, 9234398, 9221528],
+  D: [9048266, 9043191],
+  BR: [9068752, 9043192, 9236277],
+  K: [9247426, 9043181],
+  S: [9068725, 9068453, 9230567],
+  HE: [9048419, 9197061, 9043194],
+  V: [9068650],
+  OK: [1003880, 9237331, 9251108, 9255279],
+  OR: [1003885, 9213196],
+  HN: [9048435, 9043207, 9068532, 9116218],
+  KR: [1003875, 9241779, 9043199],
+  BI: [1003856],
+  WE: [9048860, 9043182, 9221704],
+};
+const ortForm = n => ({ in: `in ${n}`, n });
+const ORT_FORM_HECKE = { P: ORT_FORM.P, B: ORT_FORM.B, BE: ortForm('Berlin'), F: ortForm('Falkensee'), N: ortForm('Nauen'), W: ortForm('Wustermark'), D: ortForm('Dallgow-Döberitz'),
+  BR: ortForm('Brieselang'), K: ortForm('Ketzin'), S: ortForm('Schönwalde-Glien'), HE: ortForm('Hennigsdorf'), V: ortForm('Velten'), OK: ortForm('Oberkrämer'), OR: ortForm('Oranienburg'),
+  HN: ortForm('Hohen Neuendorf'), KR: ortForm('Kremmen'), BI: ortForm('Birkenwerder'), WE: ortForm('Werder (Havel)') };
+{ const alle = Object.values(ORT_IDS_HECKE).flat(); if (new Set(alle).size !== alle.length) throw new Error('ORT_IDS_HECKE: eine Standort-ID steht in zwei Gebieten'); }
+const ORT_JS_HECKE = ortScript(ORT_IDS_HECKE, ORT_FORM_HECKE);
 
 const LP_BA_JS = `<script>(function(){function initBA(ba){if(!ba||ba.__baInit)return;ba.__baInit=true;var range=ba.querySelector('input[type=range]');if(!range)return;function set(){ba.style.setProperty('--pos',range.value+'%')}range.addEventListener('input',function(){set();var stage=ba.closest('.hero-stage');if(stage)stage.classList.add('dragged')});set()}Array.prototype.slice.call(document.querySelectorAll('.ba')).forEach(initBA)})();</script>`;
 // site.css setzt .rv{opacity:0} (sichtbar erst mit .in, das site.js per IntersectionObserver setzt). LPs laden kein site.js → jede importierte
@@ -382,11 +421,11 @@ export function buildLp(d) {
     const pairs = (Array.isArray(lp.fotos) ? lp.fotos : []).filter(f => fotoOk(f) || (pairOk(f) && pairKey(f) !== skipKey));
     if (!pairs.length) return '';
     const items = pairs.map(f => fotoOk(f) ? `<div>${fotoKarte(f)}</div>` : `<div>${baPair(f, { raum: lp.raeumung !== false, name: lp.name || 'Entrümpelung' })}</div>`).join('');
-    return `<section class="sec${lp.raeumung === false ? ' section-alt' : ''}" id="fotos"><div class="wrap"><div class="head"><h2>${esc(lp.fotos_h2 || 'So sieht unsere Arbeit aus')}</h2></div><p class="hint" style="margin:-4px 0 22px;color:var(--muted)">${esc(lp.fotos_hint || 'Echte Fotos aus einem dokumentierten Auftrag, nur zugeschnitten. Genau so bekommen Sie Ihren Foto-Nachweis aufs Handy.')}</p><div class="lp-gallery${lp.raeumung === false ? ` n${pairs.length}` : ''}"${pairs.length === 1 ? ' style="grid-template-columns:1fr;max-width:560px;margin:0 auto"' : ''}>${items}</div></div></section>`;
+    return `<section class="sec" id="fotos"><div class="wrap"><div class="head"><h2>${esc(lp.fotos_h2 || 'So sieht unsere Arbeit aus')}</h2></div><p class="hint" style="margin:-4px 0 22px;color:var(--muted)">${esc(lp.fotos_hint || 'Echte Fotos aus einem dokumentierten Auftrag, nur zugeschnitten. Genau so bekommen Sie Ihren Foto-Nachweis aufs Handy.')}</p><div class="lp-gallery${lp.raeumung === false ? ` n${pairs.length}` : ''}"${pairs.length === 1 ? ' style="grid-template-columns:1fr;max-width:560px;margin:0 auto"' : ''}>${items}</div></div></section>`;
   };
 
   // Ablauf (Hecke): wie der Hub /heckenschnitt/ (section.sec.tl-row, vier Schritte nebeneinander ab 900 px, .twhen-Kicker der Website); Entrümpelungs-LPs behalten die vertikale Zeitleiste.
-  const ablaufRow = (lp, galHtml) => `<section class="sec tl-row${galHtml ? '' : ' section-alt'}" id="ablauf"><div class="wrap"><div class="head"><h2>${esc(lp.abschnitt_ablauf || 'So läuft es ab')}</h2></div>${rvIn(timelineFrom((lp.ablauf || []).map(x => ({ when: x.when ? esc(x.when) : '', h: esc(x.h), p: esc(x.p) }))))}<div class="cta-row lp-cta"><a class="btn btn-acc" href="#anfrage">${esc(lp.cta)}</a></div></div></section>`;
+  const ablaufRow = (lp, alt) => `<section class="sec tl-row${alt ? ' section-alt' : ''}" id="ablauf"><div class="wrap"><div class="head"><h2>${esc(lp.abschnitt_ablauf || 'So läuft es ab')}</h2></div>${rvIn(timelineFrom((lp.ablauf || []).map(x => ({ when: x.when ? esc(x.when) : '', h: esc(x.h), p: esc(x.p) }))))}<div class="cta-row lp-cta"><a class="btn btn-acc" href="#anfrage">${esc(lp.cta)}</a></div></div></section>`;
 
   const shortLabel = o => String(o).split(' / ')[0];
   const objLabel = (o, lp) => { const k = ((lp && lp.objekte_kurz) || {})[o] || shortLabel(o); return k !== o ? `<span class="ql">${esc(o)}</span><span class="qs">${esc(k)}</span>` : esc(o); };
@@ -441,7 +480,7 @@ ${alt}
     const os = lp.ort_swap || {};
     const ortWrap = (html, t, form) => t && html.includes(esc(t)) ? html.replace(esc(t), `<span data-ort="${form}">${esc(t)}</span>`) : html;
     const h1o = ortWrap(h1, os.h1, 'in'), kicko = ortWrap(esc(lp.kick), os.kick, 'n');
-    const ortJs = (h1o !== h1 || kicko !== esc(lp.kick)) ? ORT_JS : '';
+    const ortJs = (h1o !== h1 || kicko !== esc(lp.kick)) ? (lp.raeumung === false ? ORT_JS_HECKE : ORT_JS) : '';
     // v3 (01.10., ads-check: 1 Formularstart auf 58 Klicks): Ab-Preise im Fold (Preis-Suchende, Sitelink #preise = 20 % der Klicks).
     // v7 (Owner 20.10. „oben“): Preis-Kacheln ÜBER dem Formular; Tippen auf eine Kachel wählt das Objekt vor (form_quickstart, data-via=preis).
     // Preise nur aus lp.preis.anker (keine Zahl doppelt pflegen), „inkl. MwSt.“ steht in der Zeile über den Kacheln.
@@ -467,24 +506,36 @@ ${alt}
     const kontaktSec = pos === 'nach-preis' ? `<section class="sec" id="kontakt"><div class="wrap"><div class="head"><h2>${esc(lp.kontakt_h2 || 'Kostenlose Besichtigung anfragen')}</h2></div><p class="hint" style="margin:-4px 0 18px;color:var(--muted)">${esc(txt(lp, 'kontakt_hint', 'Ein Schritt, keine Vorkasse, keine Verpflichtung. Der Festpreis für Räumung und Abtransport kommt nach der Besichtigung, Entsorgungsgebühren weisen wir nach Beleg aus.'))}</p>${form(lp, 'nach-preis', wa)}</div></section>` : '';
     // was_wir_tun {h, p, items:[{h,p}]} (optional, z. B. Allgemein-LP): Abschnitt direkt nach dem Hero. Gleiche Komponenten wie die Startseite (.sec/.head, .sec-lead, .vals/.v mit kursiver Nummer .vn),
     // Reveal-Klassen über rvIn(). Kein eigenes CSS.
-    const valsSec = (id, d, hDefault, alt = false) => d && Array.isArray(d.items) && d.items.length
-      ? `<section class="sec${alt ? ' section-alt' : ''}" id="${id}"><div class="wrap"><div class="head"><h2>${esc(d.h || hDefault)}</h2></div>${d.p ? `<p class="sec-lead">${esc(d.p)}</p>` : ''}${rvIn(`<div class="vals">${d.items.map((x, i) => `<div class="v rv${i ? ` d${i}` : ''}"><h3><span class="vn">${String(i + 1).padStart(2, '0')}</span>${esc(x.h)}</h3><p>${esc(x.p)}</p></div>`).join('')}</div>`)}</div></section>` : '';
+    const valsSec = (id, d, hDefault, alt = false, cta = '') => d && Array.isArray(d.items) && d.items.length
+      ? `<section class="sec${alt ? ' section-alt' : ''}" id="${id}"><div class="wrap"><div class="head"><h2>${esc(d.h || hDefault)}</h2></div>${d.p ? `<p class="sec-lead">${esc(d.p)}</p>` : ''}${rvIn(`<div class="vals">${d.items.map((x, i) => `<div class="v rv${i ? ` d${i}` : ''}"><h3><span class="vn">${String(i + 1).padStart(2, '0')}</span>${esc(x.h)}</h3><p>${esc(x.p)}</p></div>`).join('')}</div>`)}${cta}</div></section>` : '';
     const wwt = valsSec('was-wir-tun', lp.was_wir_tun, 'Was wir tun', lp.raeumung === false); // Hecke: Zonenwechsel paper → hell → paper (Referenz Entrümpelung)
     // preis_faktoren {h, p, items:[{h,p}]} (Kosten-LP, Umbau 11/2026): Einflussfaktoren auf den Preis, direkt nach dem Hero, nur Aussagen aus den bestehenden LPs, keine Beträge.
-    const pfk = valsSec('preisfaktoren', lp.preis_faktoren, 'Was den Preis bestimmt');
-    const galHtml = gallery(lp, H.key); // Hecke-Zonenfolge: Ablauf und Galerie wechseln hell/paper (Design-Review 06.11.)
+    // 24.12.2026 (LP-Analyse: nach dem Hero rund sechs Bildschirme ohne Weg zurück zum Formular): Hecken-LPs bekommen am Ende der Preisfaktoren einen Sprung zum Formular.
+    const pfk = valsSec('preisfaktoren', lp.preis_faktoren, 'Was den Preis bestimmt', false, lp.raeumung === false ? `<div class="cta-row lp-cta"><a class="btn btn-acc" href="#anfrage">${esc(lp.preis.cta || lp.cta)}</a></div>` : '');
+    // Hecke-CSS (LP_CSS, body:has(.lp-hecke)), 24.12.2026: Sandton #F1EEE4 der normalen Website für .section-alt (vorher --paper, 1,02:1 zu Creme), Nebentext --muted-d statt --muted
+    // (4,6–4,9:1 → ≥ 6,5:1), Preis-Kasten weiß, und die Kursiv-Nummern .vn sowie h2 em auf „Fraunces LP“ (sonst lud zusätzlich fraunces-italic-latin.woff2, 81 KB).
+    // Google-Prüfung 24.12.2026: Das Hero-Foto der Hecke-LPs liegt auf dem Handy unter dem ersten Bildschirm (Oberkante 1178–1310 px bei 844 px Höhe), lud aber mit
+    // fetchpriority=high (bis 447 KB) gegen CSS und Schriften. Hecke deshalb ohne fetchpriority, weiter ohne lazy (siehe H.shot im Template).
+    const galHtml = gallery(lp, H.key);
+    // Hecke-Zonenfolge (Owner 24.12.2026: „immer weiß, zu wenig Kontrast“, Ablauf soll wie auf der normalen Seite aussehen): nach dem dunklen Zusagen-Band
+    // wechseln die Abschnitte Sand/hell, beginnend mit dem Ablauf auf Sand (wie /heckenschnitt/). Fehlt ein Abschnitt (keine Fotos, Bewertungen aus), rückt die Folge nach.
+    // Gegenprüfung 24.12.2026 (R1): Die Folge zählt nur Abschnitte, die wirklich ausgegeben werden. bewertungen() liefert '' ohne Karten mit Text und Autor,
+    // kontaktSec gibt es nur bei form_pos 'nach-preis'. Sonst könnten zwei gleichfarbige Abschnitte aneinanderstoßen (Gate „Zonenfolge“ in accept-lp.mjs).
+    const bew = alt => !revOn ? '' : bewertungen({ items: revItems(lp), gr: grLive ? gr : null, h2: lp.testimonials_h2 || 'Was Kunden über uns sagen', em: lp.testimonials_h2_em || 'sagen', alt, cta: lp.raeumung === false ? `<div class="cta-row lp-cta"><a class="btn btn-acc" href="#anfrage">${esc(lp.cta)}</a></div>` : '' }, esc);
+    const zHecke = ['ablauf', galHtml && 'fotos', 'preise', bew(true) && 'bewertungen', kontaktSec && 'kontakt', 'fragen'].filter(Boolean);
+    const zAlt = id => zHecke.indexOf(id) % 2 === 0;
     const main = `<main id="top">
 <section class="phero lp-hero ${H.cls}${lp.raeumung === false ? ' lp-hecke' : ''}"${lp.lead_mobil ? ' data-lead-mobil' : ''}${lp.h1.length > 80 ? ' data-h1-lang' : ''}${h1Tail ? ' data-h1-tail' : ''}>${leaf('hleaf')}<div class="wrap grid"><div><span class="kick"><span class="dot"></span> ${kicko}</span>${trustZeile(lp.trust_zeile, esc)}<h1>${h1o}</h1><p class="lp-ort${String(lp.lead || '').includes(lowerFirst(lp.ort_satz || ORT_SATZ)) ? ' lp-ort-dup' : ''}">${esc(lp.ort_satz || ORT_SATZ)}</p><p class="lead">${esc(lp.lead)}</p>
 ${heroPreis}${heroForm || quick}${heroForm && revOn ? zitat(zitatOf(lp), esc) : ''}${lp.raeumung === false ? aktLp : ''}${aktHero}${heroCta}
-${punkte(lp.trust, esc)}${person}</div>${H.shot}</div></section>${ortJs}
+${punkte(lp.trust, esc)}${person}</div>${lp.raeumung === false ? H.shot.replace(/ fetchpriority="high"/g, '') : H.shot}</div></section>${ortJs}
 ${wwt}${pfk}
 ${lp.raeumung === false ? rvIn(zusagenBand(cp.zusagen_hecke, esc)) : rvIn(gstripFrom((lp.nutzen || []).map(x => ({ h: esc(x.h), p: esc(x.p) }))))}
-${lp.raeumung === false ? ablaufRow(lp, galHtml) : `<section class="sec${lp.raeumung === false && galHtml ? '' : ' section-alt'}"><div class="wrap"><div class="head"><h2>${esc(lp.abschnitt_ablauf || 'So läuft es ab')}</h2></div>${lp.ablauf_lead ? `<p class="sec-lead">${esc(lp.ablauf_lead)}</p>` : ''}${rvIn(timelineFrom((lp.ablauf || []).map(x => ({ when: x.when ? esc(x.when) : '', h: esc(x.h), p: esc(x.p) }))))}<div class="cta-row lp-cta"><a class="btn btn-acc" href="#anfrage">${esc(lp.cta)}</a></div></div></section>`}
+${lp.raeumung === false ? ablaufRow(lp, zAlt('ablauf')) : `<section class="sec${lp.raeumung === false && galHtml ? '' : ' section-alt'}"><div class="wrap"><div class="head"><h2>${esc(lp.abschnitt_ablauf || 'So läuft es ab')}</h2></div>${lp.ablauf_lead ? `<p class="sec-lead">${esc(lp.ablauf_lead)}</p>` : ''}${rvIn(timelineFrom((lp.ablauf || []).map(x => ({ when: x.when ? esc(x.when) : '', h: esc(x.h), p: esc(x.p) }))))}<div class="cta-row lp-cta"><a class="btn btn-acc" href="#anfrage">${esc(lp.cta)}</a></div></div></section>`}
 ${galHtml}
-<section class="sec" id="preise"><div class="wrap"><div class="head"><h2>${esc(lp.preis.h)}</h2></div><div class="lp-preis">${preisBlock(anker, anker && anker.note, { esc, escA }, { label: false })}${pz ? pz.liste : ''}${preisCta}${aktLp}${preisVerweis}${(pz && pz.liste.includes('lp-pbsp-p') ? [] : (lp.preis.p || [])).map(t => `<p>${esc(t)}</p>`).join('')}</div><div class="cta-row lp-cta"><a class="btn btn-acc" href="#anfrage">${esc(lp.preis.cta || lp.cta)}</a><a class="btn btn-line" href="${wa}">Foto per WhatsApp schicken</a></div><p class="hint">${esc(txt(lp, 'preis.cta_hint', 'Den Festpreis für Räumung und Abtransport nennen wir nach der kostenlosen Besichtigung, schriftlich.'))}</p></div></section>
-${!revOn ? '' : bewertungen({ items: revItems(lp), gr: grLive ? gr : null, h2: lp.testimonials_h2 || 'Was Kunden über uns sagen', em: lp.testimonials_h2_em || 'sagen' }, esc)}
-${kontaktSec}
-<section class="sec${lp.raeumung === false ? '' : ' section-alt'}" id="fragen"><div class="wrap"><div class="head"><h2>Häufige Fragen</h2></div><div class="faq">${(lp.faqs || []).map(f => `<details><summary>${esc(f.q)}<span class="pm" aria-hidden="true"></span></summary><p>${esc(f.a)}</p></details>`).join('')}</div></div></section>
+<section class="sec${lp.raeumung === false && zAlt('preise') ? ' section-alt' : ''}" id="preise"><div class="wrap"><div class="head"><h2>${esc(lp.preis.h)}</h2></div><div class="lp-preis">${preisBlock(anker, anker && anker.note, { esc, escA }, { label: false })}${pz ? pz.liste : ''}${preisCta}${aktLp}${preisVerweis}${(pz && pz.liste.includes('lp-pbsp-p') ? [] : (lp.preis.p || [])).map(t => `<p>${esc(t)}</p>`).join('')}</div><div class="cta-row lp-cta"><a class="btn btn-acc" href="#anfrage">${esc(lp.preis.cta || lp.cta)}</a><a class="btn btn-line" href="${wa}">Foto per WhatsApp schicken</a></div><p class="hint">${esc(txt(lp, 'preis.cta_hint', 'Den Festpreis für Räumung und Abtransport nennen wir nach der kostenlosen Besichtigung, schriftlich.'))}</p></div></section>
+${bew(lp.raeumung === false ? zAlt('bewertungen') : true)}
+${lp.raeumung === false && kontaktSec && zAlt('kontakt') ? kontaktSec.replace('<section class="sec" id="kontakt">', '<section class="sec section-alt" id="kontakt">') : kontaktSec}
+<section class="sec${(lp.raeumung === false ? zAlt('fragen') : true) ? ' section-alt' : ''}" id="fragen"><div class="wrap"><div class="head"><h2>Häufige Fragen</h2></div><div class="faq">${(lp.faqs || []).map(f => `<details><summary>${esc(f.q)}<span class="pm" aria-hidden="true"></span></summary><p>${esc(f.a)}</p></details>`).join('')}</div></div></section>
 <section class="zone-deep end"><div class="wrap"><h2>${esc(txt(lp, 'end_h2', 'Sie zeigen, wir räumen.'))}</h2><p>${esc(txt(lp, 'end_p', 'Kostenlose Besichtigung, schriftlicher Festpreis für Räumung und Abtransport, besenreine Übergabe – im Havelland, in Berlin-Spandau und Potsdam.'))}</p><div class="cta-row"><a class="btn btn-acc" href="#anfrage">${esc(lp.cta)}</a><a class="btn btn-line" href="tel:${tel}">☎ ${telDisp}</a></div></div></section>
 </main>`;
     const baJs = /class="ba[ "]/.test(main) ? LP_BA_JS : '';
