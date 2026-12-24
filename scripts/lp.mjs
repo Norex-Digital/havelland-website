@@ -32,6 +32,12 @@ const ORT_SATZ = 'Im Havelland, in Berlin-Spandau und Potsdam';
 const lowerFirst = t => String(t).charAt(0).toLowerCase() + String(t).slice(1);
 const ORT_PHRASE = lowerFirst(ORT_SATZ); // 'im Havelland, in Berlin-Spandau und Potsdam'
 const GEBIET = ['Falkensee', 'Dallgow-Döberitz', 'Brieselang', 'Schönwalde-Glien', 'Wustermark', 'Nauen', 'Ketzin/Havel', 'Rathenow', 'Premnitz', 'Berlin-Spandau', 'Potsdam'];
+// Hecke/Obstbaum (raeumung:false), Owner 24.12.2026: eigenes Servicegebiet ohne Rathenow/Premnitz (in der Hecke-Kampagne seit 13.12. ausgeschlossen, 45-Minuten-Regel),
+// dafür alle Zielorte der Hecke-Kampagne (Owner-Entscheid 30.11.; die Anzeigen setzen den Ort seit 24.12. per {LOCATION(City)} ein, die Seite muss ihn nennen).
+// Reihenfolge: Sitz zuerst, dann nach Klicks der Kampagne 07.11.–23.12. (Gleichstand: Impressionen). Berlin als Block (36 Klicks gesamt, je Bezirk nicht ausgewiesen),
+// Nauen ohne Einzelzahl direkt hinter Wustermark (gemeinsame PLZ 14641). Die Orte seit 30.11. haben nur 24 Tage Daten. Entrümpelungs-Seiten behalten GEBIET.
+const GEBIET_HECKE = ['Falkensee', 'Berlin-Spandau', 'Berlin-Charlottenburg-Wilmersdorf', 'Berlin-Steglitz-Zehlendorf', 'Potsdam', 'Wustermark', 'Nauen', 'Brieselang', 'Ketzin/Havel', 'Hennigsdorf', 'Werder (Havel)', 'Dallgow-Döberitz', 'Oberkrämer', 'Velten', 'Oranienburg', 'Hohen Neuendorf', 'Schönwalde-Glien', 'Kremmen', 'Birkenwerder'];
+if (GEBIET_HECKE.some(o => /Rathenow|Premnitz/.test(o)) || new Set(GEBIET_HECKE).size !== GEBIET_HECKE.length) throw new Error('GEBIET_HECKE: Rathenow/Premnitz oder doppelter Ort');
 export const ATTR_KEYS = ['gclid', 'wbraid', 'gbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']; // auch /kontakt/ (generate.mjs basis())
 // Kursiv-Schnitt (H1-Akzent wght 500; .gs .gn/.tli .tn/.ba-cap b wght 600): statt der variablen fraunces-italic-latin.woff2 (81 KB, gvar) zwei statische
 // Instanzen (fontTools instancer wght 500/opsz 48 bzw. wght 600/opsz 22, Latin-Subset ohne Hinting, je ~20 KB). Die @font-face in LP_CSS stehen hinter
@@ -373,7 +379,10 @@ export function buildLp(d) {
 
   // Fußzeile (Umbau 11/2026): Rechtsform + Gesellschafter im Wortlaut des Impressums (generate.mjs impressumBody: „Haus- & Gartenservice Havelland GbR“ / „Vertreten durch die Gesellschafter: …“), beides aus data/nap.json.
   const gesellschafter = esc((nap.gesellschafter_impressum || nap.gesellschafter || [nap.inhaber]).join(' und '));
-  const lpFooter = `<footer class="lp-foot"><div class="wrap"><p class="fnap">${esc(nap.name)} ${esc(nap.rechtsform || 'GbR')}</p><p>Vertreten durch die Gesellschafter: ${gesellschafter}.</p><p>${esc(nap.street || '')}, ${esc(nap.zip || '')} ${esc(nap.city)} · <a href="tel:${tel}">${telDisp}</a> · <a href="mailto:${esc(nap.email)}">${esc(nap.email)}</a></p><p>Servicegebiet: ${GEBIET.map(esc).join(' · ')}</p><div class="legal"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><button type="button" class="linklike" id="consent-reset">Cookie-Einstellungen</button><a href="/">Zur Website</a></div></div></footer>`;
+  const lpFooterVon = gebiet => `<footer class="lp-foot"><div class="wrap"><p class="fnap">${esc(nap.name)} ${esc(nap.rechtsform || 'GbR')}</p><p>Vertreten durch die Gesellschafter: ${gesellschafter}.</p><p>${esc(nap.street || '')}, ${esc(nap.zip || '')} ${esc(nap.city)} · <a href="tel:${tel}">${telDisp}</a> · <a href="mailto:${esc(nap.email)}">${esc(nap.email)}</a></p><p>Servicegebiet: ${gebiet.map(esc).join(' · ')}</p><div class="legal"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><button type="button" class="linklike" id="consent-reset">Cookie-Einstellungen</button><a href="/">Zur Website</a></div></div></footer>`;
+  const lpFooter = lpFooterVon(GEBIET), lpFooterHecke = lpFooterVon(GEBIET_HECKE);
+  const dankeHecke = new Set(cp.lps.filter(l => l.raeumung === false).map(l => l.danke_slug || 'danke'));
+  for (const l of cp.lps) if (l.raeumung !== false && dankeHecke.has(l.danke_slug || 'danke')) throw new Error(`lp ${l.slug}: teilt sich die Danke-Seite mit einer Hecke-Seite (die Fußzeile „Servicegebiet“ wäre für eine der beiden falsch)`);
 
   // Vorher/Nachher-Slider aus components.mjs (WebP-768: baSlider setzt <img src>, kein <picture>; WebP statt JPG spart ~120 KB je Paar — Perf-Messung 14.09.; Hochformat 864/1036 = .ba-Aspect).
   // Der Alt-Suffix der Komponente ist heckenspezifisch („nach dem Schnitt") → für Räumungen ersetzt.
@@ -540,7 +549,7 @@ ${lp.raeumung === false && kontaktSec && zAlt('kontakt') ? kontaktSec.replace('<
 </main>`;
     const baJs = /class="ba[ "]/.test(main) ? LP_BA_JS : '';
     const html = head(lp.title, lp.meta, url, orgSchema(), { noindex: true, extraHead: FONT_PRELOAD + LP_CSS + (lp.raeumung === false ? HECKE_CSS : '') + lpAttribJS(consentKey) })
-      + lpHeader('/') + main + lpFooter + lpScta(lp.wa_text || 'Hallo, ich hätte gern eine kostenlose Besichtigung.') + SCTA_WAIT_JS
+      + lpHeader('/') + main + (lp.raeumung === false ? lpFooterHecke : lpFooter) + lpScta(lp.wa_text || 'Hallo, ich hätte gern eine kostenlose Besichtigung.') + SCTA_WAIT_JS
       + CONSENT_BANNER + BANNER_ABSTAND_JS + TRACK_EVENTS + lpFormJS(lp.slug, dankeOf(lp), consentKey, txt(lp, 'msg_objekt', 'Bitte wählen Sie aus, was geräumt werden soll.')) + resetJS + baJs + (lp.raeumung === false ? HECKE_JS : '') + (AKTION_JS || (lpAkt ? AKTION_SCRIPT : '')) + '</body></html>';
     write(url, html);
     n++;
@@ -567,7 +576,7 @@ ${lp.raeumung === false && kontaktSec && zAlt('kontakt') ? kontaktSec.replace('<
     const main = `<main class="lp-danke"><section class="phero lp-hero lp-hero-text">${leaf('hleaf')}<div class="wrap grid"><div><span class="kick"><span class="dot"></span> Anfrage eingegangen</span><h1>${dkH1}</h1><p class="lead">${esc(dk.lead || '').replace('{tel}', telDisp)}</p></div></div></section>
 <section class="sec"><div class="wrap"><div class="head"><h2>So geht es weiter</h2></div>${rvIn(timelineFrom(dkSteps))}<p class="hint" style="margin-top:24px;color:var(--muted)">${esc(dk.eilig || '')}</p><div class="cta-row lp-cta"><a class="btn btn-acc" href="tel:${tel}">☎ ${telDisp}</a><a class="btn btn-line" href="${waHref(dkWa)}">Foto per WhatsApp nachschicken</a></div></div></section></main>`;
     write(dUrl, head(dk.title_voll || `${dk.title || 'Danke'} – Havelland`, dk.meta || 'Ihre Anfrage ist beim Haus- & Gartenservice Havelland eingegangen. Wir melden uns noch am selben Werktag.', dUrl, orgSchema(), { noindex: true, extraHead: FONT_PRELOAD + LP_CSS })
-      + lpHeader('/') + main + lpFooter + lpScta(dkWa)
+      + lpHeader('/') + main + (dankeHecke.has(dsl) ? lpFooterHecke : lpFooter) + lpScta(dkWa)
       + CONSENT_BANNER + BANNER_ABSTAND_JS + TRACK_EVENTS + DANKE_JS + resetJS + '</body></html>');
     n++;
   }

@@ -105,6 +105,10 @@ for (const [rel, label, o] of LPS) page(rel, label, h => {
   // --- Grund-Checks (aus accept.mjs übernommen)
   check(id, 'phero>=1', classCount(h, 'phero') >= 1);
   check(id, 'tl>=1', classCount(h, 'tl') >= 1);
+  // --- Fußzeile Servicegebiet (24.12.2026): Hecke/Obstbaum und danke-hecke ohne Rathenow/Premnitz, mit den Zielorten der Hecke-Kampagne; Räumungs-Seiten behalten ihre Liste
+  { const sg = (h.match(/<p>Servicegebiet: ([^<]*)<\/p>/) || [])[1] || '';
+    if (o.hecke) check(id, 'Fußzeile: Servicegebiet Hecke (ohne Rathenow/Premnitz, mit den Zielorten der Hecke-Kampagne)', sg.startsWith('Falkensee · ') && !/Rathenow|Premnitz/.test(sg) && ['Potsdam', 'Berlin-Spandau', 'Berlin-Charlottenburg-Wilmersdorf', 'Berlin-Steglitz-Zehlendorf', 'Werder (Havel)', 'Hennigsdorf', 'Velten', 'Oberkrämer', 'Hohen Neuendorf', 'Oranienburg', 'Birkenwerder', 'Kremmen'].every(x => sg.split(' · ').includes(x)));
+    else check(id, 'Fußzeile: Servicegebiet Räumung unverändert (mit Rathenow und Premnitz)', sg.split(' · ').includes('Rathenow') && sg.split(' · ').includes('Premnitz')); }
   if (o.reviews) check(id, `review-card>=${o.reviewsMin || 2}`, classCount(h, 'review-card') >= (o.reviewsMin || 2));
   // --- Bewertungen (v7): Karten = Auswahl aus lp.json (bewertungen_lp bzw. Standard), erste hervorgehoben, Kopf-Zahl aus data/proof.json
   if (o.reviews) {
