@@ -304,6 +304,31 @@ page('heckenschnitt-falkensee/index.html', 'ORTSSEITE heckenschnitt-falkensee', 
   check('hs-falkensee', 'faq', classCount(h, 'faq') >= 1);
 });
 
+// ---- AB-PREIS auf allen Heckenschnitt- und Heckenentfernung-Ortsseiten (28.12.2026, Owner Maurice) ----
+// Jede Ortsseite der beiden Familien trägt genau eine Preiszeile im Hero: Betrag aus data/copy/lp.json (preis.ab), brutto mit „inkl. MwSt.“ (§ 3 PAngV).
+// Vorher stand der Preis nur in einer rotierenden FAQ und fehlte auf 19 von 28 Seiten.
+{
+  P('AB-PREIS Ortsseiten Heckenschnitt + Heckenentfernung');
+  const lps = JSON.parse(fs.readFileSync('data/copy/lp.json', 'utf8')).lps;
+  for (const fam of ['heckenschnitt', 'heckenentfernung']) {
+    const ab = ((lps.find(l => l.slug === fam) || {}).preis || {}).ab || {};
+    const soll = `<b>${ab.t} ab ${Number(ab.preis).toLocaleString('de-DE')}\u00a0€</b> inkl.&nbsp;MwSt.`;
+    const dirs = fs.readdirSync('website').filter(d => d.startsWith(fam + '-') && fs.existsSync(`website/${d}/index.html`));
+    const ohne = [], falsch = [];
+    for (const d of dirs) {
+      const hero = (read(`${d}/index.html`).match(/<section class="phero[\s\S]*?<\/section>/) || [''])[0];
+      const n = classCount(hero, 'ort-preis');
+      if (n !== 1) ohne.push(d); else if (!has(hero, soll) || /zzgl|pro Meter|je Meter|\/\s?m\b/.test((hero.match(/<p class="ort-preis[\s\S]*?<\/p>/) || [''])[0])) falsch.push(d);
+    }
+    check('ab-preis', `${fam}: ${dirs.length} Ortsseiten gefunden (mindestens 6)`, dirs.length >= 6);
+    check('ab-preis', `${fam}: Preiszeile genau einmal im Hero jeder Ortsseite` + (ohne.length ? ' (fehlt/doppelt: ' + ohne.slice(0, 6).join(', ') + ')' : ''), ohne.length === 0);
+    check('ab-preis', `${fam}: „${ab.t} ab ${ab.preis} €“ brutto mit „inkl. MwSt.“, kein Meterpreis` + (falsch.length ? ' (' + falsch.slice(0, 6).join(', ') + ')' : ''), falsch.length === 0);
+  }
+  // Gegenprobe: andere Leistungsfamilien bekommen keine Preiszeile (dort gibt es keinen Owner-Ab-Preis für Ortsseiten).
+  const fremd = fs.readdirSync('website').filter(d => !/^(heckenschnitt|heckenentfernung)-/.test(d) && fs.existsSync(`website/${d}/index.html`) && classCount(read(`${d}/index.html`), 'ort-preis') > 0);
+  check('ab-preis', 'keine Preiszeile außerhalb der beiden Familien' + (fremd.length ? ' (' + fremd.slice(0, 6).join(', ') + ')' : ''), fremd.length === 0);
+}
+
 // ---- ORTSSEITE gartenpflege-falkensee ----
 page('gartenpflege-falkensee/index.html', 'ORTSSEITE gartenpflege-falkensee', h => {
   check('gp-falkensee', 'gstrip', classCount(h, 'gstrip') >= 1);

@@ -431,6 +431,9 @@ a.ortbtn:hover{text-decoration:underline;text-underline-offset:3px}
 .gebiet-note{margin-top:28px;color:var(--muted-d);font-size:16px;max-width:38em}
 /* Trust-Zeile im Hub-Hero (Audit 2026-08): sichtbarer Rating-Text, Link auf /bewertungen/ — kein Schema */
 .hub-trust{margin:14px 0 0;font-size:16px;color:var(--muted-d)}
+/* 28.12.2026: Ab-Preis-Zeile im Hero der Heckenschnitt- und Heckenentfernung-Ortsseiten (generate.mjs ortPreis). Ruhige Textzeile, kein Kasten. */
+.ort-preis{margin:14px 0 0;font-size:16px;line-height:1.5;color:var(--muted-d);text-wrap:pretty}
+.ort-preis b{color:var(--green-d);font-weight:700}
 .hub-trust a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--accent)}
 .hub-trust a:hover{color:var(--green)}
 .grating{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 22px}
@@ -1345,6 +1348,7 @@ footer:not(.lp-foot) h4{color:var(--ink);font-weight:500}
   body.hecke .phero:not(.lp-hero) .grid>div:first-child>.kick{order:1}
   body.hecke .phero:not(.lp-hero) .grid>div:first-child>h1{order:2}
   body.hecke .phero:not(.lp-hero) .grid>div:first-child>.cta-row{order:3;margin-top:18px}
+  body.hecke .phero:not(.lp-hero) .grid>div:first-child>.ort-preis{order:3}
   body.hecke .phero:not(.lp-hero) .grid>div:first-child>.lead{order:4;margin:18px 0 0}
   body.hecke .phero:not(.lp-hero) .grid>div:first-child>.hub-trust{order:5}
 }

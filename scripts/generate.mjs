@@ -24,6 +24,21 @@ const loc = J('locations.json'); const orte = loc.orte; const ortsteileVon = loc
 const nap = J('nap.json'); const config = J('config.json'); const proof = J('proof.json');
 const reviews = (() => { try { return J('reviews.json'); } catch { return { enabled: false }; } })();
 const DOMAIN = config.domain.replace(/\/$/, '');
+// 28.12.2026 (Owner Maurice, „fix das mit den Ab-Preisen“): Ab-Preis als feste Zeile im Hero JEDER Heckenschnitt- und Heckenentfernung-Ortsseite.
+// Vorher stand er nur in einer Hub-FAQ, die der Generator reihum auf die Ortsseiten verteilt: 15 von 22 Heckenschnitt- und 4 von 6
+// Heckenentfernung-Ortsseiten zeigten keinen Preis. Betrag, Bezeichnung und Erklärsatz kommen aus preis.ab der gleichnamigen Anzeigen-Seite
+// (data/copy/lp.json, Owner-Werte 30.11. und 24.12.2026), damit der Preis nur an einer Stelle gepflegt wird. Fehlt der Wert, bricht der Bau ab.
+const ORT_PREIS_SVCS = ['heckenschnitt', 'heckenentfernung'];
+const ortPreis = (() => {
+  const lps = ((CP('lp.json') || {}).lps) || [];
+  const m = {};
+  for (const sl of ORT_PREIS_SVCS) {
+    const ab = ((lps.find(l => l.slug === sl) || {}).preis || {}).ab;
+    if (!ab || !Number.isInteger(ab.preis) || ab.preis <= 0 || !ab.t || !ab.satz) throw new Error(`ortPreis: preis.ab (t, preis, satz) fehlt für "${sl}" in data/copy/lp.json`);
+    m[sl] = ab;
+  }
+  return m;
+})();
 const FULL = !!process.env.FULL;
 
 // ---------- Analytics-Gerüst (GA4/GTM + Consent Mode v2) — rendert NUR bei echter GTM-ID ----------
@@ -895,6 +910,10 @@ function ortsseite(s, o) {
     'baumstumpf-entfernen': { h2: 'Ganze Hecke weg statt einzelner Stumpf?', p: `Wenn nicht nur ein Stumpf stört, sondern eine komplette Hecke verschwinden soll, übernehmen wir auch das: Rückschnitt, Rodung samt Wurzel und Entsorgung — im gesetzlichen Fenster vom 1. Oktober bis 28. Februar.`, href: '/heckenentfernung/', a: 'Mehr zur Heckenentfernung im Havelland' }
   };
   const cx = ORT_CROSS[s.slug];
+  // 28.12.2026: Ab-Preis-Zeile (siehe ortPreis oben). Steht im Hero unter den Buttons und damit außerhalb des prose+faq-Blocks,
+  // den der NearDup-Check misst (Stand 39 %, Grenze 40 %). Brutto mit „inkl. MwSt.“ (§ 3 PAngV), kein Meterpreis.
+  const op = ortPreis[s.slug];
+  const ortPreisZeile = op ? `<p class="ort-preis rv in d3"><b>${esc(op.t)} ab ${op.preis.toLocaleString('de-DE')}\u00a0€</b> inkl.&nbsp;MwSt. ${esc(op.satz)}</p>` : '';
   // 09.11.2026 (Owner, Screenshot Potsdam): bespoke Seiten ohne eigene `faelle` können die Kundenstimmen direkt nach dem Kontakt-Band zeigen (tief.kundenstimmen_nach_cta) — sonst stoßen das beige Band und der beige Querverweis aneinander. Zonenfolge dann wie Falkensee: Band beige, Stimmen weiß, Querverweis beige.
   const ksFrueh = !!(tief && tief.kundenstimmen_nach_cta);
   const ksOrt = kundenstimmen(s.slug, url);
@@ -907,7 +926,7 @@ function ortsseite(s, o) {
   const nachbarSection = `<section class="sec section-alt"><div class="wrap"><div class="head"><h2 class="serif rv">${esc(s.name)} in der Nähe</h2></div><div class="cards rv">${nahCards.map(n=>`<a class="card" href="/${s.slug}-${n.slug}/"><h3>${esc(s.name)} ${esc(n.name)}</h3><span class="go">Mehr →</span></a>`).join('')}${ortsHubSlugs.has(o.slug)?`<a class="card" href="/standorte/${o.slug}/"><h3>Alle Leistungen in ${esc(o.name)}</h3><span class="go">Zum Ort →</span></a>`:`<a class="card" href="/${s.slug}/"><h3>Mehr zu ${esc(s.name)}</h3><span class="go">Zur Leistung →</span></a>`}</div></div></section>${querSection}`;
   // 06.11.2026 (Owner Maurice, Heckenschnitt Falkensee): `tief.media: false` in ortsseiten.json lässt das generische Regions-Bild (media-band) der Ortsseite weg — kein passendes echtes Foto, kein KI-Bild als Ersatz (havelland-design Prinzip 4).
   const main = `<div class="wrap breadcrumb"><a href="/">Start</a><span class="sep">›</span><a href="/${s.slug}/">${esc(s.name)}</a><span class="sep">›</span>${esc(o.name)}</div>
-<section class="phero">${leaf('hleaf')}<div class="wrap grid"><div><span class="kick rv in" style="color:var(--green)">${esc(o.name)}${o.plz?` · ${esc(o.plz)}`:''}</span><h1 class="rv in d1">${esc(s.name)} <em>in ${esc(o.name)}</em></h1><p class="lead rv in d2">${esc(lead)}</p><div class="cta-row rv in d3">${ctaPrim((isB2Bonly(s.segment) || (isB2Bonly(o.typ) && !s.seiten_orte && !(s.orte_extra || []).includes(o.slug))) ? CTA_ANGEBOT : 'Kostenlose Besichtigung anfragen')}<a class="btn btn-line" href="${waHref(`Hallo, ich brauche ${s.name} in ${o.name}.`)}">WhatsApp</a></div></div>
+<section class="phero">${leaf('hleaf')}<div class="wrap grid"><div><span class="kick rv in" style="color:var(--green)">${esc(o.name)}${o.plz?` · ${esc(o.plz)}`:''}</span><h1 class="rv in d1">${esc(s.name)} <em>in ${esc(o.name)}</em></h1><p class="lead rv in d2">${esc(lead)}</p><div class="cta-row rv in d3">${ctaPrim((isB2Bonly(s.segment) || (isB2Bonly(o.typ) && !s.seiten_orte && !(s.orte_extra || []).includes(o.slug))) ? CTA_ANGEBOT : 'Kostenlose Besichtigung anfragen')}<a class="btn btn-line" href="${waHref(`Hallo, ich brauche ${s.name} in ${o.name}.`)}">WhatsApp</a></div>${ortPreisZeile}</div>
 <div class="shot rv in d2">${heroShotO}</div></div></section>
 ${gstripFor(s)}
 <section class="sec"><div class="wrap"><div class="prose wide rv"><h2>${esc(s.name)} in ${esc(o.name)} — zuverlässig &amp; lokal</h2>${hook}${rahmen}${sektionen?`<h3>Was dazugehört</h3><ul>${sektionen}</ul>`:''}${ortsteile}<h3>${s.partner_modell ? 'Ein Ansprechpartner, ein koordinierter Ablauf' : 'Festpreis &amp; Foto-Nachweis'}</h3>${trust}${ortRatLink}</div></div></section>
