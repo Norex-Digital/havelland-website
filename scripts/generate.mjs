@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 const ASSET_VER = crypto.createHash('md5').update(fs.readFileSync('assets/css/site.css')).update(fs.readFileSync('assets/js/site.js')).digest('hex').slice(0, 8);
 // Gelockte Voll-Print-Komponenten (Klassen-Hooks 1:1 aus den Previews) — pro Seitentyp verdrahtet.
 import {
-  baSlider, garantienStrip, schnittkalender, heckenKompass, jahreszeiten, echtProjekt,
+  baSlider, baSliderPic, ergebnisKarussell, TL_HOME_ITEMS, GEBIET_REGIONEN, garantienStrip, schnittkalender, heckenKompass, jahreszeiten, echtProjekt,
   karussell, archivGrid, whatsappFlow, auftragsTimeline, uspBand, faqFilter, gebietskarte,
   trustBadges, fristband, aeoKapsel, beweisMechanik, saisonTeaser, clusterKacheln, faelleBlock, tiefBlock,
   leistungsListe, vorteileBlock, passtBlock, orteBlock, soLaeufts, galabauKarten, ergebnisPaare,
@@ -280,14 +280,17 @@ function letzteEinsaetze(altSec = false) {
     karte('arbeit/echt-hecke-thuja-paar-2026-11', 'Thuja, wieder eine gerade Wand.', 'Einsatz im November 2026. Vorher Beulen und Lücken, nachher gerade Kanten. Wir haben den Grünschnitt abgefahren und die Fläche davor freigeblasen.', 'Thuja-Hecke vor und nach dem Formschnitt, vorher mit Beulen und Lücken, nachher als gerade Wand', ' d1') +
     `</div></div></section>`;
 }
-function pic(slug, { cls = '', alt = '', sizes = '100vw', lcp = false, eager = false, decorative = false } = {}) {
+// media (28.12.2026): Bild lädt nur, wenn die Bedingung passt (z. B. Hero-Paar der Startseite erst ab 901 px). Alle <source> tragen media, das <img> selbst zeigt ein 1×1-GIF (Data-URI, kein Request).
+const PX1 = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+function pic(slug, { cls = '', alt = '', sizes = '100vw', lcp = false, eager = false, decorative = false, media = '' } = {}) {
   const m = IMG[slug];
   if (!m) return '';
   const ss = ext => m.widths.map(w => `/assets/img/${slug}-${w}.${ext} ${w}w`).join(', ');
-  const sources = (m.avif ? `<source type="image/avif" srcset="${ss('avif')}" sizes="${sizes}">` : '') + `<source type="image/webp" srcset="${ss('webp')}" sizes="${sizes}">`;
+  const md = media ? ` media="${media}"` : '';
+  const sources = (m.avif ? `<source${md} type="image/avif" srcset="${ss('avif')}" sizes="${sizes}">` : '') + `<source${md} type="image/webp" srcset="${ss('webp')}" sizes="${sizes}">` + (media ? `<source${md} srcset="/assets/img/${slug}-${m.fb_w}.${m.fb_ext}">` : '');
   const aAttr = decorative ? 'alt="" role="presentation"' : `alt="${esc(alt)}"`;
   const lAttr = lcp ? 'fetchpriority="high" decoding="async"' : eager ? 'decoding="async"' : 'loading="lazy" decoding="async"';   // eager: sichtbar im ersten Bildschirm, nicht lazy (kein fetchpriority)
-  return `<picture style="display:contents">${sources}<img${cls ? ` class="${cls}"` : ''} src="/assets/img/${slug}-${m.fb_w}.${m.fb_ext}" width="${m.w}" height="${m.h}" ${aAttr} ${lAttr}></picture>`;
+  return `<picture style="display:contents">${sources}<img${cls ? ` class="${cls}"` : ''} src="${media ? PX1 : `/assets/img/${slug}-${m.fb_w}.${m.fb_ext}`}" width="${m.w}" height="${m.h}" ${aAttr} ${lAttr}></picture>`;
 }
 const imgAbs = slug => { const m = IMG[slug]; return m ? `${DOMAIN}/assets/img/${slug}-${m.fb_w}.${m.fb_ext}` : ''; };
 // Service -> Hero-Slug (Renovierung: Maler-Bild tabu -> neutraler Fassaden-Fallback)
@@ -367,12 +370,16 @@ function head(title, desc, canonical, schemaGraph, opts = {}) {
 const PHONE_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`;
 // Leistungs-Dropdown (20.10.): Desktop = Panel bei Hover/Fokus (CSS .nav-dd), Mobil = aufklappbare Gruppe (<details>) im Burger-Menü. Quelle: LEISTUNGEN_KATEGORIEN.
 const navDdPanel = `<div class="nav-dd-panel">${LEISTUNGEN_KATEGORIEN.map(k => `<div class="nav-dd-col"><a class="nav-dd-h" href="${k.href}">${esc(k.label)}</a>${katKern(k).map(it => `<a href="${it.href}">${esc(it.label)}</a>`).join('')}<a class="nav-dd-more" href="${k.href}">Alle →</a></div>`).join('')}<a class="nav-dd-all" href="/leistungen/">Alle Leistungen im Überblick →</a></div>`;
-const mnavLeistungen = `<details class="mnav-dd"><summary>Leistungen</summary>${LEISTUNGEN_KATEGORIEN.map(k => `<details class="mnav-grp"><summary>${esc(k.label)}</summary>${katKern(k).map(it => `<a href="${it.href}">${esc(it.label)}</a>`).join('')}<a class="mnav-grp-h" href="${k.href}">Alle: ${esc(k.label)} →</a></details>`).join('')}<a class="mnav-grp-h" href="/leistungen/">Alle Leistungen →</a></details>`;
+// Mobil-Menü (28.12.2026, Owner „Leistungen sofort offen“): alle Bereiche mit ihren Kernleistungen stehen beim Öffnen sichtbar da, zweispaltig, ohne Aufklapper.
+// Vorher: <details> → <details> → Link = 4 Tipper bis zur Leistung, jetzt 2. Gleiche 27 Links wie vorher (5 Bereichsköpfe, 21 Leistungen, „Alle Leistungen“).
+const mnavLeistungen = `<div class="nv" role="group" aria-label="Leistungen">${LEISTUNGEN_KATEGORIEN.map(k => `<div class="nv-g"><a class="nv-h" href="${k.href}">${esc(k.label)}<span aria-hidden="true">→</span></a><div class="nv-l">${katKern(k).map(it => `<a href="${it.href}">${esc(it.label)}</a>`).join('')}</div></div>`).join('')}<a class="nv-all" href="/leistungen/">Alle Leistungen →</a></div>`;
+// NAV_CSS steht eingebettet im Header und NICHT in assets/css/site.css: site.css bestimmt ASSET_VER, das auch jede /lp/-Seite trägt (Ads-Messfenster, /lp/ bleibt byte-gleich).
+const NAV_CSS = `<style>@media(max-width:1180px){.navmenu{padding-top:8px;gap:0;visibility:hidden;transition:transform .28s var(--ease),visibility 0s .28s}.nvt:checked~.navmenu{visibility:visible;transition:transform .28s var(--ease)}.navmenu .nv{border-bottom:1px solid var(--hair)}.navmenu .nv-g{padding:4px 0 10px;border-bottom:1px solid var(--hair)}.navmenu .nv a{border-bottom:0;border-radius:8px}.navmenu .nv .nv-h{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 2px;font-size:14.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}.navmenu .nv .nv-h span{font-size:17px;letter-spacing:0;color:var(--muted)}.navmenu .nv-l{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.navmenu .nv .nv-l a{display:flex;align-items:center;min-height:44px;padding:4px 2px;font-size:16px;font-weight:600;line-height:1.25;color:var(--ink)}.navmenu .nv .nv-all{display:flex;align-items:center;min-height:50px;padding:0 2px;font-size:16.5px;font-weight:700;color:var(--green-d)}.navmenu .nv a:active{background:rgba(32,88,64,.08)}.navmenu .nv-2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;border-bottom:1px solid var(--hair)}.navmenu .nv-2 a{display:flex;align-items:center;min-height:52px;padding:0 2px;font-size:18px;white-space:nowrap;border-bottom:0}.navmenu .mnav-dd>summary{min-height:52px;padding:0 2px;font-size:18px}}@media(max-width:359px){.navmenu .nv-l,.navmenu .nv-2{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.navmenu,.nvt:checked~.navmenu{transition:none}}</style>`;
 // Menü „Für Gewerbe“ (Paket 3b): Desktop = kleines Dropdown (CSS .nav-dd), Mobil = aufklappbare Gruppe wie „Leistungen“.
 const gwDdLinks = Object.values(ZG).map(z => `<a href="${z.url}">${esc(z.nav)}</a>`).join('');
 const navGewerbe = `<div class="nav-dd nav-dd-sm"><a href="/gewerbe/" aria-haspopup="true">Für Gewerbe</a><div class="nav-dd-panel"><div class="nav-dd-col">${gwDdLinks}</div><a class="nav-dd-all" href="/gewerbe/">Alles für Gewerbe →</a></div></div>`;
 const mnavGewerbe = `<details class="mnav-dd"><summary>Für Gewerbe</summary>${gwDdLinks}<a class="mnav-grp-h" href="/gewerbe/">Alles für Gewerbe →</a></details>`;
-const header = `<header><div class="wrap nav"><a class="logo" href="/"><picture style="display:contents"><source type="image/webp" srcset="/assets/img/logo-176.webp"><img src="/assets/img/logo-176.png" alt="${esc(nap.name)}" width="176" height="176"></picture></a><nav class="links nav-links" aria-label="Hauptnavigation"><div class="nav-dd"><a href="/leistungen/" aria-haspopup="true">Leistungen</a>${navDdPanel}</div><a href="/standorte/">Standorte</a><a href="/ratgeber/">Ratgeber</a>${navGewerbe}<a href="/ueber-uns/">Über uns</a><a href="/kontakt/">Kontakt</a></nav><a class="callpill" href="tel:${tel}">${PHONE_SVG}<span class="num">${esc(nap.phone_display)}</span></a><a class="cta nav-cta" href="/kontakt/">Kostenlose Besichtigung</a><input type="checkbox" id="nvt" class="nvt" aria-label="Menü öffnen und schließen"><label for="nvt" class="hamb" aria-hidden="true"><span></span><span></span><span></span></label><nav class="navmenu mnav" aria-label="Hauptmenü">${mnavLeistungen}<a href="/standorte/">Standorte</a><a href="/ratgeber/">Ratgeber</a><a href="/ueber-uns/">Über uns</a><a href="/bewertungen/">Bewertungen</a>${mnavGewerbe}<a href="/kontakt/">Kontakt</a><a href="tel:${tel}">☎ ${esc(nap.phone_display)}</a><a class="btn btn-acc" href="/kontakt/">Kostenlose Besichtigung</a></nav></div><div class="progress" id="progress" aria-hidden="true"></div></header>`;
+const header = `<header><div class="wrap nav"><a class="logo" href="/"><picture style="display:contents"><source type="image/webp" srcset="/assets/img/logo-176.webp"><img src="/assets/img/logo-176.png" alt="${esc(nap.name)}" width="176" height="176"></picture></a><nav class="links nav-links" aria-label="Hauptnavigation"><div class="nav-dd"><a href="/leistungen/" aria-haspopup="true">Leistungen</a>${navDdPanel}</div><a href="/standorte/">Standorte</a><a href="/ratgeber/">Ratgeber</a>${navGewerbe}<a href="/ueber-uns/">Über uns</a><a href="/kontakt/">Kontakt</a></nav><a class="callpill" href="tel:${tel}">${PHONE_SVG}<span class="num">${esc(nap.phone_display)}</span></a><a class="cta nav-cta" href="/kontakt/">Kostenlose Besichtigung</a><input type="checkbox" id="nvt" class="nvt" aria-label="Menü öffnen und schließen"><label for="nvt" class="hamb" aria-hidden="true"><span></span><span></span><span></span></label>${NAV_CSS}<nav class="navmenu mnav" aria-label="Hauptmenü">${mnavLeistungen}<div class="nv-2"><a href="/standorte/">Standorte</a><a href="/ratgeber/">Ratgeber</a><a href="/ueber-uns/">Über uns</a><a href="/bewertungen/">Bewertungen</a></div>${mnavGewerbe}<div class="nv-2"><a href="/kontakt/">Kontakt</a><a href="tel:${tel}">☎ ${esc(nap.phone_display)}</a></div><a class="btn btn-acc" href="/kontakt/">Kostenlose Besichtigung</a></nav></div><div class="progress" id="progress" aria-hidden="true"></div></header>`;
 const WA_SVG = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.16c-.25.69-1.45 1.32-1.99 1.36-.53.05-.53.42-3.34-.7-2.81-1.12-4.6-3.98-4.74-4.16-.14-.19-1.13-1.5-1.13-2.86 0-1.36.71-2.03.97-2.31.25-.28.55-.35.74-.35.18 0 .37 0 .53.01.17.01.4-.06.62.48.25.6.83 2.07.9 2.22.07.14.12.31.02.5-.09.18-.14.3-.28.46-.14.16-.29.36-.42.48-.14.14-.28.28-.12.55.16.28.71 1.18 1.53 1.91 1.06.94 1.95 1.24 2.23 1.38.28.14.44.12.6-.07.18-.21.69-.81.88-1.09.18-.28.37-.23.62-.14.25.09 1.6.76 1.87.9.28.14.46.21.53.32.07.12.07.66-.18 1.35Z"/></svg>`;
 const sctaBar = waText => `<nav class="scta" aria-label="Schnellkontakt"><a class="call" href="tel:${tel}">☎ Anrufen</a><a class="wa" href="${waHref(waText)}">WhatsApp</a></nav><a class="wa-fab" href="${waHref(waText)}" aria-label="WhatsApp schreiben" title="WhatsApp schreiben">${WA_SVG}</a>`;   // wa-fab (Owner 18.09.): runder WhatsApp-Button mit Logo wie im Vor-Phase-3-Build (gbr-firma/websites/havelland/website/deploy-preview), Desktop-Pendant zur mobilen Sticky-Bar
 const SCTA_DEFAULT = sctaBar('Hallo, ich hätte gern eine kostenlose Besichtigung.');
@@ -455,8 +462,8 @@ const trustLine = (() => {
 // Ortsseite bis zu 3 Karten: erst die zur Leistung getaggten (services), dann allgemeine; Rotation je URL (seedOf), damit Nachbarorte
 // verschiedene Stimmen zeigen. Kein Ortsbezug behauptet, KEIN aggregateRating-Schema (Google-Policy: self-serving), Zahl/Rating aus proof.json.
 // KUNDENSTIMMEN_SKIP: Startseite und Mess-/Freeze-Seiten bis 20.11.2026 sowie die Seiten des parallelen Branches feat/heckenschnitt-falkensee-2026-11-07
-// (dort eigene Kundenstimmen). Nach dem 20.11. bzw. dem Merge die Einträge entfernen.
-const KUNDENSTIMMEN_SKIP = new Set(['/', '/entruempelung/', '/entruempelung-falkensee/', '/haushaltsaufloesung-falkensee/', '/heckenschnitt/', '/heckenschnitt-falkensee/']);
+// (dort eigene Kundenstimmen). Nach dem 20.11. bzw. dem Merge die Einträge entfernen. 28.12.2026 (Owner): Startseite zeigt drei Stimmen, '/' entfernt.
+const KUNDENSTIMMEN_SKIP = new Set(['/entruempelung/', '/entruempelung-falkensee/', '/haushaltsaufloesung-falkensee/', '/heckenschnitt/', '/heckenschnitt-falkensee/']);
 const GBP_VIEW = (reviews.place_id && !/TBD|XXXX|null/i.test(String(reviews.place_id))) ? `https://search.google.com/local/reviews?placeid=${reviews.place_id}` : `https://www.google.com/search?q=${encodeURIComponent(nap.name + ' ' + nap.city)}`;
 const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 const fmtMonat = d => { const m = /^(\d{4})-(\d{2})/.exec(d || ''); return m ? `${MONATE[+m[2] - 1]} ${m[1]}` : ''; };
@@ -515,6 +522,62 @@ function write(url, html) {
 }
 
 // ---------- HOME ----------
+// HOME_CSS (28.12.2026): nur auf der Startseite, eingebettet statt in site.css (ASSET_VER und damit /lp/ bleiben unverändert).
+// Am Handy (≤ 760 px): Hero ohne Bild, Leistungen als nummerierte Zeilen mit Chips, Saison als drei Zeilen, Gewerbe-Band 2×2, knappere Abschnitts-Abstände.
+const HOME_CSS = `<style>
+.hero .hub-trust{margin-top:18px}
+#galerie .car-fig{margin:0}
+#galerie .intro{margin-bottom:26px}
+#galerie .ba-cap{flex-wrap:wrap;gap:2px 14px}
+#galerie .ba-cap b{white-space:nowrap}
+#gebiet .ox-weitere em{font-style:normal;color:var(--muted-d)}
+#gebiet .ox{grid-template-columns:1fr}
+#gebiet .ox>*{max-width:900px}
+#gebiet .ox-weitere a:last-of-type::after{content:none}
+@media(min-width:901px){.hero .shot{width:100%;max-width:460px;justify-self:center}}
+@media(max-width:900px){
+.hero{padding:22px 0 30px}
+.hero h1{margin:12px 0 12px}
+.hero .lead{font-size:18px;line-height:1.5;margin:0;max-width:none}
+.hero .cta-row{margin-top:18px}
+.hero .hub-trust{margin-top:12px}
+.hero .shot{display:none}
+.hero.hero-b .shot{display:block;width:100%;max-width:290px;margin:0 auto}
+.hero.hero-b .grid{gap:22px}
+}
+@media(max-width:760px){
+.sec{padding:50px 0}
+.sec .intro{margin-bottom:26px}
+#kernleistungen{padding-top:40px}
+#kernleistungen .intro{display:none}
+#kernleistungen .cluster{gap:0;counter-reset:cl;border-top:1px solid var(--hair);margin-top:6px}
+#kernleistungen .cl{display:grid;grid-template-columns:40px minmax(0,1fr);background:none;border:0;border-bottom:1px solid var(--hair);border-radius:0;padding:10px 0 14px;counter-increment:cl;overflow:visible}
+#kernleistungen .cl:hover{transform:none;box-shadow:none}
+#kernleistungen .cl::before{content:counter(cl,decimal-leading-zero);font-family:var(--font-display);font-style:italic;font-weight:600;font-size:19px;line-height:44px;color:var(--green)}
+#kernleistungen .cl-main{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0}
+#kernleistungen .cl-main .kick{font-family:var(--font-display);font-size:20px;line-height:1.2;font-weight:600;letter-spacing:0;text-transform:none;color:var(--green-d);margin:0}
+#kernleistungen .cl-main h3{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#kernleistungen .cl-main p{display:none}
+#kernleistungen .cl-main .arr{margin:0;font-size:0;flex:none}
+#kernleistungen .cl-main .arr::after{content:"→";font-size:19px;color:var(--green)}
+#kernleistungen .cl-sub{grid-column:1/-1;border-top:0;padding:4px 0 0;gap:8px}
+#kernleistungen .cl-sub a{min-height:44px;padding:0 12px;border:1px solid var(--hair);border-radius:var(--r-button);background:#fff;font-size:16px;font-weight:600;text-decoration:none}
+#kernleistungen .cl-sub a:active{background:var(--paper)}
+#saison .intro{display:none}
+#saison .it p{display:none}
+#galerie .car-track{grid-auto-columns:min(78%,330px);gap:16px}
+#gebiet .ox-weitere em{display:inline-flex;align-items:center;min-height:44px}
+.gstrip{padding:30px 0 26px}
+}
+@media(max-width:560px){
+#gewerbe .gw-zg{grid-template-columns:1fr 1fr;gap:12px}
+#gewerbe .gw-zg a>div{padding:12px 12px 14px}
+#gewerbe .gw-zg a h3{font-size:17px;line-height:1.25;margin:0 0 8px;hyphens:auto;overflow-wrap:anywhere}
+#gewerbe .gw-zg a p{display:none}
+#gewerbe .gw-zg .go{font-size:0;line-height:0}
+#gewerbe .gw-zg .go::after{content:"Ansehen →";font-size:16px;line-height:1.4}
+}
+</style>`;
 function home() {
   // Saison-Steuerung ueber config.saison_monat (Override zum Testen), sonst der Build-Monat — wird von saisonTeaser gebraucht. Uhr = jetzt() aus aktion.mjs (SIM_NOW simuliert das Datum).
   const heute = new Date(jetzt());
@@ -525,8 +588,9 @@ function home() {
   // Laufzeit-Abbau des Saison-Blocks (website/ ist fertig gebaut eingecheckt): Herbst endet am 30.11., Winter am letzten Februartag. Mit Override kein Abbau.
   const saisonBis = config.saison_monat ? '' : (saisonZeigt >= 9 && saisonZeigt <= 11) ? `${heute.getFullYear()}-11-30`
     : (() => { const j = heute.getFullYear() + (heute.getMonth() + 1 >= 9 ? 1 : 0); return `${j}-02-${new Date(j, 2, 0).getDate()}`; })();
-  // Hero-Lead (17.09.): drei Cluster in einem Satz, Partner-Framing Winterdienst bleibt. Saisonales lebt im saisonTeaser.
-  const homeLead = 'Garten, GaLaBau, Entrümpelung, Objektbetreuung — ein fester Ansprechpartner im Havelland. Heckenschnitt und Gartenpflege, Pflaster, Terrasse und Zaun, Keller und Schuppen ausräumen, Grünpflege für Ihr Objekt: Festpreis nach kostenloser Besichtigung, Foto-Nachweis nach jedem Auftrag.';
+  // Hero-Lead (28.12.2026, Owner „Text kürzen“): zwei kurze Sätze statt 45 Wörter. Pflichtwörter aus der Search Console (Startseite, 28 Tage):
+  // Gartenpflege, Heckenschnitt, Pflaster, Zaunbau, Entrümpelung, Falkensee, Havelland. Saisonales lebt im saisonTeaser.
+  const homeLead = 'Gartenpflege, Heckenschnitt, Pflaster, Zaunbau und Entrümpelung in Falkensee und im Havelland. Ein fester Ansprechpartner, Festpreis nach kostenloser Besichtigung.';
   // Kernleistungen = 4 Cluster (17.09., Plan organisch-entruempelung §2). Reihenfolge saisonneutral; Saisonales im saisonTeaser.
   const CLUSTER = [
     { href: '/gartenpflege/', kick: 'Garten & Pflege', h3: 'Gepflegt durchs Jahr', p: 'Rasen, Hecke, Laub und Baumschnitt — im Abo oder einmalig, mit festem Termin und Foto-Nachweis.',
@@ -540,34 +604,63 @@ function home() {
     { href: '/fuer-hausverwaltungen/', kick: 'Hausverwaltungen & Objekte', h3: 'Ein Vertrag, ein Ansprechpartner', p: 'Grünpflege, Winterdienst, Treppenhaus und Kleinreparaturen für Ihre Objekte — Foto-Reporting nach jedem Einsatz.',
       subs: [{ href: '/objektbetreuung/', label: 'Objektbetreuung' }, { href: '/unterhaltsreinigung/', label: 'Unterhaltsreinigung' }, { href: '/gebaeudereinigung/', label: 'Gebäudereinigung' }, { href: '/winterdienst/', label: 'Winterdienst' }] }
   ];
-  const main = `${adventStreifen({ esc })}
-<section class="hero">${leaf('hleaf')}<div class="wrap grid">
+  // ---- Umbau 28.12.2026 (Owner Maurice, Startseite am Handy entschlacken): Hero kurz → Leistungen → Saison → echte Ergebnisse → Kundenstimmen
+  // → 3 Zusagen → EIN Ablauf → Gewerbe-Band → Orte → FAQ. Entfallen: Jahreszeiten, Projektkarten, KI-Karussell + Archiv, WhatsApp-Raster mit Foto,
+  // Wert-Band, Gebietskarte. Doku: gbr-firma websites/havelland/website/startseite-mobil-2026-12/.
+  // Hero-Bild: echtes Paar aus dem Google-Profil (arbeit/gbp-hecke-05). Variante A lädt es erst ab 901 px (am Handy steht kein Bild im Hero).
+  const heroPaar = media => baSliderPic({
+    nHtml: pic('arbeit/gbp-hecke-05-nachher', { alt: 'Thuja-Hecke im Garten, nach dem Schnitt', sizes: '(max-width:900px) 76vw, 560px', lcp: true, media }),
+    vHtml: pic('arbeit/gbp-hecke-05-vorher', { cls: 'ba-top', alt: 'Thuja-Hecke im Garten, vor dem Schnitt', sizes: '(max-width:900px) 76vw, 560px', lcp: true, media }),
+    w: 675, h: 790, label: 'Thuja-Hecke im Garten', cap: 'Heckenschnitt', sub: 'Vorher und Nachher', hint: true });
+  // Ergebnisse: vier echte Paare (alle 3:4), jedes steht nur einmal auf der Seite.
+  const CAR_SIZES = '(max-width:450px) 80vw, 360px';
+  const paar = (basis, altBasis, vorTxt, nachTxt) => { const m = IMG[`${basis}-nachher`]; return m && IMG[`${basis}-vorher`] ? baSliderPic({ nHtml: pic(`${basis}-nachher`, { alt: `${altBasis}, ${nachTxt}`, sizes: CAR_SIZES }), vHtml: pic(`${basis}-vorher`, { cls: 'ba-top', alt: `${altBasis}, ${vorTxt}`, sizes: CAR_SIZES }), w: m.w, h: m.h, label: altBasis }) : ''; };
+  const ergebnisse = ergebnisKarussell([
+    { html: paar('echt-heckenschnitt', 'Thuja-Rückschnitt vom Einsatz', 'vor dem Schnitt', 'nach dem Schnitt'), cap: 'Thuja-Rückschnitt', sub: 'vom Einsatz fotografiert' },
+    { html: paar('fall-schuppen-falkensee', 'Gartenschuppen in Falkensee', 'vor der Räumung', 'nach der Räumung'), cap: 'Gartenschuppen', sub: 'Falkensee, 1 Tag' },
+    { html: paar('fall-kammer-falkensee', 'Abstellkammer unter der Treppe in Falkensee', 'vor der Räumung', 'nach der Räumung'), cap: 'Abstellkammer', sub: 'unter der Treppe, besenrein' },
+    { html: paar('fall-flaeche-falkensee', 'Fläche in Falkensee', 'vor der Räumung', 'nach der Räumung'), cap: 'Flächenräumung', sub: 'Falkensee, ca. 1.300 m²' }
+  ]);
+  // Orte statt Gebietskarte: dieselben Orte wie bisher (GEBIET_REGIONEN). Top 6 als Buttons, alle übrigen mit Standortseite als Textlinks, Orte ohne Seite als Text.
+  const gebietOrte = GEBIET_REGIONEN.flatMap(r => r.orts);
+  const mitSeite = gebietOrte.filter(o => ortsHubSlugs.has(o.slug));
+  const topSl = (ORTE_TOP.fallback || []).filter(sl => mitSeite.some(o => o.slug === sl)).slice(0, 6);
+  const ortL = o => ({ href: `/standorte/${o.slug}/`, name: o.name });
+  const ohneSeite = gebietOrte.filter(o => !ortsHubSlugs.has(o.slug)).map(o => o.name);
+  const orteHome = orteBlock({ id: 'gebiet', alt: true, kick: 'Unterwegs im Havelland', h2: 'Wir fahren dorthin, wo wir <em>pünktlich</em> sein können.',
+    satz: 'Wir sitzen in Falkensee und fahren ins West-Havelland, nach Oberhavel, an den Berliner Westrand und an die Havelseen. Die Anfahrt steckt im Festpreis.',
+    orte: topSl.map(sl => ortL(mitSeite.find(o => o.slug === sl))), weitere: mitSeite.filter(o => !topSl.includes(o.slug)).map(ortL).sort((a, b) => a.name.localeCompare(b.name, 'de')),
+    weitereExtra: ohneSeite.length ? ` <em>und ${esc(ohneSeite.join(', '))}</em>` : '' });
+  const saisonHtml = saisonTeaser(saisonZeigt, { kasten: adventHtml, bis: saisonBis, weg: SELBST_ENTFERNEN });
+  // Zonenwechsel hell/abgesetzt bleibt auch erhalten, wenn der Saison-Block außerhalb der Saison fehlt.
+  const zA = saisonHtml ? '' : ' section-alt';
+  const mainOf = heroB => `${adventStreifen({ esc })}${HOME_CSS}
+<section class="hero${heroB ? ' hero-b' : ''}">${leaf('hleaf')}<div class="wrap grid">
 <div><span class="kick rv in"><span class="dot"></span> ${esc(nap.city)} · Havelland</span>
 <h1 class="rv in d1">Haus und Garten — <em>aus einer Hand</em> gepflegt.</h1>
 <p class="lead rv in d2">${homeLead}</p>
 <div class="cta-row rv in d3">${ctaA}<a class="btn btn-line" href="${waHref('Hallo, ich interessiere mich für Ihre Leistungen.')}">WhatsApp schreiben</a></div>
-<div class="trust-row rv in d4"><div class="t"><b>Ein</b><span>fester Ansprechpartner</span></div><div class="t"><b>Festpreis</b><span>nach Besichtigung</span></div><div class="t"><b>Foto-Nachweis</b><span>nach jedem Auftrag</span></div></div></div>
-<div class="shot rv in d2">${baSlider({ slug: '06-02-thuja-grenze', alt: 'Thuja-Hecke an der Grundstücksgrenze', cap: 'Thuja', sub: 'an der Grundstücksgrenze', hint: true, lcp: true })}</div>
-<div class="hero-strip rv in d3" role="group" aria-label="Drei Bereiche"><a href="/entruempelung/">${pic('svc-entruempelung-hero', { alt: 'Kartons werden aus dem vollen Keller getragen — Entrümpelung im Havelland', sizes: '(max-width:760px) 30vw, 200px' })}<span>Entrümpelung</span></a><a href="/zaunbau/">${pic('svc-zaunbau-hero', { alt: 'Zaunpfosten wird mit der Wasserwaage ausgerichtet', sizes: '(max-width:760px) 30vw, 200px' })}<span>Zaunbau</span></a><a href="/fuer-hausverwaltungen/">${pic('svc-objektbetreuung-hero', { alt: 'Kontrollgang an einer Wohnanlage — Objektpflege für Hausverwaltungen im Havelland', sizes: '(max-width:760px) 30vw, 200px' })}<span>Objektpflege</span></a></div>
+${trustLine}</div>
+<div class="shot rv in d2">${heroPaar(heroB ? '' : '(min-width:901px)')}</div>
 </div></section>
-${gstripHome}
-${saisonTeaser(saisonZeigt, { kasten: adventHtml, bis: saisonBis, weg: SELBST_ENTFERNEN })}
 <section class="sec" id="kernleistungen"><div class="wrap"><div class="head"><h2 class="serif rv">Unsere Kernleistungen</h2><a class="rv" href="/leistungen/">Alle Leistungen →</a></div><p class="intro rv">Fünf Bereiche, ein Ansprechpartner — vom neuen Pflaster über den gepflegten Garten und die leere Garage bis zum betreuten Mehrfamilienhaus.</p>${clusterKacheln(CLUSTER)}</div></section>
+${saisonHtml}
+<section class="sec${zA}" id="galerie"><div class="wrap"><div class="head"><h2 class="serif rv">Ergebnisse zum Durchziehen</h2></div><p class="intro rv">Ziehen Sie den Regler: vier Ergebnisse aus unseren Aufträgen, vorher und nachher fotografiert.</p>${ergebnisse}</div></section>
+${kundenstimmen('allgemein', '/', 3, () => !zA)}
+${gstripHome}
+${soLaeufts({ h2: 'So läuft ein Auftrag', items: TL_HOME_ITEMS, alt: false })}
 ${gwHomeBand()}
-<section class="sec section-alt"><div class="wrap">${jahreszeiten()}</div></section>
-<section class="sec"><div class="wrap">${echtProjekt()}</div></section>
-<section class="sec section-alt" id="galerie"><div class="wrap"><div class="head"><h2 class="serif rv">Echte Ergebnisse zum Durchziehen</h2></div><p class="intro rv">Ziehen Sie den Regler — jedes Bild ist ein dokumentierter Auftrag aus dem Havelland.</p>${karussell()}${archivGrid({ ctaHref: '/kontakt/#anfrage' })}</div></section>
-<section class="sec"><div class="wrap">${whatsappFlow({ legacy: true })}</div></section>
-<section class="sec section-alt tl-row"><div class="wrap"><div class="head"><h2 class="serif rv">So läuft ein Auftrag</h2></div>${auftragsTimeline(false, '', true)}</div></section>
-<section class="band">${leaf('leaf')}<div class="wrap"><p class="lead2 rv">Kein Suchen, kein Koordinieren, kein Risiko mit Fremden — <em>ein Anruf, alles erledigt.</em></p>${uspBand()}</div></section>
-${gebietskarte({ linkOrte: ortsHubSlugs })}
+${orteHome}
 <section class="sec"><div class="wrap">${faqFilter(null, { legacy: true })}</div></section>
 ${endBand}`;
+  const main = mainOf(false);
   // Title (17.09.): "Gartenpflege Falkensee" bleibt vorn (Pos. 2,1 / 377 Impr. GSC 90 Tage), dahinter die zwei
   // anderen Cluster — Startseite rankt fuer "entruempelung falkensee" (Pos. 7,5) mit Garten-Snippet -> 0 Klicks.
   // Marke kommt ab Task 7 ueber WebSite-Schema + og:site_name (Title-Gate <= 60 Zeichen).
   write('/', head('Gartenpflege Falkensee · Entrümpelung · Objektbetreuung', mkMeta('Gartenpflege, Entrümpelung und Objektbetreuung in Falkensee und im Havelland — ein Ansprechpartner, Festpreis nach Besichtigung, Foto-Nachweis inklusive.'), '/', orgSchema() + ',' + websiteSchema()) + header + main + footer + SCTA_DEFAULT + revealJS + '</body></html>');
   written.basis.push('/');
+  // Vorschau Hero-Variante B (kleines Paar unter den Buttons): nur mit HERO_B=1 auf dem Vorschau-Branch, noindex, nicht in Sitemap/llms.txt (kein written.*).
+  if (process.env.HERO_B === '1') write('/vorschau-hero-b/', head('Vorschau Startseite, Hero-Variante B', 'Interne Vorschau der Startseite mit Hero-Variante B. Nicht für Suchmaschinen.', '/vorschau-hero-b/', orgSchema() + ',' + websiteSchema(), { noindex: true }) + header + mainOf(true) + footer + SCTA_DEFAULT + revealJS + '</body></html>');
 }
 
 // ---------- SERVICE-HUB ----------
@@ -1339,17 +1432,20 @@ const GW_KARTEN_DEF = {
 // Bild je Zielgruppe: eigenes Motiv `zielgruppe-<key>` (Task 10), sonst Fallback aus ZG; Kopf /gewerbe/: `gewerbe-hero`, sonst Objektbetreuung.
 const zgBild = key => [`zielgruppe-${key}`, `zielgruppe-${ZG[key].bildKey || key}`, ZG[key].bild, ZG[key].bild2, 'svc-objektbetreuung-hero'].find(sl => sl && IMG[sl]);
 const gwHeroSlug = () => ['gewerbe-hero', 'svc-objektbetreuung-hero'].find(sl => IMG[sl]);
-function gwKarten() {
+// Kartenbild (28.12.2026, Owner): eigenes Motiv `zielgruppe-karte-<key>` ohne Personen, sonst das Zielgruppen-Bild. NUR für die Karten:
+// zgBild speist auch Kopf-/OG-Bilder der Zielgruppenseiten und die „Passt oft dazu“-Karten der Hubs, die bleiben unverändert.
+const zgKartenBild = key => IMG[`zielgruppe-karte-${key}`] ? `zielgruppe-karte-${key}` : zgBild(key);
+function gwKarten({ sizes = '(max-width:560px) 92vw, (max-width:1000px) 46vw, 23vw' } = {}) {
   return Object.entries(ZG).map(([key, m]) => {
     const c = (gwU.karten || []).find(x => x.key === key || x.url === m.url) || {};
-    const bild = zgBild(key);
-    return { href: m.url, h3: c.h3 || m.nav, p: c.p || GW_KARTEN_DEF[key], label: c.label || 'Mehr erfahren', imgHtml: pic(bild, { alt: IMG[bild] && IMG[bild].alt ? IMG[bild].alt : `${c.h3 || m.nav} — Haus- & Gartenservice Havelland`, sizes: '(max-width:560px) 92vw, (max-width:1000px) 46vw, 23vw' }) };
+    const bild = zgKartenBild(key);
+    return { href: m.url, h3: c.h3 || m.nav, p: c.p || GW_KARTEN_DEF[key], label: c.label || 'Mehr erfahren', imgHtml: pic(bild, { alt: IMG[bild] && IMG[bild].alt ? IMG[bild].alt : `${c.h3 || m.nav} — Haus- & Gartenservice Havelland`, sizes }) };
   });
 }
 // Startseiten-Band „Für Gewerbe und Einrichtungen“ (nach dem Leistungs-Cluster; übrige Startseiten-Texte bleiben unverändert)
 function gwHomeBand() {
   const hb = gwU.home_band || {};
-  return zielgruppenKarten({ dark: true, id: 'gewerbe', h2: h2Of(hb.h2 || 'Für Gewerbe und Einrichtungen', hb.h2 ? hb.h2_em : 'Einrichtungen'), sub: hb.sub || 'Hausverwaltungen, Firmen, Pflegeeinrichtungen und Bestatter: ein Ansprechpartner, Angebot nach Begehung.', items: gwKarten(), link: { href: '/gewerbe/', label: hb.link || 'Alles für Gewerbe' } });
+  return zielgruppenKarten({ dark: true, id: 'gewerbe', h2: h2Of(hb.h2 || 'Für Gewerbe und Einrichtungen', hb.h2 ? hb.h2_em : 'Einrichtungen'), sub: hb.sub || 'Hausverwaltungen, Firmen, Pflegeeinrichtungen und Bestatter: ein Ansprechpartner, Angebot nach Begehung.', items: gwKarten({ sizes: '(max-width:1000px) 46vw, 23vw' }), link: { href: '/gewerbe/', label: hb.link || 'Alles für Gewerbe' } });   // Startseite: am Handy 2×2 (HOME_CSS), deshalb 46vw
 }
 // Abschluss-Band: Text aus endband {h2,p}; Buttons wahlweise Begehung+Telefon (Standard) oder fertige Buttons (Hausverwaltungen: E-Mail-Angebot)
 const endBandGw = (e = {}, btns = '') => `<section class="zone-deep end">${leaf('leaf')}<div class="wrap"><h2 class="serif rv">${esc(e.h2 || 'Welche Objekte stehen an? Wir schauen sie uns an.')}</h2><p class="rv d1">${esc(e.p || 'Begehung kostenlos, schriftliches Angebot, Antwort am selben Tag.')}</p><div class="cta-row rv d2">${btns || (ctaPrim('Begehung anfragen') + gwCtaTel)}</div></div></section>`;

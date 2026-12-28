@@ -1623,6 +1623,32 @@
 "fb_w": 1280,
 "alt": "Zwei Mitarbeiter von Haus- & Gartenservice Havelland gehen mit Werkzeugkoffer und Gartensack über den Innenhof eines Mehrfamilienhauses mit Müllplatz"
 },
+"zielgruppe-karte-hausverwaltungen": {
+"w": 2400,
+"h": 1792,
+"widths": [
+480,
+768,
+1024
+],
+"avif": true,
+"fb_ext": "jpg",
+"fb_w": 768,
+"alt": "Helles, sauberes Treppenhaus eines Mehrfamilienhauses mit Briefkastenanlage und Holzhandlauf"
+},
+"zielgruppe-karte-firmen": {
+"w": 2400,
+"h": 1792,
+"widths": [
+480,
+768,
+1024
+],
+"avif": true,
+"fb_ext": "jpg",
+"fb_w": 768,
+"alt": "Eingang eines Bürogebäudes mit Glastür und Vordach, davor geschnittene Hecke und gefegtes Pflaster"
+},
 "svc-unterhaltsreinigung-orte": {
 "w": 2400,
 "h": 1792,

@@ -14,7 +14,8 @@ const strip = s => s.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[
 const words = t => t.toLowerCase().replace(/[^a-zäöüß0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 3);
 const STOP = new Set(['auch', 'aber', 'oder', 'nicht', 'eine', 'einer', 'eines', 'einem', 'einen', 'sich', 'dass', 'dann', 'nach', 'beim', 'ihre', 'ihren', 'ihrem', 'ihrer', 'sind', 'wird', 'werden', 'haben', 'wenn', 'noch', 'mehr', 'über', 'unter', 'kommt', 'kommen', 'dazu', 'damit', 'ohne', 'alles', 'allem', 'aller', 'diese', 'dieser', 'dieses', 'dort', 'hier', 'meist', 'schon', 'sehr', 'kein', 'keine', 'keinen', 'wieder', 'dafür', 'dabei', 'danach', 'davor', 'vorher', 'zwischen', 'deshalb', 'wo', 'was', 'wer', 'wie']);
 function analyse(h) {
-  const body = h.replace(/[\s\S]*?<main[^>]*>/, '').replace(/<footer[\s\S]*$/, '');
+  // Seiten ohne <main> (Startseite): ab </header> schneiden, sonst verdecken Menülinks entfallene Inhaltslinks (28.12.2026).
+  const body = h.replace(/<main[^>]*>/.test(h) ? /[\s\S]*?<main[^>]*>/ : /[\s\S]*?<\/header>/, '').replace(/<footer[\s\S]*$/, '');
   const main = strip(body);
   const sm = h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   let schema = [];

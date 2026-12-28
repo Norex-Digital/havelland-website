@@ -65,6 +65,17 @@ export function baSlider({ slug = '', vorher = '', nachher = '', alt = '', cap =
   return ba + `<p class="ba-cap"><b>${esc(cap)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</p>`;
 }
 
+// baSliderPic (28.12.2026) — derselbe Regler wie baSlider, aber aus fertigen <picture>-Blöcken (pic() im Generator: AVIF/WebP, Größen aus dem
+// Manifest, optional mit media-Bedingung). vHtml muss die Klasse ba-top am <img> tragen. Für echte Paare, deren Dateien im Manifest stehen.
+export function baSliderPic({ nHtml = '', vHtml = '', w = 768, h = 1024, label = '', cap = '', sub = '', hint = false } = {}) {
+  if (!nHtml || !vHtml) return '';
+  const ba = `<div class="ba" style="--pos:50%;aspect-ratio:${w}/${h}">${nHtml}${vHtml}<div class="ba-line"></div><div class="ba-knob" aria-hidden="true"></div>` +
+    `<span class="ba-tag tag-v">Vorher</span><span class="ba-tag tag-n">Nachher</span>` +
+    `<input type="range" min="0" max="100" value="50" step="1" aria-label="Vorher-Nachher-Vergleich ${esc(label || cap)}">` +
+    (hint ? `<span class="hint">&#9666; Regler ziehen &#9656;</span>` : '') + `</div>`;
+  return cap ? ba + `<p class="ba-cap"><b>${esc(cap)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</p>` : ba;
+}
+
 // ---------------------------------------------------------------------------
 // gstripFrom — generischer 3-Zusagen-Renderer (LP-v2, 14.09.): .gstrip > .wrap > .gstrip-grid > .gs[.rv[.dN]] > span.gn(01..) + div(h3 + p).
 // items: [{h, p}] — Werte werden ROH eingesetzt (Aufrufer escapt), damit garantienStrip() byte-identisch bleibt.
@@ -318,10 +329,23 @@ export function karussell(slugs) {
       `<figcaption class="ba-cap"><b>${esc(m.cap)}</b><span>${esc(m.sub)}</span></figcaption></figure>`;
   }).join('');
   return `<div class="car rv"><div class="car-track" id="car-track" tabindex="0" aria-label="Karussell mit Vorher-Nachher-Vergleichen — horizontal scrollen">${figs}</div>` +
-    `<div class="car-nav">` +
+    carNav(list.length) + `</div>`;
+}
+// carNav — Pfeile + Zähler (#car-prev/#car-next/#car-count), von karussell() und ergebnisKarussell() genutzt; site.js zählt die <figure> im Track.
+function carNav(n) {
+  return `<div class="car-nav">` +
     `<button class="car-btn" id="car-prev" aria-label="Vorheriger Vergleich"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>` +
     `<button class="car-btn" id="car-next" aria-label="Nächster Vergleich"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>` +
-    `<span class="car-count" id="car-count" aria-live="polite">1 / ${list.length}</span></div></div>`;
+    `<span class="car-count" id="car-count" aria-live="polite">1 / ${n}</span></div>`;
+}
+// ergebnisKarussell (28.12.2026, Startseite) — Karussell nur mit ECHTEN Paaren. figs: [{ html (fertiger Regler aus baSliderPic), cap, sub }].
+// Gleiche Mechanik wie karussell() (#car-track + <figure>-Kinder), aber keine vn/-Slugs: die KI-Paare aus VN_META gehören nicht auf die Startseite.
+export function ergebnisKarussell(figs) {
+  const list = arr(figs).filter(f => f && f.html);
+  if (!list.length) return '';
+  return `<div class="car rv"><div class="car-track" id="car-track" tabindex="0" aria-label="Karussell mit Vorher-Nachher-Vergleichen, horizontal scrollen">` +
+    list.map(f => `<figure class="car-fig">${f.html}<figcaption class="ba-cap"><b>${esc(f.cap)}</b><span>${esc(f.sub || '')}</span></figcaption></figure>`).join('') +
+    `</div>` + carNav(list.length) + `</div>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -478,6 +502,7 @@ const TL_HOME = [
   TL[2],
   ['Direkt nach der Arbeit', 'Foto-Nachweis aufs Handy', 'Vorher-/Nachher-Fotos Ihres Auftrags, direkt aufs Handy. Sie sehen das Ergebnis auch dann, wenn Sie nicht zu Hause waren.']
 ];
+export const TL_HOME_ITEMS = TL_HOME.map(([when, h, p]) => ({ when, h, p }));   // 28.12.2026: Startseite nutzt soLaeufts({ items }) statt whatsappFlow + auftragsTimeline
 export function auftragsTimeline(partner = false, slug = '', legacy = false) {
   if (legacy && !partner) return timelineFrom(TL_HOME.map(([when, h, p]) => ({ when, h, p })));
   const base = partner ? (slug === 'winterdienst' ? TL_PARTNER_WINTER : TL_PARTNER_DACH) : TL.map((row, i) => { const r = i === 2 ? [row[0], row[1], tlStep3(slug)] : i === 1 ? [row[0], row[1], tlStep2(slug)] : row; return TL_GEWERBE_HUBS.has(slug) ? tlGewerbe(r, i, slug) : r; });
@@ -707,7 +732,7 @@ export function saisonTeaser(monat, { kasten = '', bis = '', weg = '' } = {}) {
   const h2 = herbst ? 'Herbst im Havelland: <em>drei Dinge</em> vor dem Winter.' : 'Winter im Havelland: <em>drei Arbeiten</em> für die kalten Monate.';
   const intro = herbst ? 'Bevor der erste Frost kommt: Laub weg, Rinne frei, Winterdienst geregelt — wir organisieren alles über einen Ansprechpartner.' : 'Für Hecke und Obstbaum ist jetzt Schnittzeit, und drinnen stört kein Wetter. Alle drei Arbeiten sind Einzelaufträge zum Festpreis nach kostenloser Besichtigung.';
   const list = items.map((it, i) => `<a class="it rv d${i + 1}" href="${it[2]}"><span class="no">0${i + 1}</span><div><h3>${esc(it[0])}</h3><p>${esc(it[1])}</p></div><span class="arr">→</span></a>`).join('');
-  const fuss = (winter ? '<p>Winterdienst läuft als Saisonvertrag über den Partner-Fachbetrieb: <a href="/winterdienst/">Zum Winterdienst →</a></p>' : '') +
+  const fuss = (winter ? '<p>Winterdienst läuft als Saisonvertrag über den Partner-Fachbetrieb: <a href="/winterdienst/">Zum Winterdienst →</a></p><p>Liegt noch Laub im Garten? <a href="/gartenpflege/#laub">Laub räumen lassen →</a></p>' : '') +
     '<p>Hausverwaltung oder Gewerbe? <a href="/fuer-hausverwaltungen/">Objektbetreuung mit Winterdienst und Laub →</a></p>';
   const abbau = bis && weg ? [` data-bis="${esc(bis)}"`, weg] : ['', ''];
   return `<section class="sec section-alt" id="saison"${abbau[0]}>${SAISON_CSS}<div class="wrap"><div class="head"><h2 class="serif rv">${h2}</h2></div><p class="intro rv">${esc(intro)}</p><div class="wx">${kasten}<div class="list">${list}</div></div><div class="wx-foot rv">${fuss}</div></div>${abbau[1]}</section>`;
@@ -754,19 +779,19 @@ export function passtBlock({ items = [], alt = true } = {}) {
 }
 
 // orteBlock — „Unterwegs im Havelland“: echtes Arbeitsfoto + Top-Orte als Buttons + „Alle Orte“.
-export function orteBlock({ name = '', fotoHtml = '', orte = [], weitere = [], partner = false, alt = false, ankerPrefix = '' } = {}) {
+export function orteBlock({ name = '', fotoHtml = '', orte = [], weitere = [], partner = false, alt = false, ankerPrefix = '', id = 'orte', kick = 'Unterwegs im Havelland', h2 = '', satz: satzEigen = '', weitereExtra = '' } = {}) {   // 28.12.2026 (Startseite): id/kick/h2 (fertiges HTML)/satz/weitereExtra optional, Standard = Ausgabe der Hubs
   const o = arr(orte);
   if (!o.length) return '';
   const w = arr(weitere);   // Owner 20.10. „Verlinkung komplett“: alle übrigen indexierbaren Ortsseiten als schlichte Textlinks
-  const satz = partner
+  const satz = satzEigen ? esc(satzEigen) : partner
     ? 'Wir sitzen in Falkensee und koordinieren den Einsatz im ganzen Havelland, von Nauen bis Spandau.'
     : 'Wir sitzen in Falkensee und kommen selbst zu Ihnen, von Nauen bis Spandau. Die Anfahrt steckt im Festpreis.';
-  return `<section class="sec${alt ? ' section-alt' : ''}" id="orte"><div class="wrap"><div class="ox rv">${fotoHtml ? `<div class="ox-foto">${fotoHtml}</div>` : ''}<div><span class="kick">Unterwegs im Havelland</span><h2 class="serif">${esc(name)} in Ihrem Ort</h2><p class="ox-satz">${satz}</p><div class="ox-chips">${o.map(x => `<a href="${esc(x.href)}">${esc(ankerPrefix + x.name)}</a>`).join('')}</div>${w.length ? `<p class="ox-weitere"><span>Weitere Orte:</span> ${w.map(x => `<a href="${esc(x.href)}">${esc(ankerPrefix + x.name)}</a>`).join(' ')}</p>` : ''}<p class="ox-alle"><a href="/standorte/">Alle Orte →</a></p></div></div></div></section>`;
+  return `<section class="sec${alt ? ' section-alt' : ''}" id="${esc(id)}"><div class="wrap"><div class="ox rv">${fotoHtml ? `<div class="ox-foto">${fotoHtml}</div>` : ''}<div><span class="kick">${esc(kick)}</span><h2 class="serif">${h2 || `${esc(name)} in Ihrem Ort`}</h2><p class="ox-satz">${satz}</p><div class="ox-chips">${o.map(x => `<a href="${esc(x.href)}">${esc(ankerPrefix + x.name)}</a>`).join('')}</div>${w.length ? `<p class="ox-weitere"><span>Weitere Orte:</span> ${w.map(x => `<a href="${esc(x.href)}">${esc(ankerPrefix + x.name)}</a>`).join(' ')}${weitereExtra}</p>` : ''}<p class="ox-alle"><a href="/standorte/">Alle Orte →</a></p></div></div></div></section>`;
 }
 
 // soLaeufts — EIN Ablauf (Timeline) + WhatsApp/Telefon UNTER der Zeitleiste (außerhalb der Linie).
-export function soLaeufts({ partner = false, slug = '', name = '', waText = '', alt = true, items = null, reihe = false, hint = '' } = {}) {   // reihe (Paket 3 Standorte): die Schritte stehen als 4-Spalten-Reihe mit Haarlinie oben statt als vertikale Zeitleiste   // items (Paket 3): eigene Schritte [{when?,h?,p}] (Werte ROH wie timelineFrom) statt der Leistungs-Timeline
-  return `<section class="sec${alt ? ' section-alt' : ''}${reihe ? '' : ' tl-row'}" id="ablauf"><div class="wrap"><div class="head"><h2 class="serif rv">${name ? `So läuft ${esc(name)} ab` : 'So läuft’s'}</h2></div>${items ? (reihe ? timelineFrom(items).replace('<div class="tl rv">', '<div class="tl tl-reihe rv">') : timelineFrom(items)) : auftragsTimeline(partner, slug)}${hint ? `<p class="sl-hint rv">${hint}</p>` : ''}<div class="cta-row sl-cta rv">${slug === 'winterdienst' ? `<a class="btn btn-acc" href="${waHref(waText || 'Hallo, ich hätte gern eine kostenlose Besichtigung.')}">Flächen per WhatsApp schicken</a><a class="btn btn-line" href="tel:${TEL}">☎ ${TEL_DISP}</a>` : `<a class="btn btn-acc" href="tel:${TEL}">☎ ${TEL_DISP}</a><a class="btn btn-line" href="${waHref(waText || 'Hallo, ich hätte gern eine kostenlose Besichtigung.')}">Per WhatsApp anfragen</a>`}</div></div></section>`;
+export function soLaeufts({ partner = false, slug = '', name = '', waText = '', alt = true, items = null, reihe = false, hint = '', h2 = '' } = {}) {   // h2 (28.12.2026, Startseite): eigene Überschrift statt „So läuft … ab“   // reihe (Paket 3 Standorte): die Schritte stehen als 4-Spalten-Reihe mit Haarlinie oben statt als vertikale Zeitleiste   // items (Paket 3): eigene Schritte [{when?,h?,p}] (Werte ROH wie timelineFrom) statt der Leistungs-Timeline
+  return `<section class="sec${alt ? ' section-alt' : ''}${reihe ? '' : ' tl-row'}" id="ablauf"><div class="wrap"><div class="head"><h2 class="serif rv">${h2 ? esc(h2) : name ? `So läuft ${esc(name)} ab` : 'So läuft’s'}</h2></div>${items ? (reihe ? timelineFrom(items).replace('<div class="tl rv">', '<div class="tl tl-reihe rv">') : timelineFrom(items)) : auftragsTimeline(partner, slug)}${hint ? `<p class="sl-hint rv">${hint}</p>` : ''}<div class="cta-row sl-cta rv">${slug === 'winterdienst' ? `<a class="btn btn-acc" href="${waHref(waText || 'Hallo, ich hätte gern eine kostenlose Besichtigung.')}">Flächen per WhatsApp schicken</a><a class="btn btn-line" href="tel:${TEL}">☎ ${TEL_DISP}</a>` : `<a class="btn btn-acc" href="tel:${TEL}">☎ ${TEL_DISP}</a><a class="btn btn-line" href="${waHref(waText || 'Hallo, ich hätte gern eine kostenlose Besichtigung.')}">Per WhatsApp anfragen</a>`}</div></div></section>`;
 }
 
 // galabauKarten — Hub mit Unterseiten: Fotokarten (ganze Karte = Link) + Kasten „Außerdem für Sie da“.

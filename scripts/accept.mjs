@@ -38,22 +38,27 @@ function page(rel, label, fn) {
 
 // ---- HOME ----
 page('index.html', 'HOME', h => {
-  check('home', 'ba>=3', classCount(h, 'ba') >= 3);
-  check('home', 'gstrip', classCount(h, 'gstrip') >= 1);
-  check('home', 'jz-grid', classCount(h, 'jz-grid') >= 1);
-  check('home', 'echt-card>=2', classCount(h, 'echt-card') >= 2);   // 17.09.: Thuja + Gutzke-Gartenschuppen
-  check('home', 'hero-strip', classCount(h, 'hero-strip') >= 1);
-  check('home', 'kein heckenarten', !has(h, 'id="heckenarten"'));
-  check('home', 'car-track', classCount(h, 'car-track') >= 1);
-  check('home', 'pgrid', classCount(h, 'pgrid') >= 1);
-  check('home', 'wa-grid', classCount(h, 'wa-grid') >= 1);
-  check('home', 'tl', classCount(h, 'tl') >= 1);
-  check('home', 'vals', classCount(h, 'vals') >= 1);
+  // Umbau 28.12.2026 (Startseite mobil): Hero kurz, Leistungen direkt danach, nur echte Vorher/Nachher-Paare, ein Ablauf, Orte statt Gebietskarte.
+  const body = h.slice(h.indexOf('</header>'), h.indexOf('<footer'));
+  const pos = s => body.indexOf(s);
+  const sec = id => (body.match(new RegExp('<section[^>]*id="' + id + '"[\\s\\S]*?</section>')) || [''])[0];
+  check('home', 'ba>=5 (Hero-Paar + 4 Karussell-Paare)', classCount(h, 'ba') >= 5);
+  check('home', 'kein KI-Paar (vn/) und kein Hero-Streifen', !has(body, '/assets/img/vn/') && classCount(h, 'hero-strip') === 0);
+  check('home', 'Hero: Bewertungszeile, keine 3-Punkte-Zeile', classCount(h, 'hub-trust') >= 1 && classCount(h, 'trust-row') === 0);
+  check('home', 'Reihenfolge Hero → Leistungen → Saison/Ergebnisse', pos('class="hero') >= 0 && pos('id="kernleistungen"') > pos('class="hero') && pos('id="galerie"') > pos('id="kernleistungen"') && (pos('id="saison"') < 0 || pos('id="saison"') > pos('id="kernleistungen"')));
+  check('home', 'entfallen: Jahreszeiten, Projektkarten, Archiv, WhatsApp-Raster, Wert-Band, Gebietskarte', ['jz-grid', 'echt-card', 'pgrid', 'wa-grid', 'vals', 'gebiet-wrap', 'svc-map'].every(c => classCount(h, c) === 0));
+  check('home', 'gstrip genau 1', classCount(h, 'gstrip') === 1);
+  check('home', 'car-track mit 4 echten Paaren', classCount(h, 'car-track') === 1 && (body.match(/<figure class="car-fig">/g) || []).length === 4);
+  check('home', 'Kundenstimmen (3 Karten)', has(body, 'id="kundenstimmen"') && classCount(h, 'review-card') === 3);
+  check('home', 'genau 1 Ablauf mit Entsorgungs-Satz', classCount(h, 'tl') === 1 && has(body, 'id="ablauf"') && has(sec('ablauf'), 'nach Beleg'));
+  const orte = sec('gebiet');
+  check('home', 'Orte: 6 Buttons + 22 Ortslinks + Schwielowsee als Text', (orte.match(/<div class="ox-chips">([\s\S]*?)<\/div>/) || ['', ''])[1].split('<a ').length - 1 === 6 && new Set([...orte.matchAll(/href="(\/standorte\/[a-z0-9-]+\/)"/g)].map(m => m[1])).size === 22 && has(orte, 'Schwielowsee'));
   check('home', 'faq-search', classCount(h, 'faq-search') >= 1);
-  check('home', 'gebiet-wrap', classCount(h, 'gebiet-wrap') >= 1);
   check('home', 'cluster', classCount(h, 'cluster') >= 1);      // 17.09.: 4 Cluster-Kacheln statt 6 Einzelkarten
   check('home', 'cl', classCount(h, 'cl') === 5);   // 20.10.: 5 Bereiche (GaLaBau-Ausbau)
+  check('home', 'kein heckenarten', !has(h, 'id="heckenarten"'));
   check('home', 'kein fonts.googleapis', !has(h, 'fonts.googleapis'));
+  check('home', 'Mobil-Menü: Leistungen ohne Aufklapper, 5 Bereiche, 21 Leistungen', (h.match(/<div class="nv-g">/g) || []).length === 5 && (h.match(/<div class="nv-l">([\s\S]*?)<\/div>/g) || []).join('').split('<a ').length - 1 === 21 && !has(h, '<details class="mnav-grp">'));
 });
 
 // ---- SERVICE-HUB heckenschnitt (Paket 1, 20.10.: Grundgerüst; Kalender/Kompass/Projekt raus, Ergebnisse bleiben; kompakter Heckenarten-Block id=heckenarten (h2 + Bullets) erlaubt, alte Komponenten verboten) ----
@@ -483,11 +488,18 @@ page('kontakt/index.html', 'KONTAKT', h => {
     check(T, 'Startseite: Band-Bilder mit Alt-Text, kein Platzhalter-Bild', !/<img[^>]*alt=""/.test(band) && (band.match(/<img /g) || []).length === 4);
     // Startseiten-Text ±5 % (Ausnahme: das neue Band) gegen den Stand im HEAD des Worktrees
     let basis = null; try { basis = execFileSync('git', ['show', 'HEAD:website/index.html'], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 }); } catch { /* ohne Git: Check entfällt */ }
+    const ADVENT_RE = /<(section|aside) class="advent [\s\S]*?<\/\1>/g;   // Streifen (section) und Kasten im Winter-Block (aside), Umbau 30.11.2026
+    const jetzt = wortzahl(h.replace(band, '').replace(ADVENT_RE, ''));
+    // Feste Untergrenze (28.12.2026): Nach dem Handy-Umbau misst die Startseite ohne Band und ohne Saison-Block 1011 Wörter (mit Winter-Block 1146).
+    // 90 % davon sind die Untergrenze, damit die Seite nicht in ±5-%-Schritten still weiter schrumpft. Der Saison-Block zählt nicht mit,
+    // weil er von März bis August fehlt. Nur bewusst und mit Search-Console-Vergleich senken.
+    const HOME_MIN_WOERTER = 910;
+    const dauertext = wortzahl(h.replace(band, '').replace(ADVENT_RE, '').replace(sectionOf(h, 'saison'), ''));
+    check(T, `Startseiten-Dauertext ohne Band und Saison ≥ ${HOME_MIN_WOERTER} Wörter (jetzt ${dauertext})`, dauertext >= HOME_MIN_WOERTER);
     if (basis) {
-      const ADVENT_RE = /<(section|aside) class="advent [\s\S]*?<\/\1>/g;   // Streifen (section) und Kasten im Winter-Block (aside), Umbau 30.11.2026
-      const jetzt = wortzahl(h.replace(band, '').replace(ADVENT_RE, '')), vorher = wortzahl(basis.replace(ADVENT_RE, ''));   // befristeter Advents-Rabatt (scripts/aktion.mjs) zählt nicht zum Dauertext, auf beiden Seiten des Vergleichs (HEAD kann ihn schon enthalten)
+      const vorher = wortzahl(basis.replace(sectionOf(basis, 'gewerbe'), '').replace(ADVENT_RE, ''));   // befristeter Advents-Rabatt (scripts/aktion.mjs) zählt nicht zum Dauertext, auf beiden Seiten des Vergleichs (HEAD kann ihn schon enthalten); das Gewerbe-Band seit 28.12.2026 ebenfalls auf beiden Seiten (vorher nur „jetzt“: bei kürzerer Seite dauerhaft > 5 %)
       check(T, `Startseiten-Text ±5 % ohne Band (HEAD ${vorher} → jetzt ${jetzt})`, Math.abs(jetzt - vorher) / vorher <= 0.05);
-      const kern = ['Haus und Garten', 'Unsere Kernleistungen', 'Echte Ergebnisse zum Durchziehen'];
+      const kern = ['Haus und Garten', 'Unsere Kernleistungen', 'Ergebnisse zum Durchziehen'];
       check(T, 'Startseiten-Kerntexte unverändert (H1, Kernleistungen, Galerie)', kern.every(s => has(basis, s) === has(h, s)));
       check(T, 'Startseiten-Title unverändert (Pos. 2,1 „gartenpflege falkensee“)', (basis.match(/<title>([^<]*)<\/title>/) || [])[1] === (h.match(/<title>([^<]*)<\/title>/) || [])[1]);
     }
