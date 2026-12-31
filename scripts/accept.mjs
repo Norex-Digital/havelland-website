@@ -42,13 +42,20 @@ page('index.html', 'HOME', h => {
   const body = h.slice(h.indexOf('</header>'), h.indexOf('<footer'));
   const pos = s => body.indexOf(s);
   const sec = id => (body.match(new RegExp('<section[^>]*id="' + id + '"[\\s\\S]*?</section>')) || [''])[0];
-  check('home', 'ba>=5 (Hero-Paar + 4 Karussell-Paare)', classCount(h, 'ba') >= 5);
+  // 31.12.2026 (Bildrunde, Owner Maurice): Hero-Regler mit deckungsgleichem Paar (auch am Handy sichtbar), Ergebnisse als Karten mit Vorher/Nachher nebeneinander.
+  const hero = (body.match(/<section class="hero[\s\S]*?<\/section>/) || [''])[0];
+  check('home', 'Hero: genau 1 Regler mit fall-hecke-zaun, ohne media-Bedingung (steht auch am Handy)', classCount(h, 'ba') === 1 && has(hero, 'fall-hecke-zaun-nachher') && has(hero, 'fall-hecke-zaun-vorher') && !has(hero, ' media='));
   check('home', 'kein KI-Paar (vn/) und kein Hero-Streifen', !has(body, '/assets/img/vn/') && classCount(h, 'hero-strip') === 0);
   check('home', 'Hero: Bewertungszeile, keine 3-Punkte-Zeile', classCount(h, 'hub-trust') >= 1 && classCount(h, 'trust-row') === 0);
   check('home', 'Reihenfolge Hero → Leistungen → Saison/Ergebnisse', pos('class="hero') >= 0 && pos('id="kernleistungen"') > pos('class="hero') && pos('id="galerie"') > pos('id="kernleistungen"') && (pos('id="saison"') < 0 || pos('id="saison"') > pos('id="kernleistungen"')));
   check('home', 'entfallen: Jahreszeiten, Projektkarten, Archiv, WhatsApp-Raster, Wert-Band, Gebietskarte', ['jz-grid', 'echt-card', 'pgrid', 'wa-grid', 'vals', 'gebiet-wrap', 'svc-map'].every(c => classCount(h, c) === 0));
   check('home', 'gstrip genau 1', classCount(h, 'gstrip') === 1);
-  check('home', 'car-track mit 4 echten Paaren', classCount(h, 'car-track') === 1 && (body.match(/<figure class="car-fig">/g) || []).length === 4);
+  const figs = body.match(/<figure class="car-fig vn2">[\s\S]*?<\/figure>/g) || [];
+  check('home', 'car-track mit 6 echten Paaren, je Vorher + Nachher nebeneinander', classCount(h, 'car-track') === 1 && figs.length === 6 && figs.every(f => (f.match(/<img /g) || []).length === 2 && has(f, 'vn2-v') && has(f, 'vn2-n')));
+  const kicks = figs.map(f => (f.match(/class="vn2-k">([^<]+)</) || ['', ''])[1]);
+  check('home', 'Ergebnisse: erst Hecken (mind. 3), dann Entrümpelung', kicks.filter(k => k === 'Heckenschnitt').length >= 3 && kicks.join('|').replace(/^(Heckenschnitt\|)+/, '').split('|').every(k => k === 'Entrümpelung'));
+  check('home', 'Ergebnisse: keine Flächenräumung, kein Tisch-Foto (echt-heckenschnitt), jedes Bild nur einmal', !has(body, 'fall-flaeche-falkensee') && !has(body, '/echt-heckenschnitt-') && new Set(figs.flatMap(f => [...f.matchAll(/<img [^>]*src="([^"]+)"/g)].map(m => m[1]))).size === 12);
+  check('home', 'Winter-Block: Punkt 3 = Entrümpelung und Haushaltsauflösung', !has(body, 'id="saison"') || !has(sec('saison'), 'bis Ende Februar erlaubt') || has(sec('saison'), '<h3>Entrümpelung und Haushaltsauflösung</h3>'));
   check('home', 'Kundenstimmen (3 Karten)', has(body, 'id="kundenstimmen"') && classCount(h, 'review-card') === 3);
   check('home', 'genau 1 Ablauf mit Entsorgungs-Satz', classCount(h, 'tl') === 1 && has(body, 'id="ablauf"') && has(sec('ablauf'), 'nach Beleg'));
   const orte = sec('gebiet');
@@ -499,7 +506,7 @@ page('kontakt/index.html', 'KONTAKT', h => {
     if (basis) {
       const vorher = wortzahl(basis.replace(sectionOf(basis, 'gewerbe'), '').replace(ADVENT_RE, ''));   // befristeter Advents-Rabatt (scripts/aktion.mjs) zählt nicht zum Dauertext, auf beiden Seiten des Vergleichs (HEAD kann ihn schon enthalten); das Gewerbe-Band seit 28.12.2026 ebenfalls auf beiden Seiten (vorher nur „jetzt“: bei kürzerer Seite dauerhaft > 5 %)
       check(T, `Startseiten-Text ±5 % ohne Band (HEAD ${vorher} → jetzt ${jetzt})`, Math.abs(jetzt - vorher) / vorher <= 0.05);
-      const kern = ['Haus und Garten', 'Unsere Kernleistungen', 'Ergebnisse zum Durchziehen'];
+      const kern = ['Haus und Garten', 'Unsere Kernleistungen', 'Unsere Arbeit, <em>vorher und nachher</em>'];   // 31.12.2026: Galerie-H2 neu (kein Regler mehr im Karussell)
       check(T, 'Startseiten-Kerntexte unverändert (H1, Kernleistungen, Galerie)', kern.every(s => has(basis, s) === has(h, s)));
       check(T, 'Startseiten-Title unverändert (Pos. 2,1 „gartenpflege falkensee“)', (basis.match(/<title>([^<]*)<\/title>/) || [])[1] === (h.match(/<title>([^<]*)<\/title>/) || [])[1]);
     }

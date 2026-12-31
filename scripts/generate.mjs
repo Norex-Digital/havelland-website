@@ -528,8 +528,19 @@ const HOME_CSS = `<style>
 .hero .hub-trust{margin-top:18px}
 #galerie .car-fig{margin:0}
 #galerie .intro{margin-bottom:26px}
-#galerie .ba-cap{flex-wrap:wrap;gap:2px 14px}
-#galerie .ba-cap b{white-space:nowrap}
+#galerie .car-track{grid-auto-columns:min(88%,540px);gap:20px}
+#galerie .vn2-pair{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:var(--r-image);overflow:hidden;background:var(--hair);box-shadow:0 30px 60px -34px rgba(14,46,31,.5)}
+#galerie .vn2-img{position:relative}
+#galerie .vn2-img img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+#galerie .vn2-tag{position:absolute;left:10px;top:10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 11px;border-radius:var(--r-button);pointer-events:none}
+#galerie .vn2-v{background:rgba(21,32,26,.72);color:#fff}
+#galerie .vn2-n{background:rgba(251,250,246,.92);color:var(--green-d)}
+#galerie .vn2-cap{display:block;margin-top:14px}
+#galerie .vn2-k{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:2px}
+#galerie .vn2-cap b{display:block;font-family:var(--font-display);font-style:italic;font-weight:600;font-size:19px;line-height:1.25;color:var(--ink)}
+#galerie .vn2-cap b+span{display:block;font-size:16px;color:var(--muted-d);margin-top:2px}
+.hero .hero-foto{border-radius:var(--r-image);overflow:hidden;box-shadow:var(--sh-photo);aspect-ratio:4/5;max-width:400px;margin-inline:auto;background:var(--surface2)}
+.hero .hero-foto img{display:block;width:100%;height:100%;object-fit:cover}
 #gebiet .ox-weitere em{font-style:normal;color:var(--muted-d)}
 #gebiet .ox{grid-template-columns:1fr}
 #gebiet .ox>*{max-width:900px}
@@ -541,9 +552,11 @@ const HOME_CSS = `<style>
 .hero .lead{font-size:18px;line-height:1.5;margin:0;max-width:none}
 .hero .cta-row{margin-top:18px}
 .hero .hub-trust{margin-top:12px}
-.hero .shot{display:none}
-.hero.hero-b .shot{display:block;width:100%;max-width:290px;margin:0 auto}
-.hero.hero-b .grid{gap:22px}
+.hero .grid{gap:22px}
+.hero .shot{display:block;width:100%;max-width:400px;margin:0 auto}
+.hero .shot .ba,.hero .hero-foto{aspect-ratio:5/4!important}
+.hero .shot .ba img{object-position:50% 64%}
+.hero .hero-foto img{object-position:50% 14%}
 }
 @media(max-width:760px){
 .sec{padding:50px 0}
@@ -565,7 +578,8 @@ const HOME_CSS = `<style>
 #kernleistungen .cl-sub a:active{background:var(--paper)}
 #saison .intro{display:none}
 #saison .it p{display:none}
-#galerie .car-track{grid-auto-columns:min(78%,330px);gap:16px}
+#galerie .car-track{grid-auto-columns:88%;gap:14px}
+#galerie .vn2-tag{left:8px;top:8px;padding:5px 9px}
 #gebiet .ox-weitere em{display:inline-flex;align-items:center;min-height:44px}
 .gstrip{padding:30px 0 26px}
 }
@@ -607,20 +621,33 @@ function home() {
   // ---- Umbau 28.12.2026 (Owner Maurice, Startseite am Handy entschlacken): Hero kurz → Leistungen → Saison → echte Ergebnisse → Kundenstimmen
   // → 3 Zusagen → EIN Ablauf → Gewerbe-Band → Orte → FAQ. Entfallen: Jahreszeiten, Projektkarten, KI-Karussell + Archiv, WhatsApp-Raster mit Foto,
   // Wert-Band, Gebietskarte. Doku: gbr-firma websites/havelland/website/startseite-mobil-2026-12/.
-  // Hero-Bild: echtes Paar aus dem Google-Profil (arbeit/gbp-hecke-05). Variante A lädt es erst ab 901 px (am Handy steht kein Bild im Hero).
-  const heroPaar = media => baSliderPic({
-    nHtml: pic('arbeit/gbp-hecke-05-nachher', { alt: 'Thuja-Hecke im Garten, nach dem Schnitt', sizes: '(max-width:900px) 76vw, 560px', lcp: true, media }),
-    vHtml: pic('arbeit/gbp-hecke-05-vorher', { cls: 'ba-top', alt: 'Thuja-Hecke im Garten, vor dem Schnitt', sizes: '(max-width:900px) 76vw, 560px', lcp: true, media }),
-    w: 675, h: 790, label: 'Thuja-Hecke im Garten', cap: 'Heckenschnitt', sub: 'Vorher und Nachher', hint: true });
-  // Ergebnisse: vier echte Paare (alle 3:4), jedes steht nur einmal auf der Seite.
-  const CAR_SIZES = '(max-width:450px) 80vw, 360px';
-  const paar = (basis, altBasis, vorTxt, nachTxt) => { const m = IMG[`${basis}-nachher`]; return m && IMG[`${basis}-vorher`] ? baSliderPic({ nHtml: pic(`${basis}-nachher`, { alt: `${altBasis}, ${nachTxt}`, sizes: CAR_SIZES }), vHtml: pic(`${basis}-vorher`, { cls: 'ba-top', alt: `${altBasis}, ${vorTxt}`, sizes: CAR_SIZES }), w: m.w, h: m.h, label: altBasis }) : ''; };
-  const ergebnisse = ergebnisKarussell([
-    { html: paar('echt-heckenschnitt', 'Thuja-Rückschnitt vom Einsatz', 'vor dem Schnitt', 'nach dem Schnitt'), cap: 'Thuja-Rückschnitt', sub: 'vom Einsatz fotografiert' },
-    { html: paar('fall-schuppen-falkensee', 'Gartenschuppen in Falkensee', 'vor der Räumung', 'nach der Räumung'), cap: 'Gartenschuppen', sub: 'Falkensee, 1 Tag' },
-    { html: paar('fall-kammer-falkensee', 'Abstellkammer unter der Treppe in Falkensee', 'vor der Räumung', 'nach der Räumung'), cap: 'Abstellkammer', sub: 'unter der Treppe, besenrein' },
-    { html: paar('fall-flaeche-falkensee', 'Fläche in Falkensee', 'vor der Räumung', 'nach der Räumung'), cap: 'Flächenräumung', sub: 'Falkensee, ca. 1.300 m²' }
-  ]);
+  // Hero-Bild (31.12.2026, Owner Maurice: „ein anderes Bild, wo man vorher/nachher sieht“): Hecke am Zaun, Falkensee, Einsatz 08.07.2026 (Foto-Freigabe
+  // steht in der Kundenakte). Beide Aufnahmen fast vom selben Standpunkt, deshalb als Regler. Seit 31.12. steht das Bild auch am Handy (unter den Buttons, dort 5:4).
+  const HERO_SIZES = '(max-width:440px) 92vw, (max-width:900px) 400px, 460px';
+  const heroPaar = baSliderPic({
+    nHtml: pic('fall-hecke-zaun-nachher', { alt: 'Hecke am Zaun in Falkensee, nach dem Schnitt', sizes: HERO_SIZES, lcp: true }),
+    vHtml: pic('fall-hecke-zaun-vorher', { cls: 'ba-top', alt: 'Hecke am Zaun in Falkensee, vor dem Schnitt', sizes: HERO_SIZES, lcp: true }),
+    w: 1080, h: 1350, label: 'Hecke am Zaun in Falkensee', cap: 'Hecke am Zaun', sub: 'Falkensee, Juli 2026', hint: true });
+  // Vorschau-Variante B (nur mit HERO_B=1): statt des Reglers ein Foto vom Einsatz (Thuja-Rückschnitt 10/2026, Mitarbeiter von hinten auf der Leiter).
+  const heroFoto = `<div class="hero-foto">${pic('arbeit/gbp-hecke-10-leiter', { alt: 'Mitarbeiter im Havelland-Shirt schneidet von der Leiter aus eine hohe Thuja-Hecke', sizes: HERO_SIZES, lcp: true })}</div><p class="ba-cap"><b>Thuja-Rückschnitt</b><span>Oktober 2026</span></p>`;
+  // Ergebnisse (31.12.2026, Owner Maurice: mehr Hecken aus den letzten Einsätzen, Flächenräumung raus, Anordnung verständlicher): sechs echte Paare,
+  // Vorher und Nachher nebeneinander, erst Hecken (neueste zuerst), dann Entrümpelung. Jedes Bild steht nur einmal auf der Seite.
+  // Herkunft und Freigaben: gbr-firma websites/havelland/website/startseite-mobil-2026-12/05-bildrunde-2026-12-31.md
+  const CAR_SIZES = '(max-width:760px) 42vw, 270px';
+  const paar = (basis, altBasis, vorTxt, nachTxt, kick, cap, sub) => IMG[`${basis}-nachher`] && IMG[`${basis}-vorher`]
+    ? { vHtml: pic(`${basis}-vorher`, { alt: `${altBasis}, ${vorTxt}`, sizes: CAR_SIZES }), nHtml: pic(`${basis}-nachher`, { alt: `${altBasis}, ${nachTxt}`, sizes: CAR_SIZES }), kick, cap, sub } : null;
+  const paare = [
+    paar('fall-thuja-auffahrt', 'Thuja-Hecke an einer Auffahrt', 'vor dem Formschnitt', 'nach dem Formschnitt', 'Heckenschnitt', 'Thuja-Hecke an der Auffahrt', 'November 2026, gerade Kanten'),
+    paar('fall-kirschlorbeer-weg', 'Kirschlorbeer-Hecke', 'vor dem Rückschnitt über den Weg gewachsen', 'nach dem Rückschnitt in der Höhe gekürzt', 'Heckenschnitt', 'Kirschlorbeer-Hecke am Weg', 'November 2026, in der Höhe gekürzt'),
+    paar('fall-hecke-garten', 'Hecke im Garten in Falkensee', 'vor dem Schnitt', 'nach dem Schnitt', 'Heckenschnitt', 'Hecke im Garten', 'Falkensee, Juli 2026'),
+    paar('fall-thuja-garten', 'Thuja-Hecke im Garten', 'vor dem Schnitt', 'nach dem Schnitt', 'Heckenschnitt', 'Thuja-Hecke im Garten', 'wieder in Form'),
+    paar('fall-schuppen-falkensee', 'Gartenschuppen in Falkensee', 'vor der Räumung', 'nach der Räumung', 'Entrümpelung', 'Gartenschuppen', 'Falkensee, 1 Tag'),
+    paar('fall-kammer-falkensee', 'Abstellkammer unter der Treppe in Falkensee', 'vor der Räumung', 'nach der Räumung', 'Entrümpelung', 'Abstellkammer unter der Treppe', 'Falkensee, besenrein')
+  ].filter(Boolean);
+  const ergebnisse = ergebnisKarussell(paare);
+  const ZAHL = ['', 'ein', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht'];
+  const nHecke = paare.filter(x => x.kick === 'Heckenschnitt').length, nRaum = paare.length - nHecke;
+  const galerieIntro = `${ZAHL[paare.length][0].toUpperCase()}${ZAHL[paare.length].slice(1)} Aufträge, jeweils vorher und nachher fotografiert: zuerst ${ZAHL[nHecke]} Hecken, dann ${ZAHL[nRaum]} Entrümpelungen.`;
   // Orte statt Gebietskarte: dieselben Orte wie bisher (GEBIET_REGIONEN). Top 6 als Buttons, alle übrigen mit Standortseite als Textlinks, Orte ohne Seite als Text.
   const gebietOrte = GEBIET_REGIONEN.flatMap(r => r.orts);
   const mitSeite = gebietOrte.filter(o => ortsHubSlugs.has(o.slug));
@@ -635,17 +662,17 @@ function home() {
   // Zonenwechsel hell/abgesetzt bleibt auch erhalten, wenn der Saison-Block außerhalb der Saison fehlt.
   const zA = saisonHtml ? '' : ' section-alt';
   const mainOf = heroB => `${adventStreifen({ esc })}${HOME_CSS}
-<section class="hero${heroB ? ' hero-b' : ''}">${leaf('hleaf')}<div class="wrap grid">
+<section class="hero">${leaf('hleaf')}<div class="wrap grid">
 <div><span class="kick rv in"><span class="dot"></span> ${esc(nap.city)} · Havelland</span>
 <h1 class="rv in d1">Haus und Garten — <em>aus einer Hand</em> gepflegt.</h1>
 <p class="lead rv in d2">${homeLead}</p>
 <div class="cta-row rv in d3">${ctaA}<a class="btn btn-line" href="${waHref('Hallo, ich interessiere mich für Ihre Leistungen.')}">WhatsApp schreiben</a></div>
 ${trustLine}</div>
-<div class="shot rv in d2">${heroPaar(heroB ? '' : '(min-width:901px)')}</div>
+<div class="shot rv in d2">${heroB ? heroFoto : heroPaar}</div>
 </div></section>
 <section class="sec" id="kernleistungen"><div class="wrap"><div class="head"><h2 class="serif rv">Unsere Kernleistungen</h2><a class="rv" href="/leistungen/">Alle Leistungen →</a></div><p class="intro rv">Fünf Bereiche, ein Ansprechpartner — vom neuen Pflaster über den gepflegten Garten und die leere Garage bis zum betreuten Mehrfamilienhaus.</p>${clusterKacheln(CLUSTER)}</div></section>
 ${saisonHtml}
-<section class="sec${zA}" id="galerie"><div class="wrap"><div class="head"><h2 class="serif rv">Ergebnisse zum Durchziehen</h2></div><p class="intro rv">Ziehen Sie den Regler: vier Ergebnisse aus unseren Aufträgen, vorher und nachher fotografiert.</p>${ergebnisse}</div></section>
+<section class="sec${zA}" id="galerie"><div class="wrap"><div class="head"><h2 class="serif rv">Unsere Arbeit, <em>vorher und nachher</em>.</h2></div><p class="intro rv">${esc(galerieIntro)}</p>${ergebnisse}</div></section>
 ${kundenstimmen('allgemein', '/', 3, () => !zA)}
 ${gstripHome}
 ${soLaeufts({ h2: 'So läuft ein Auftrag', items: TL_HOME_ITEMS, alt: false })}
@@ -659,7 +686,7 @@ ${endBand}`;
   // Marke kommt ab Task 7 ueber WebSite-Schema + og:site_name (Title-Gate <= 60 Zeichen).
   write('/', head('Gartenpflege Falkensee · Entrümpelung · Objektbetreuung', mkMeta('Gartenpflege, Entrümpelung und Objektbetreuung in Falkensee und im Havelland — ein Ansprechpartner, Festpreis nach Besichtigung, Foto-Nachweis inklusive.'), '/', orgSchema() + ',' + websiteSchema()) + header + main + footer + SCTA_DEFAULT + revealJS + '</body></html>');
   written.basis.push('/');
-  // Vorschau Hero-Variante B (kleines Paar unter den Buttons): nur mit HERO_B=1 auf dem Vorschau-Branch, noindex, nicht in Sitemap/llms.txt (kein written.*).
+  // Vorschau Hero-Variante B (Foto vom Einsatz statt Regler): nur mit HERO_B=1 auf dem Vorschau-Branch, noindex, nicht in Sitemap/llms.txt (kein written.*).
   if (process.env.HERO_B === '1') write('/vorschau-hero-b/', head('Vorschau Startseite, Hero-Variante B', 'Interne Vorschau der Startseite mit Hero-Variante B. Nicht für Suchmaschinen.', '/vorschau-hero-b/', orgSchema() + ',' + websiteSchema(), { noindex: true }) + header + mainOf(true) + footer + SCTA_DEFAULT + revealJS + '</body></html>');
 }
 

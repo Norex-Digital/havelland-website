@@ -338,13 +338,17 @@ function carNav(n) {
     `<button class="car-btn" id="car-next" aria-label="Nächster Vergleich"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>` +
     `<span class="car-count" id="car-count" aria-live="polite">1 / ${n}</span></div>`;
 }
-// ergebnisKarussell (28.12.2026, Startseite) — Karussell nur mit ECHTEN Paaren. figs: [{ html (fertiger Regler aus baSliderPic), cap, sub }].
-// Gleiche Mechanik wie karussell() (#car-track + <figure>-Kinder), aber keine vn/-Slugs: die KI-Paare aus VN_META gehören nicht auf die Startseite.
+// ergebnisKarussell (28.12.2026, Startseite) — Karussell nur mit ECHTEN Paaren. Gleiche Mechanik wie karussell() (#car-track + <figure>-Kinder,
+// site.js unverändert), aber keine vn/-Slugs: die KI-Paare aus VN_META gehören nicht auf die Startseite.
+// 31.12.2026 (Owner Maurice: „Anordnung verständlicher“): Vorher und Nachher stehen nebeneinander statt unter einem Regler. Die echten Paare sind
+// meist aus zwei Blickwinkeln fotografiert (kein sauberer Regler möglich), und ein Regler im Wisch-Karussell fängt die Wischgeste ab.
+// figs: [{ vHtml, nHtml (fertige <picture> aus pic() im Generator), kick (Leistung), cap, sub }]. CSS: HOME_CSS im Generator (.vn2-*).
 export function ergebnisKarussell(figs) {
-  const list = arr(figs).filter(f => f && f.html);
+  const list = arr(figs).filter(f => f && f.vHtml && f.nHtml);
   if (!list.length) return '';
-  return `<div class="car rv"><div class="car-track" id="car-track" tabindex="0" aria-label="Karussell mit Vorher-Nachher-Vergleichen, horizontal scrollen">` +
-    list.map(f => `<figure class="car-fig">${f.html}<figcaption class="ba-cap"><b>${esc(f.cap)}</b><span>${esc(f.sub || '')}</span></figcaption></figure>`).join('') +
+  return `<div class="car rv"><div class="car-track" id="car-track" tabindex="0" aria-label="Karussell mit Vorher-Nachher-Paaren, horizontal scrollen">` +
+    list.map(f => `<figure class="car-fig vn2"><div class="vn2-pair"><div class="vn2-img">${f.vHtml}<span class="vn2-tag vn2-v">Vorher</span></div><div class="vn2-img">${f.nHtml}<span class="vn2-tag vn2-n">Nachher</span></div></div>` +
+      `<figcaption class="vn2-cap">${f.kick ? `<span class="vn2-k">${esc(f.kick)}</span>` : ''}<b>${esc(f.cap)}</b>${f.sub ? `<span>${esc(f.sub)}</span>` : ''}</figcaption></figure>`).join('') +
     `</div>` + carNav(list.length) + `</div>`;
 }
 
@@ -728,7 +732,8 @@ export function saisonTeaser(monat, { kasten = '', bis = '', weg = '' } = {}) {
        ['Winterdienst-Saisonvertrag', 'Räumen und Streuen durch den Partner-Fachbetrieb — Vertrag vor dem ersten Schnee.', '/winterdienst/']]
     : [['Hecke zurückschneiden oder entfernen', 'Starker Rückschnitt, Auf-den-Stock-Setzen und Rodung sind nur vom 1. Oktober bis Ende Februar erlaubt (§ 39 BNatSchG). Die Abfuhr steckt im Festpreis.', '/hecke-zurueckschneiden/'],
        ['Obstbäume im Winter schneiden', 'Apfel und Birne schneidet man in der Saftruhe, von November bis März. Wir übernehmen, was vom Boden oder von der Leiter erreichbar ist, und fahren das Schnittgut ab.', '/baumschnitt/'],
-       ['Keller, Dachboden und Garage entrümpeln', 'Drinnen spielt das Wetter keine Rolle. Festpreis für Räumung und Abtransport, Entsorgungsgebühren nach Beleg.', '/entruempelung/']];
+       // 31.12.2026 (Owner Maurice): nicht nur Keller/Garage, sondern Entrümpelung allgemein und Haushaltsauflösung. Die Wörter Keller, Dachboden, Garage bleiben im Satz (Search Console).
+       ['Entrümpelung und Haushaltsauflösung', 'Wohnung, Haus, Keller, Dachboden oder Garage entrümpeln lassen: Drinnen spielt das Wetter keine Rolle. Festpreis für Räumung und Abtransport, Entsorgungsgebühren nach Beleg.', '/entruempelung/']];
   const h2 = herbst ? 'Herbst im Havelland: <em>drei Dinge</em> vor dem Winter.' : 'Winter im Havelland: <em>drei Arbeiten</em> für die kalten Monate.';
   const intro = herbst ? 'Bevor der erste Frost kommt: Laub weg, Rinne frei, Winterdienst geregelt — wir organisieren alles über einen Ansprechpartner.' : 'Für Hecke und Obstbaum ist jetzt Schnittzeit, und drinnen stört kein Wetter. Alle drei Arbeiten sind Einzelaufträge zum Festpreis nach kostenloser Besichtigung.';
   const list = items.map((it, i) => `<a class="it rv d${i + 1}" href="${it[2]}"><span class="no">0${i + 1}</span><div><h3>${esc(it[0])}</h3><p>${esc(it[1])}</p></div><span class="arr">→</span></a>`).join('');
